@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay out a mod's controls · Tonewright</title>
+<meta name="description" content="Put a mod's switches, sliders and looks under your own headings, in your order, as chips or pictures, with a line under each choice and a colour of your own.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/lay-out-controls.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Lay out a mod's controls · Tonewright">
+<meta property="og:description" content="Put a mod's switches, sliders and looks under your own headings, in your order, as chips or pictures, with a line under each choice and a colour of your own.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=a95a2f6dca">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1201.0/Timbre_26.1201.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html" aria-current="page">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Lay out a mod's controls</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html" aria-current="page">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Lay out a mod's controls</h1>
+      <p class="lead rise" style="--i:2">Put a mod's switches, sliders and looks under your own headings, in your order, as chips or pictures, with a line under each choice and a colour of your own.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>5 min read</span><span>Timbre 26.1201.0 · Overtone 26.1201.0</span></p>
+      
+      <div class="prose"><p>Without a layout, the overlay lists a mod's looks, then its switches, then its sliders. With one:</p>
+<ul>
+<li>
+<strong>Your order and headings.</strong> Controls stand where you list them, under the headings you write.</li>
+<li>
+<strong>Pictures of each choice.</strong> A player sees what a top looks like before picking it.</li>
+<li>
+<strong>A line under a choice.</strong> Say what it is, in a few words.</li>
+<li>
+<strong>Timbre's lists follow it.</strong> Its switches and sliders take your order and headings.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod in your library, and its description open (<a href="write-a-description.html#your-first-change">Your first change</a>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Word</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><em>description</em></td>
+<td align="left">
+<code>overtone.mod.toml</code>, the mod's settings file</td>
+</tr>
+<tr>
+<td align="left"><em>look</em></td>
+<td align="left">A set of choices put on at once, written as <code>[look.&lt;name&gt;]</code>
+</td>
+</tr>
+<tr>
+<td align="left"><em>control</em></td>
+<td align="left">A switch, a slider or a look, by the name in its brackets: <code>[option.Top]</code> is <code>Top</code>
+</td>
+</tr>
+<tr>
+<td align="left"><em>section</em></td>
+<td align="left">One heading and the controls under it</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-section"><a class="anchor" href="#your-first-section" aria-hidden="true">#</a>Your first section</h2><a id="user-content-your-first-section" class="anchor" aria-label="Permalink: Your first section" href="#your-first-section"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Put two switches under one heading.</p>
+<ol>
+<li>
+<p>Add this at the end of the description, with two of your switches' names:</p>
+<div class="highlight highlight-source-toml"><pre>[[<span class="pl-en">card</span>.<span class="pl-en">section</span>]]
+<span class="pl-smi">title</span>    = <span class="pl-s"><span class="pl-pds">"</span>Outfit<span class="pl-pds">"</span></span>
+<span class="pl-smi">controls</span> = [<span class="pl-s"><span class="pl-pds">"</span>Top<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Skirt<span class="pl-pds">"</span></span>]</pre></div>
+</li>
+<li>
+<p>Press <strong>Ctrl+S</strong>. The change is saved.</p>
+</li>
+<li>
+<p>In game, open the overlay's <strong>Wardrobe</strong> (<a href="play.html#the-overlay">The overlay</a>).</p>
+</li>
+<li>
+<p>Press <strong>Right</strong> on the mod's row. <code>Top</code> and <code>Skirt</code> stand under <code>Outfit</code>; the mod's other controls come after
+them, under <strong>More</strong>.</p>
+</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="how-a-layout-is-read"><a class="anchor" href="#how-a-layout-is-read" aria-hidden="true">#</a>How a layout is read</h2><a id="user-content-how-a-layout-is-read" class="anchor" aria-label="Permalink: How a layout is read" href="#how-a-layout-is-read"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>A control is named as its brackets name it.</strong> Its <code>name</code> does not count: <code>[look.Party]</code> is <code>Party</code>, and changing
+its <code>name</code> keeps its place.</li>
+<li>
+<strong>Each control stands once.</strong> It stands where it is first listed, and a name the mod lacks is skipped.</li>
+<li>
+<strong>A control you list nowhere comes last.</strong> It stands under <strong>More</strong>.</li>
+<li>
+<strong>A switch whose pieces are off screen moves down.</strong> It stands after your last section of switches, under
+<strong>not on screen</strong>.</li>
+<li>
+<strong>A section needs no <code>title</code>.</strong> One without shows its controls with no heading.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="order-the-controls"><a class="anchor" href="#order-the-controls" aria-hidden="true">#</a>Order the controls</h2><a id="user-content-order-the-controls" class="anchor" aria-label="Permalink: Order the controls" href="#order-the-controls"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Write one <code>[[card.section]]</code> for each heading, in the order you want them. Mix switches, sliders and looks freely:</p>
+<div class="highlight highlight-source-toml"><pre>[[<span class="pl-en">card</span>.<span class="pl-en">section</span>]]
+<span class="pl-smi">title</span>    = <span class="pl-s"><span class="pl-pds">"</span>Outfit<span class="pl-pds">"</span></span>
+<span class="pl-smi">controls</span> = [<span class="pl-s"><span class="pl-pds">"</span>Party<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Top<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Skirt<span class="pl-pds">"</span></span>]
+
+[[<span class="pl-en">card</span>.<span class="pl-en">section</span>]]
+<span class="pl-smi">title</span>    = <span class="pl-s"><span class="pl-pds">"</span>Body<span class="pl-pds">"</span></span>
+<span class="pl-smi">controls</span> = [<span class="pl-s"><span class="pl-pds">"</span>Chest<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Tan<span class="pl-pds">"</span></span>]</pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="show-choices-as-chips-or-pictures"><a class="anchor" href="#show-choices-as-chips-or-pictures" aria-hidden="true">#</a>Show choices as chips or pictures</h2><a id="user-content-show-choices-as-chips-or-pictures" class="anchor" aria-label="Permalink: Show choices as chips or pictures" href="#show-choices-as-chips-or-pictures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>as</code> says how a section's switches and looks are drawn in the overlay. A slider is a slider in any section.</p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>as</code></th>
+<th align="left">Each choice is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">left out, or <code>"list"</code>
+</td>
+<td align="left">A row, as without a layout</td>
+</tr>
+<tr>
+<td align="left"><code>"chips"</code></td>
+<td align="left">A chip; click it to pick that choice</td>
+</tr>
+<tr>
+<td align="left"><code>"pictures"</code></td>
+<td align="left">A tile with the choice's picture, or its name where it has none</td>
+</tr>
+</tbody>
+</table>
+<p>A switch that only turns something on and off stays a row among chips, and is two tiles among pictures.</p>
+<div class="highlight highlight-source-toml"><pre>[[<span class="pl-en">card</span>.<span class="pl-en">section</span>]]
+<span class="pl-smi">title</span>    = <span class="pl-s"><span class="pl-pds">"</span>Top<span class="pl-pds">"</span></span>
+<span class="pl-smi">controls</span> = [<span class="pl-s"><span class="pl-pds">"</span>Top<span class="pl-pds">"</span></span>]
+<span class="pl-smi">as</span>       = <span class="pl-s"><span class="pl-pds">"</span>pictures<span class="pl-pds">"</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="give-a-choice-a-picture"><a class="anchor" href="#give-a-choice-a-picture" aria-hidden="true">#</a>Give a choice a picture</h2><a id="user-content-give-a-choice-a-picture" class="anchor" aria-label="Permalink: Give a choice a picture" href="#give-a-choice-a-picture"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Under a switch, write <code>&lt;choice&gt;.picture</code> with a file in the mod's folder. A switch with no <code>choices</code> has <code>on</code> and
+<code>off</code>:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Top</span>]
+<span class="pl-smi">choices</span>       = [<span class="pl-s"><span class="pl-pds">"</span>Wine<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Black<span class="pl-pds">"</span></span>]
+<span class="pl-smi">Wine.picture</span>  = <span class="pl-s"><span class="pl-pds">"</span>pictures/wine.png<span class="pl-pds">"</span></span>
+<span class="pl-smi">Black.picture</span> = <span class="pl-s"><span class="pl-pds">"</span>pictures/black.png<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">option</span>.<span class="pl-en">Hat</span>]
+<span class="pl-smi">on.picture</span> = <span class="pl-s"><span class="pl-pds">"</span>pictures/hat.png<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">look</span>.<span class="pl-en">Party</span>]
+<span class="pl-smi">picture</span> = <span class="pl-s"><span class="pl-pds">"</span>pictures/party.png<span class="pl-pds">"</span></span></pre></div>
+<p>Pictures are PNG, JPEG or DDS. A file that is missing, outside the mod's folder or of another kind shows the choice's
+name instead.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="add-a-line-under-a-choice"><a class="anchor" href="#add-a-line-under-a-choice" aria-hidden="true">#</a>Add a line under a choice</h2><a id="user-content-add-a-line-under-a-choice" class="anchor" aria-label="Permalink: Add a line under a choice" href="#add-a-line-under-a-choice"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>hint</code> is one line under a control. A switch shows the hint of the choice it is at; a look and a slider take one each:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Top</span>]
+<span class="pl-smi">Wine.hint</span> = <span class="pl-s"><span class="pl-pds">"</span>Silk, open back<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">slider</span>.<span class="pl-en">Chest</span>]
+<span class="pl-smi">hint</span> = <span class="pl-s"><span class="pl-pds">"</span>0 is the game's<span class="pl-pds">"</span></span></pre></div>
+<p>A hint can have <a href="translate-names.html#what-you-can-translate">a text for each language</a>, as a <code>title</code> can.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="colour-the-mods-band"><a class="anchor" href="#colour-the-mods-band" aria-hidden="true">#</a>Colour the mod's band</h2><a id="user-content-colour-the-mods-band" class="anchor" aria-label="Permalink: Colour the mod's band" href="#colour-the-mods-band"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>colour</code> tints a band at the top of the mod's controls, behind its name and author. A light colour is drawn darker,
+so the text on it stays readable. <code>picture</code> shows at its right:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">card</span>]
+<span class="pl-smi">colour</span>  = <span class="pl-s"><span class="pl-pds">"</span>#7a2e3a<span class="pl-pds">"</span></span>
+<span class="pl-smi">picture</span> = <span class="pl-s"><span class="pl-pds">"</span>pictures/card.png<span class="pl-pds">"</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="a-mod-imported-from-wwmi"><a class="anchor" href="#a-mod-imported-from-wwmi" aria-hidden="true">#</a>A mod imported from WWMI</h2><a id="user-content-a-mod-imported-from-wwmi" class="anchor" aria-label="Permalink: A mod imported from WWMI" href="#a-mod-imported-from-wwmi"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>When Timbre imports a mod that draws its own menu, it writes the layout from that menu. Mods already in your library
+get one too.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Case</th>
+<th align="left">Result</th>
+<th align="left">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">The menu has pages</td>
+<td align="left">A section a page, its buttons top to bottom, left to right</td>
+<td align="left">Add a <code>title</code> to each</td>
+</tr>
+<tr>
+<td align="left">A button's icon is drawn for that button alone</td>
+<td align="left">It is the choice's picture; a section where every choice has its own shows pictures</td>
+<td align="left">None</td>
+</tr>
+<tr>
+<td align="left">A button picks one of three or more choices</td>
+<td align="left">No picture</td>
+<td align="left">Write <code>picture</code> by hand</td>
+</tr>
+<tr>
+<td align="left">One icon is drawn for several buttons or choices, such as a frame</td>
+<td align="left">No picture</td>
+<td align="left">Write <code>picture</code> by hand</td>
+</tr>
+<tr>
+<td align="left">An icon has a version for each language</td>
+<td align="left">The one the mod starts in</td>
+<td align="left">Write <code>picture</code> by hand</td>
+</tr>
+<tr>
+<td align="left">A button does what one of the mod's keys does</td>
+<td align="left">Its switches are listed, and the key's look falls under <strong>More</strong>
+</td>
+<td align="left">List the look in <code>controls</code>
+</td>
+</tr>
+<tr>
+<td align="left">You change the layout</td>
+<td align="left">Yours is kept whole: a new page in an update no longer reaches it</td>
+<td align="left">List its controls yourself</td>
+</tr>
+<tr>
+<td align="left">You set a picture</td>
+<td align="left">Yours is kept through updates</td>
+<td align="left">None</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Pick a picture in Timbre.</strong> Write its path in the description.</li>
+<li>
+<strong>See pictures, chips or hints in Timbre.</strong> They show in the overlay.</li>
+<li>
+<strong>Use a WebP, GIF or BMP picture.</strong> Convert it to PNG first.</li>
+<li>
+<strong>Place an Opacity slider.</strong> It always comes last.</li>
+<li>
+<strong>Give a slider a picture per value.</strong> Animated pictures, fonts and a second colour are not read either.</li>
+<li>
+<strong>Share one layout between two mods.</strong> A costume and a skin each keep their own.</li>
+<li>
+<strong>Keep a few controls over the game.</strong> They show only while the overlay is open.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="description.html#the-card-card">Description reference</a>: every key a layout takes.</li>
+<li>
+<a href="translate-names.html">Translate a mod's names</a>: headings and hints in each language.</li>
+<li>
+<a href="write-a-description.html">Write a description</a>: switches and looks to list.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1201.0 and Overtone 26.1201.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="write-a-description.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Write a description</strong></a><a class="card later" href="translate-names.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Translate a mod's names</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-section">Your first section</a><a href="#how-a-layout-is-read">How a layout is read</a><a href="#order-the-controls">Order the controls</a><a href="#show-choices-as-chips-or-pictures">Show choices as chips or pictures</a><a href="#give-a-choice-a-picture">Give a choice a picture</a><a href="#add-a-line-under-a-choice">Add a line under a choice</a><a href="#colour-the-mods-band">Colour the mod's band</a><a href="#a-mod-imported-from-wwmi">A mod imported from WWMI</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1201.0/Timbre_26.1201.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1201.0 · Overtone 26.1201.0 · MCP server 26.1201.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>
