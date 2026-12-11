@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw with your own shader · Tonewright</title>
+<meta name="description" content="How to turn on a mod's water, oil or snow effect, and how to write your own HLSL shader: a layer, an effect with no mesh, a geometry shader, a drawn texture, a replaced shader or a compute pass.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/shaders.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Draw with your own shader · Tonewright">
+<meta property="og:description" content="How to turn on a mod's water, oil or snow effect, and how to write your own HLSL shader: a layer, an effect with no mesh, a geometry shader, a drawn texture, a replaced shader or a compute pass.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1211.0/Timbre_26.1211.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html" aria-current="page">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Draw with your own shader</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html" aria-current="page">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Draw with your own shader</h1>
+      <p class="lead rise" style="--i:2">How to turn on a mod's water, oil or snow effect, and how to write your own HLSL shader: a layer, an effect with no mesh, a geometry shader, a drawn texture, a replaced shader or a compute pass.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>22 min read</span><span>Timbre 26.1211.0 · Overtone 26.1211.0</span></p>
+      
+      <div class="prose"><p>Some mods bring a shader of their own: water running over skin, an oil sheen, a glint, snow falling from the feet.
+Overtone draws it from the mod's HLSL file:</p>
+<ul>
+<li>
+<strong>A WWMI mod's effect comes across.</strong> Timbre reads its ini, and the key or switch that turned the effect on still
+does. Effects with no mesh come across too, such as the snow that Moonfrost for Hiyuki sheds. So do parts the mod's
+own compute shaders move, such as Hiyuki's legs.</li>
+<li>
+<strong>Your HLSL as you wrote it for 3DMigoto.</strong> The same <code>main</code>, the same <code>IniParams</code>, the same registers.</li>
+<li>
+<strong>No hashes and no shader overrides.</strong> A few lines of the mod's description say which part wears the shader.</li>
+<li>
+<strong>The game never compiles.</strong> Timbre compiles the shader when it opens and keeps the result for the game.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Timbre on Windows. A Mac or Linux Timbre compiles no shader.</li>
+<li>
+<strong>Settings → Play → Add-ons → Shader compiler</strong> says <strong>Ready</strong>. If it says <strong>Missing</strong>, press <strong>Download</strong>.</li>
+<li>The mod is in your library and draws in game (<a href="add-mods.html">Add your mods</a>).</li>
+<li>To write a shader: you can edit the mod's description (<a href="write-a-description.html">Write a description</a>), and you
+know HLSL.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Word</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><em>description</em></td>
+<td align="left">
+<code>overtone.mod.toml</code>, the mod's settings file</td>
+</tr>
+<tr>
+<td align="left"><em>part</em></td>
+<td align="left">One section of the character the game draws, such as the body: <code>Part 3</code> in Timbre's <strong>Model</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><em>piece</em></td>
+<td align="left">One object of a part, by its name in Blender</td>
+</tr>
+<tr>
+<td align="left"><em>material</em></td>
+<td align="left">A named set of textures and, here, a shader, which parts and pieces wear</td>
+</tr>
+<tr>
+<td align="left"><em>layer</em></td>
+<td align="left">A material drawn over a part or piece after the part itself, as water lies on skin</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="turn-on-a-mods-effect"><a class="anchor" href="#turn-on-a-mods-effect" aria-hidden="true">#</a>Turn on a mod's effect</h2><a id="user-content-turn-on-a-mods-effect" class="anchor" aria-label="Permalink: Turn on a mod's effect" href="#turn-on-a-mods-effect"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>In Overtone, an effect a WWMI mod turned on with a key is a switch, with the name the ini gave it. Start the game
+with mods (<a href="play.html">Play with mods</a>), then turn the switch on either way:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Way</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Its key</td>
+<td align="left">Press the key the mod's author gave it</td>
+</tr>
+<tr>
+<td align="left">The overlay</td>
+<td align="left">Press <strong>Home</strong>, open the mod's row in <strong>Wardrobe</strong>, turn the switch on</td>
+</tr>
+</tbody>
+</table>
+<p>The effect shows on the character a moment later.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="when-an-effect-does-not-show"><a class="anchor" href="#when-an-effect-does-not-show" aria-hidden="true">#</a>When an effect does not show</h2><a id="user-content-when-an-effect-does-not-show" class="anchor" aria-label="Permalink: When an effect does not show" href="#when-an-effect-does-not-show"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The log names the shader and why it did not draw (<a href="troubleshoot.html#where-to-look">Where to look</a>). Search it for
+the shader's file name.</p>
+<table>
+<thead>
+<tr>
+<th align="left">What you see</th>
+<th align="left">Why</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">The log says <code>is not compiled yet</code>
+</td>
+<td align="left">Timbre has not opened since the mod came in, or its shader compiler is missing</td>
+<td align="left">Check <strong>Shader compiler</strong> says <strong>Ready</strong>, close the game, close and open Timbre, start the game</td>
+</tr>
+<tr>
+<td align="left">The log says <code>did not compile:</code> and an error</td>
+<td align="left">The HLSL has a fault the compiler names</td>
+<td align="left">Tell the mod's author, with the error</td>
+</tr>
+<tr>
+<td align="left">In Timbre's <strong>Model</strong>, the piece says <code>Not drawn here: its shader is made for another of the game's shaders</code>
+</td>
+<td align="left">It reads a buffer the game's shader for that part does not hold</td>
+<td align="left">Tell the mod's author</td>
+</tr>
+<tr>
+<td align="left">A layer you wrote does not draw, and <strong>Inside</strong> marks it</td>
+<td align="left">Its <code>on</code> names no part or piece, or one found twice in the mod</td>
+<td align="left">Name one piece by its part: <code>"3/Skin"</code>
+</td>
+</tr>
+<tr>
+<td align="left">A layer with <code>vertices</code> does not draw, and <strong>Inside</strong> marks it</td>
+<td align="left">Its <code>on</code> names a piece instead of a whole part, or a part, a piece or another layer also wears its material</td>
+<td align="left">Name a whole part, and give the layer a material of its own</td>
+</tr>
+<tr>
+<td align="left">The log says <code>its vertex shader reads the part's streams</code>
+</td>
+<td align="left">An effect with no mesh reads no vertex of the part, so it needs a vertex shader of its own that reads none</td>
+<td align="left">Read only <code>SV_VertexID</code> and <code>SV_InstanceID</code> in it; for a WWMI mod, tell its author</td>
+</tr>
+<tr>
+<td align="left">The log says its shader reads a slot its import could not state</td>
+<td align="left">The shader reads a slot its material's <code>unknown</code> lists</td>
+<td align="left">Name what belongs there in the material's <code>inputs</code> and take it out of <code>unknown</code>, or tell the mod's author</td>
+</tr>
+<tr>
+<td align="left">The log says <code>of its draws are left out, as they draw on bones a pass of its own builds</code>
+</td>
+<td align="left">The mod's own compute shader moves those pieces in a way Overtone does not follow yet. The end of the line names it.</td>
+<td align="left">Nothing yet: see <a href="#what-you-cant-do-yet">What you can't do yet</a>
+</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Health → Couldn't be made native</strong> says <code>its run … draws on a palette a pass writes, and its bones reach past the bones that palette's rows are</code>, or that the rows are more bones than one draw addresses</td>
+<td align="left">A piece the mod's own compute shader moves weights a bone the shader does not write, or the shader moves more than 256 bones of one part</td>
+<td align="left">Nothing: it still draws as before (<a href="add-mods.html#what-native-means">What native means</a>)</td>
+</tr>
+<tr>
+<td align="left">The log says <code>pass `Name` is not run:</code> and why</td>
+<td align="left">The line ends on the reason. Most often nothing the mod draws reads what the pass writes, or the pass reads something a pass is not given yet.</td>
+<td align="left">Read its texture or rows from a material, or see <a href="#what-you-cant-do-yet">What you can't do yet</a>
+</td>
+</tr>
+<tr>
+<td align="left">The effect covers the whole body, where it should cover a patch</td>
+<td align="left">A layer covers all of its part or piece</td>
+<td align="left">Nothing yet: see <a href="#what-you-cant-do-yet">What you can't do yet</a>
+</td>
+</tr>
+<tr>
+<td align="left">The log names the material's geometry stage and says what it takes</td>
+<td align="left">Its geometry shader takes points or lines, or takes triangles with their neighbours in a layer not imported from WWMI</td>
+<td align="left">Take <code>triangle</code> in its <code>main</code>; for a WWMI mod, tell its author</td>
+</tr>
+<tr>
+<td align="left">The log says <code>a constant buffer its statement binds nothing at</code>, or <code>a buffer or a multisampled texture read where nothing is bound</code>
+</td>
+<td align="left">A geometry shader reads a buffer its material does not name</td>
+<td align="left">Name it in the material's <code>inputs</code>: <a href="#build-on-each-triangle-with-a-geometry-shader">Build on each triangle with a geometry shader</a>
+</td>
+</tr>
+<tr>
+<td align="left">A change the mod makes to the game's own shader does not show</td>
+<td align="left">The mod patched the game's shader (<code>[ShaderRegex]</code>), which Overtone never does</td>
+<td align="left">Nothing: that part of the mod is left out</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-shader"><a class="anchor" href="#your-first-shader" aria-hidden="true">#</a>Your first shader</h2><a id="user-content-your-first-shader" class="anchor" aria-label="Permalink: Your first shader" href="#your-first-shader"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This lays a red tint over one part. It takes about a minute.</p>
+<ol>
+<li>
+<p>In Timbre, open the mod's <strong>Model</strong> and note a part's number, such as <code>Part 3</code>.</p>
+</li>
+<li>
+<p>In the mod's folder, make <code>Shaders/Tint.hlsl</code>:</p>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-k">float4</span> <span class="pl-c1">main</span>(<span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>) : <span class="pl-c1">SV_Target0</span>
+{
+    <span class="pl-k">return</span> <span class="pl-k">float4</span>(<span class="pl-c1">0.25</span>, <span class="pl-c1">0.0</span>, <span class="pl-c1">0.0</span>, <span class="pl-c1">0.0</span>);
+}</pre></div>
+</li>
+<li>
+<p>Open the mod's <strong>Inside</strong> and click a row. Its description opens beside it.</p>
+</li>
+<li>
+<p>Add this at the end, with your part's number alone:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">tint</span>]
+<span class="pl-smi">over</span>  = <span class="pl-s"><span class="pl-pds">"</span>own<span class="pl-pds">"</span></span>
+<span class="pl-smi">hlsl</span>  = { <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Tint.hlsl<span class="pl-pds">"</span></span> }
+<span class="pl-smi">blend</span> = <span class="pl-s"><span class="pl-pds">"</span>add<span class="pl-pds">"</span></span>
+<span class="pl-smi">depth</span> = <span class="pl-s"><span class="pl-pds">"</span>equal<span class="pl-pds">"</span></span>
+<span class="pl-smi">write</span> = <span class="pl-s"><span class="pl-pds">"</span>rgb<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">layer</span>.<span class="pl-en">Tint</span>]
+<span class="pl-smi">on</span>       = <span class="pl-s"><span class="pl-pds">"</span>3<span class="pl-pds">"</span></span>
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>tint<span class="pl-pds">"</span></span></pre></div>
+<p>If the file has a heading for that part by name, such as <code>[part.skirt]</code>, write that name, <code>"skirt"</code>.</p>
+</li>
+<li>
+<p>Press <strong>Save (Ctrl+S)</strong>.</p>
+</li>
+<li>
+<p>Close the game if it runs, then close and open Timbre. Timbre compiles the shader as it opens.</p>
+</li>
+<li>
+<p>Start the game. The part is redder.</p>
+</li>
+</ol>
+<p>Timbre compiles a mod's shaders only as it opens, and only while the game is closed, so repeat steps 6 and 7 after
+each edit of an <code>.hlsl</code> file.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="how-overtone-runs-your-shader"><a class="anchor" href="#how-overtone-runs-your-shader" aria-hidden="true">#</a>How Overtone runs your shader</h2><a id="user-content-how-overtone-runs-your-shader" class="anchor" aria-label="Permalink: How Overtone runs your shader" href="#how-overtone-runs-your-shader"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<p><strong>It replaces the stages you ship, in the colour pass alone.</strong> Shadows, depth and the outline keep the game's shader.</p>
+</li>
+<li>
+<p><strong>A stage you leave out is the part's own.</strong> If you ship only a pixel shader, it reads what the game's vertex
+shader writes, matched by semantic. A character's first UV is <code>TEXCOORD0</code>, and its world-space normal is
+<code>TEXCOORD11</code>. If your pixel shader reads an input the vertex shader does not write, a part draws in its own shader
+instead, and a layer is not drawn.</p>
+</li>
+<li>
+<p><strong>It compiles as 3DMigoto compiles it.</strong> The entry point is <code>main</code>, and <code>VERTEX_SHADER</code>, <code>GEOMETRY_SHADER</code> or
+<code>PIXEL_SHADER</code> is defined as 1 for its stage. The HLSL is read as fxc reads it: <code>&amp;&amp;</code>, <code>||</code> and <code>?:</code> do not
+short-circuit, and a vector condition applies per component. It compiles to shader model 6.0.
+<code>hlsl = "Shaders/Water.hlsl"</code> compiles one file for both stages, so the file holds each under <code>#if VERTEX_SHADER</code>
+and <code>#if PIXEL_SHADER</code>. For a pixel shader alone, name it as <code>pixel</code> in a table, as in your first shader.</p>
+</li>
+<li>
+<p><strong>A register reads the first of these that has it:</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">The register</th>
+<th align="left">Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">One the material's <code>inputs</code> names</td>
+<td align="left">That file, game texture or nothing</td>
+</tr>
+<tr>
+<td align="left"><code>t120</code></td>
+<td align="left">The parameters, as <code>IniParams</code> (<a href="#read-a-switch-a-number-the-clock-or-the-screens-size">Read a switch, a number, the clock or the screen's size</a>)</td>
+</tr>
+<tr>
+<td align="left">In the pixel stage, one the part's textures sit at</td>
+<td align="left">That texture: its colour, normal map, light map</td>
+</tr>
+<tr>
+<td align="left">One the game's shader for that stage also reads</td>
+<td align="left">The game's, as it bound it</td>
+</tr>
+<tr>
+<td align="left">Any other</td>
+<td align="left">Zeros</td>
+</tr>
+</tbody>
+</table>
+<p>In the vertex and pixel stages, a constant buffer you do not name in <code>inputs</code> is the game's buffer at that
+register. A sampler is the game's where the game's shader declares one; otherwise <code>s0</code> to <code>s15</code> use DirectX 11's
+default state.</p>
+</li>
+<li>
+<p><strong>A slot <code>unknown</code> lists holds it back.</strong> A shader that reads a slot listed in its material's <code>unknown</code> does not
+draw, unless the mod's own compute shader fills that slot. A shader that leaves the slot unread draws as usual
+(<a href="description.html#materials-materialname">Materials</a>).</p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="lay-an-effect-over-a-part"><a class="anchor" href="#lay-an-effect-over-a-part" aria-hidden="true">#</a>Lay an effect over a part</h2><a id="user-content-lay-an-effect-over-a-part" class="anchor" aria-label="Permalink: Lay an effect over a part" href="#lay-an-effect-over-a-part"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A layer draws its material over a part or a piece after the part is drawn. Its material says how it mixes in:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">Value</th>
+<th align="left">For an effect over the part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>over</code></td>
+<td align="left"><code>"own"</code></td>
+<td align="left">Uses the textures of the part or piece wearing it</td>
+</tr>
+<tr>
+<td align="left"><code>blend</code></td>
+<td align="left">
+<code>"add"</code>, <code>"alpha"</code>, <code>"multiply"</code>
+</td>
+<td align="left">Add light (a glint), cover by your alpha, or darken</td>
+</tr>
+<tr>
+<td align="left"><code>depth</code></td>
+<td align="left"><code>"equal"</code></td>
+<td align="left">Draws only on the part's own surface, never in front of it</td>
+</tr>
+<tr>
+<td align="left"><code>write</code></td>
+<td align="left"><code>"rgb"</code></td>
+<td align="left">Writes only the first target's colour; the game's other targets stay as they are</td>
+</tr>
+</tbody>
+</table>
+<p>A layer draws while its <code>when</code> holds, such as <code>'Oil'</code> for an on-off switch called <code>Oil</code>. A layer with no <code>when</code>
+always draws. <code>opacity</code>, from 0 to 1, applies only when the material has no <code>blend</code>. Two layers over two pieces are
+two tables: <code>[layer.water]</code> and <code>[layer."water.2"]</code>.</p>
+<p>To lay it only on the part's draws that bind a texture, such as <code>glowmask</code>, add <code>Draw has</code> to the <code>when</code>
+(<a href="write-a-description.html#add-a-wet-or-oil-layer">Add a wet or oil layer</a>).</p>
+<div class="markdown-heading"><h2 class="heading-element" id="draw-an-effect-with-no-mesh"><a class="anchor" href="#draw-an-effect-with-no-mesh" aria-hidden="true">#</a>Draw an effect with no mesh</h2><a id="user-content-draw-an-effect-with-no-mesh" class="anchor" aria-label="Permalink: Draw an effect with no mesh" href="#draw-an-effect-with-no-mesh"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Snow, sparks and trails have no triangles of their own: the vertex shader places every point. A layer with
+<code>vertices</code> draws that many points of its own instead of drawing over the part.
+<a href="description.html#layers-layername">Layers</a> lists <code>vertices</code>, <code>topology</code> and <code>instances</code>. This one draws a square near
+the top right of the screen:</p>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-k">#if</span> VERTEX_SHADER
+<span class="pl-k">void</span> <span class="pl-c1">main</span>(<span class="pl-k">uint</span> id : <span class="pl-c1">SV_VertexID</span>, <span class="pl-k">out</span> <span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>)
+{
+    <span class="pl-k">float2</span> corner = <span class="pl-k">float2</span>(id &amp; <span class="pl-c1">1</span>, id &gt;&gt; <span class="pl-c1">1</span>);
+    pos = <span class="pl-k">float4</span>(<span class="pl-c1">0.7</span> + corner * <span class="pl-c1">0.2</span>, <span class="pl-c1">0.5</span>, <span class="pl-c1">1.0</span>);
+}
+<span class="pl-k">#endif</span>
+<span class="pl-k">#if</span> PIXEL_SHADER
+<span class="pl-k">float4</span> <span class="pl-c1">main</span>(<span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>) : <span class="pl-c1">SV_Target0</span>
+{
+    <span class="pl-k">return</span> <span class="pl-k">float4</span>(<span class="pl-c1">0.25</span>, <span class="pl-c1">0.2</span>, <span class="pl-c1">0.0</span>, <span class="pl-c1">0.0</span>);
+}
+<span class="pl-k">#endif</span></pre></div>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">square</span>]
+<span class="pl-smi">hlsl</span>      = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Square.hlsl<span class="pl-pds">"</span></span>
+<span class="pl-smi">blend</span>     = <span class="pl-s"><span class="pl-pds">"</span>add<span class="pl-pds">"</span></span>
+<span class="pl-smi">depth</span>     = <span class="pl-s"><span class="pl-pds">"</span>off<span class="pl-pds">"</span></span>
+<span class="pl-smi">write</span>     = <span class="pl-s"><span class="pl-pds">"</span>rgb<span class="pl-pds">"</span></span>
+<span class="pl-smi">two_sided</span> = <span class="pl-c1">true</span>
+
+[<span class="pl-en">layer</span>.<span class="pl-en">Square</span>]
+<span class="pl-smi">on</span>       = <span class="pl-s"><span class="pl-pds">"</span>3<span class="pl-pds">"</span></span>
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>square<span class="pl-pds">"</span></span>
+<span class="pl-smi">vertices</span> = <span class="pl-c1">4</span></pre></div>
+<p>Save it as <code>Shaders/Square.hlsl</code> and follow steps 5 to 7 of <a href="#your-first-shader">Your first shader</a>. A yellow square
+shows near the top right of the screen while part 3 is on screen.</p>
+<ul>
+<li>
+<strong>Its vertex shader reads no vertex.</strong> It places each point by <code>SV_VertexID</code>, and each copy by <code>SV_InstanceID</code>.
+The game's buffers, such as the camera, are read at the registers the game binds them to
+(<a href="#how-overtone-runs-your-shader">How Overtone runs your shader</a>).</li>
+<li>
+<strong>Its material is its own.</strong> A material that a part, a piece or another layer wears is refused.</li>
+<li>
+<strong>It draws with its part.</strong> It draws once a frame for each character wearing it, in the part's colour pass, after
+the part. It draws only while the game draws the part, so it hides with the character and never shows in shadows
+or reflections.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="build-on-each-triangle-with-a-geometry-shader"><a class="anchor" href="#build-on-each-triangle-with-a-geometry-shader" aria-hidden="true">#</a>Build on each triangle with a geometry shader</h2><a id="user-content-build-on-each-triangle-with-a-geometry-shader" class="anchor" aria-label="Permalink: Build on each triangle with a geometry shader" href="#build-on-each-triangle-with-a-geometry-shader"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A geometry shader takes each triangle the part draws and writes triangles of its own: an outline stroke along its
+edges, a glint at its centre. Name it as <code>geometry</code> in the <code>hlsl</code> table. This one keeps every other triangle, so the
+tint from <a href="#your-first-shader">Your first shader</a> covers half of them:</p>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-k">struct</span> Corner { <span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>; };
+
+[<span class="pl-c1">maxvertexcount</span>(<span class="pl-c1">3</span>)]
+<span class="pl-k">void</span> <span class="pl-c1">main</span>(<span class="pl-k">triangle</span> Corner tri[<span class="pl-c1">3</span>], <span class="pl-k">uint</span> id : SV_PrimitiveID, <span class="pl-k">inout</span> <span class="pl-c1">TriangleStream</span>&lt;Corner&gt; kept)
+{
+    <span class="pl-k">if</span> (id % <span class="pl-c1">2</span> == <span class="pl-c1">0</span>) {
+        kept.<span class="pl-c1">Append</span>(tri[<span class="pl-c1">0</span>]);
+        kept.<span class="pl-c1">Append</span>(tri[<span class="pl-c1">1</span>]);
+        kept.<span class="pl-c1">Append</span>(tri[<span class="pl-c1">2</span>]);
+    }
+}</pre></div>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">mosaic</span>]
+<span class="pl-smi">over</span>  = <span class="pl-s"><span class="pl-pds">"</span>own<span class="pl-pds">"</span></span>
+<span class="pl-smi">hlsl</span>  = { <span class="pl-smi">geometry</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Mosaic.hlsl<span class="pl-pds">"</span></span>, <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Tint.hlsl<span class="pl-pds">"</span></span> }
+<span class="pl-smi">blend</span> = <span class="pl-s"><span class="pl-pds">"</span>add<span class="pl-pds">"</span></span>
+<span class="pl-smi">depth</span> = <span class="pl-s"><span class="pl-pds">"</span>equal<span class="pl-pds">"</span></span>
+<span class="pl-smi">write</span> = <span class="pl-s"><span class="pl-pds">"</span>rgb<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">layer</span>.<span class="pl-en">Mosaic</span>]
+<span class="pl-smi">on</span>       = <span class="pl-s"><span class="pl-pds">"</span>3<span class="pl-pds">"</span></span>
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>mosaic<span class="pl-pds">"</span></span></pre></div>
+<p>Save it as <code>Shaders/Mosaic.hlsl</code> beside <code>Tint.hlsl</code> and follow steps 5 to 7 of
+<a href="#your-first-shader">Your first shader</a>. Every other triangle of part 3 turns red.</p>
+<ul>
+<li>
+<strong>It reads what the part's vertex shader writes.</strong> It reads by semantic, as a pixel shader alone does. If you ship
+no pixel shader, the part's own pixel shader reads what yours writes, so write every output it reads, with the
+same semantic.</li>
+<li>
+<strong>It takes <code>triangle</code>.</strong> A shader taking <code>point</code> or <code>line</code> is refused. One taking <code>triangleadj</code> draws only in a
+layer Timbre imports from a WWMI mod, which carries its own triangles.</li>
+<li>
+<strong>It reads only what its material names.</strong> A texture you do not name in <code>inputs</code> reads zeros, and <code>t120</code> holds the
+parameters as in every stage. Name every constant buffer or buffer it reads, such as
+<code>inputs.gs-cb0 = { game = "vs-cb1" }</code> for the game's vertex constant buffer 1, or the shader does not draw.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="read-the-parts-own-textures"><a class="anchor" href="#read-the-parts-own-textures" aria-hidden="true">#</a>Read the part's own textures</h2><a id="user-content-read-the-parts-own-textures" class="anchor" aria-label="Permalink: Read the part's own textures" href="#read-the-parts-own-textures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A part's textures sit at the registers the game's shader reads them at, which differ from part to part. To read one
+at a register of your choice, name its role:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">wet</span>]
+<span class="pl-smi">over</span>          = <span class="pl-s"><span class="pl-pds">"</span>own<span class="pl-pds">"</span></span>
+<span class="pl-smi">inputs.ps-t12</span> = { <span class="pl-smi">worn</span> = <span class="pl-s"><span class="pl-pds">"</span>diffuse<span class="pl-pds">"</span></span> }</pre></div>
+<p><code>t12</code> then holds the part's current colour texture: the mod's, your Paint, or the game's if neither gives one.
+Without <code>over</code>, it holds the material's own <code>diffuse</code>, or the game's if the material has none. <code>worn</code> works at
+<code>ps-t0</code> to <code>ps-t63</code>, with a role from <a href="description.html#roles">Roles</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="read-a-texture-of-your-own"><a class="anchor" href="#read-a-texture-of-your-own" aria-hidden="true">#</a>Read a texture of your own</h2><a id="user-content-read-a-texture-of-your-own" class="anchor" aria-label="Permalink: Read a texture of your own" href="#read-a-texture-of-your-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Name the file at the register your shader declares it at:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">wet</span>]
+<span class="pl-smi">inputs.ps-t10</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/WetMask.dds<span class="pl-pds">"</span></span></pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-c1">Texture2D</span>&lt;<span class="pl-k">float4</span>&gt; WetMask : <span class="pl-c1">register</span>(t10);</pre></div>
+<p>A path starts at the mod's folder. <code>..</code> reaches folders beside it, as long as they stay inside the mod's pack
+(<a href="#ship-your-shaders">Ship your shaders</a>). A cube map is read as a cube, and a buffer by its <code>format</code>
+(<a href="description.html#materials-materialname">Materials</a>). <code>false</code> binds nothing there.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="read-pieces-drawn-into-a-picture"><a class="anchor" href="#read-pieces-drawn-into-a-picture" aria-hidden="true">#</a>Read pieces drawn into a picture</h2><a id="user-content-read-pieces-drawn-into-a-picture" class="anchor" aria-label="Permalink: Read pieces drawn into a picture" href="#read-pieces-drawn-into-a-picture"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Some effects need what other pieces look like from the camera, such as lace seen through a stocking. Draw those
+pieces into a picture of your own, and read it like a texture:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">render</span>.<span class="pl-en">LaceBehind</span>]
+<span class="pl-smi">draws</span> = [<span class="pl-s"><span class="pl-pds">"</span>Lace<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Lace trim<span class="pl-pds">"</span></span>]
+<span class="pl-smi">size</span>  = <span class="pl-s"><span class="pl-pds">"</span>game<span class="pl-pds">"</span></span>
+<span class="pl-smi">clear</span> = <span class="pl-s"><span class="pl-pds">"</span>transparent<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">material</span>.<span class="pl-en">Stocking</span>]
+<span class="pl-smi">hlsl</span>           = { <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Stocking.hlsl<span class="pl-pds">"</span></span> }
+<span class="pl-smi">inputs.ps-t118</span> = <span class="pl-s"><span class="pl-pds">"</span>LaceBehind<span class="pl-pds">"</span></span></pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-c1">Texture2D</span>&lt;<span class="pl-k">float4</span>&gt; LaceBehind : <span class="pl-c1">register</span>(t118);
+<span class="pl-k">float4</span> <span class="pl-c1">main</span>(<span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>) : <span class="pl-c1">SV_Target0</span>
+{
+    <span class="pl-k">float4</span> lace = LaceBehind.<span class="pl-c1">Load</span>(<span class="pl-k">int3</span>(pos.xy, <span class="pl-c1">0</span>)); <span class="pl-c">// the lace behind this pixel</span>
+    <span class="pl-k">return</span> lace;
+}</pre></div>
+<p>At each draw of its part, before the part's other pieces, each piece in <code>draws</code> is drawn into the picture in its own
+material and with its own depth. Those pieces no longer draw on screen. <code>clear</code> is what the picture holds where no
+piece covers it. An input with no <code>.</code> or <code>/</code> in it names a picture, not a file.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="draw-a-texture-with-your-shader"><a class="anchor" href="#draw-a-texture-with-your-shader" aria-hidden="true">#</a>Draw a texture with your shader</h2><a id="user-content-draw-a-texture-with-your-shader" class="anchor" aria-label="Permalink: Draw a texture with your shader" href="#draw-a-texture-with-your-shader"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A shader can draw a texture that the mod wears instead of one of its files, such as a coat dyed by a switch. Timbre
+draws one texture for each set of switch choices the shader reads, and the game wears it like any other file:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">render</span>.<span class="pl-en">Dyed</span>]
+<span class="pl-smi">replaces</span>     = <span class="pl-s"><span class="pl-pds">"</span>Textures/Coat.dds<span class="pl-pds">"</span></span>
+<span class="pl-smi">hlsl</span>         = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Dye.hlsl<span class="pl-pds">"</span></span>
+<span class="pl-smi">inputs.ps-t0</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Coat.dds<span class="pl-pds">"</span></span>
+<span class="pl-smi">params</span>       = { <span class="pl-smi">x200</span> = <span class="pl-s"><span class="pl-pds">"</span>Red<span class="pl-pds">"</span></span> }</pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-c1">Texture1D</span>&lt;<span class="pl-k">float4</span>&gt; IniParams : <span class="pl-c1">register</span>(t120);
+<span class="pl-c1">Texture2D</span>&lt;<span class="pl-k">float4</span>&gt; Coat      : <span class="pl-c1">register</span>(t0);
+<span class="pl-k">#if</span> VERTEX_SHADER
+<span class="pl-k">void</span> <span class="pl-c1">main</span>(<span class="pl-k">uint</span> id : <span class="pl-c1">SV_VertexID</span>, <span class="pl-k">out</span> <span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>)
+{
+    <span class="pl-k">float2</span> corner = <span class="pl-k">float2</span>(id &amp; <span class="pl-c1">1</span>, id &gt;&gt; <span class="pl-c1">1</span>);
+    pos = <span class="pl-k">float4</span>(corner.x * <span class="pl-c1">2</span> - <span class="pl-c1">1</span>, <span class="pl-c1">1</span> - corner.y * <span class="pl-c1">2</span>, <span class="pl-c1">0</span>, <span class="pl-c1">1</span>);
+}
+<span class="pl-k">#endif</span>
+<span class="pl-k">#if</span> PIXEL_SHADER
+<span class="pl-k">float4</span> <span class="pl-c1">main</span>(<span class="pl-k">float4</span> pos : <span class="pl-c1">SV_Position</span>) : <span class="pl-c1">SV_Target0</span>
+{
+    <span class="pl-k">float4</span> coat = Coat.<span class="pl-c1">Load</span>(<span class="pl-k">int3</span>(pos.xy, <span class="pl-c1">0</span>));
+    <span class="pl-k">return</span> IniParams[<span class="pl-c1">200</span>].x == <span class="pl-c1">1</span> ? coat * <span class="pl-k">float4</span>(<span class="pl-c1">1</span>, <span class="pl-c1">0.4</span>, <span class="pl-c1">0.4</span>, <span class="pl-c1">1</span>) : coat;
+}
+<span class="pl-k">#endif</span></pre></div>
+<p>With the <code>Red</code> switch on, the coat is redder. The vertex shader places the 4 corners of a square that fills the
+texture. The texture is the size of the file it replaces unless <code>size</code> says otherwise. Timbre's <strong>Model</strong> shows it
+too. Every key is in <a href="description.html#renders-rendername">Renders</a>.</p>
+<p>Timbre draws it while the game is closed, from your compiled shader. After each edit, close the game, then close and
+open Timbre, as in <a href="#your-first-shader">Your first shader</a>. Until Timbre has drawn it, the game wears the file it
+replaces.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="compute-a-texture-before-a-piece-draws"><a class="anchor" href="#compute-a-texture-before-a-piece-draws" aria-hidden="true">#</a>Compute a texture before a piece draws</h2><a id="user-content-compute-a-texture-before-a-piece-draws" class="anchor" aria-label="Permalink: Compute a texture before a piece draws" href="#compute-a-texture-before-a-piece-draws"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A compute shader can write a texture of your own just before a piece draws, such as a skin blended where an arm
+meets the body. State the texture and the pass that writes it, and read the texture by its name:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">texture</span>.<span class="pl-en">JoinedSkin</span>]
+<span class="pl-smi">size</span>   = [<span class="pl-c1">1024</span>, <span class="pl-c1">1024</span>]
+<span class="pl-smi">format</span> = <span class="pl-s"><span class="pl-pds">"</span>R16G16B16A16_FLOAT<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">pass</span>.<span class="pl-en">ArmJoin</span>]
+<span class="pl-smi">hlsl</span>         = <span class="pl-s"><span class="pl-pds">"</span>Shaders/ArmJoin.hlsl<span class="pl-pds">"</span></span>
+<span class="pl-smi">runs</span>         = <span class="pl-s"><span class="pl-pds">"</span>before Body<span class="pl-pds">"</span></span>
+<span class="pl-smi">again</span>        = <span class="pl-s"><span class="pl-pds">"</span>on change<span class="pl-pds">"</span></span>
+<span class="pl-smi">threads</span>      = { <span class="pl-smi">groups</span> = [<span class="pl-c1">128</span>, <span class="pl-c1">128</span>, <span class="pl-c1">1</span>] }
+<span class="pl-smi">into</span>         = [<span class="pl-s"><span class="pl-pds">"</span>JoinedSkin<span class="pl-pds">"</span></span>]
+<span class="pl-smi">inputs.cs-t1</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Feather.dds<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">material</span>.<span class="pl-en">Skin</span>]
+<span class="pl-smi">inputs.ps-t3</span> = <span class="pl-s"><span class="pl-pds">"</span>JoinedSkin<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">piece</span>.<span class="pl-en">Body</span>]
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>Skin<span class="pl-pds">"</span></span></pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-c1">Texture2D</span>&lt;<span class="pl-k">float4</span>&gt;   Feather    : <span class="pl-c1">register</span>(t1);
+<span class="pl-c1">RWTexture2D</span>&lt;<span class="pl-k">float4</span>&gt; JoinedSkin : <span class="pl-c1">register</span>(u0);
+[<span class="pl-c1">numthreads</span>(<span class="pl-c1">8</span>, <span class="pl-c1">8</span>, <span class="pl-c1">1</span>)]
+<span class="pl-k">void</span> <span class="pl-c1">main</span>(<span class="pl-k">uint3</span> id : <span class="pl-c1">SV_DispatchThreadID</span>) { JoinedSkin[id.xy] = Feather[id.xy]; }</pre></div>
+<p>The pass runs just before each draw of the piece's part. It writes the textures in <code>into</code> at the <code>u</code> registers your
+shader declares, in the same order. <code>again</code> says how often it runs:</p>
+<table>
+<thead>
+<tr>
+<th align="left"><code>again</code></th>
+<th align="left">The pass runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">
+<code>"every draw"</code>, or left out</td>
+<td align="left">At every draw of the part</td>
+</tr>
+<tr>
+<td align="left"><code>"once per model"</code></td>
+<td align="left">Once a frame for each character wearing it</td>
+</tr>
+<tr>
+<td align="left"><code>"on change"</code></td>
+<td align="left">Only when what it reads changes, such as the textures the part wears</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<strong><code>when</code> limits it.</strong> The pass runs only while its <code>when</code> holds. <code>Draw has</code>, joined to the rest by <code>and</code>, runs it
+only at the part's draws that bind that texture (<a href="description.html#conditions">Conditions</a>).</li>
+<li>
+<strong>It reads files and its part's textures.</strong> Name a file, the part's texture by role with <code>worn</code>, or the game's with
+<code>game</code>, as a material does (<a href="#read-the-parts-own-textures">Read the part's own textures</a>). A <code>part</code> is refused: a
+pass reads its own part only.</li>
+<li>
+<strong>A material without a shader of yours reads the texture too.</strong> The part's own shader reads it, as it reads a file.</li>
+<li>
+<strong>A pass nothing reads is not run.</strong> The log says so.</li>
+</ul>
+<p>Every key is in the <a href="description.html#passes-passname-texturename-and-buffername">Description reference</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="change-the-games-constants-before-a-piece-draws"><a class="anchor" href="#change-the-games-constants-before-a-piece-draws" aria-hidden="true">#</a>Change the game's constants before a piece draws</h2><a id="user-content-change-the-games-constants-before-a-piece-draws" class="anchor" aria-label="Permalink: Change the game's constants before a piece draws" href="#change-the-games-constants-before-a-piece-draws"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A pass can rewrite the numbers the game hands a piece's shader, such as the colours of its material, and the piece
+draws with your rows in their place. State a buffer of rows and a pass that reads the game's constant buffer and
+writes your buffer. Then have the material read your buffer at that register:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">buffer</span>.<span class="pl-en">Masked</span>]
+<span class="pl-smi">rows</span> = <span class="pl-c1">256</span>
+
+[<span class="pl-en">pass</span>.<span class="pl-en">Mask</span>]
+<span class="pl-smi">hlsl</span>          = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Mask.hlsl<span class="pl-pds">"</span></span>
+<span class="pl-smi">runs</span>          = <span class="pl-s"><span class="pl-pds">"</span>before Coat<span class="pl-pds">"</span></span>
+<span class="pl-smi">threads</span>       = { <span class="pl-smi">groups</span> = [<span class="pl-c1">4</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>] }
+<span class="pl-smi">into</span>          = [<span class="pl-s"><span class="pl-pds">"</span>Masked<span class="pl-pds">"</span></span>]
+<span class="pl-smi">inputs.cs-cb0</span> = { <span class="pl-smi">game</span> = <span class="pl-s"><span class="pl-pds">"</span>ps-cb4<span class="pl-pds">"</span></span> }
+
+[<span class="pl-en">material</span>.<span class="pl-en">Hem</span>]
+<span class="pl-smi">inputs.ps-cb4</span> = <span class="pl-s"><span class="pl-pds">"</span>Masked<span class="pl-pds">"</span></span></pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-k">cbuffer</span> Native : <span class="pl-c1">register</span>(b0) { <span class="pl-k">float4</span> native[<span class="pl-c1">256</span>]; };
+<span class="pl-c1">RWBuffer</span>&lt;<span class="pl-k">float4</span>&gt; Masked : <span class="pl-c1">register</span>(u0);
+[<span class="pl-c1">numthreads</span>(<span class="pl-c1">64</span>, <span class="pl-c1">1</span>, <span class="pl-c1">1</span>)]
+<span class="pl-k">void</span> <span class="pl-c1">main</span>(<span class="pl-k">uint3</span> id : <span class="pl-c1">SV_DispatchThreadID</span>) { Masked[id.x] = native[id.x] * <span class="pl-k">float4</span>(<span class="pl-c1">1</span>, <span class="pl-c1">0.5</span>, <span class="pl-c1">0.5</span>, <span class="pl-c1">1</span>); }</pre></div>
+<p>The pass runs before each draw of the piece's part and reads at <code>b0</code> what that draw binds at <code>ps-cb4</code>. The material
+reads your rows at <code>ps-cb4</code> only at draws the pass ran before. At any other draw, such as the piece's shadow, it
+reads the game's.</p>
+<p>This works only at a pixel shader's constant buffer, and only for a pass that runs at every draw. A pass with another
+<code>again</code> is not run.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="read-a-switch-a-number-the-clock-or-the-screens-size"><a class="anchor" href="#read-a-switch-a-number-the-clock-or-the-screens-size" aria-hidden="true">#</a>Read a switch, a number, the clock or the screen's size</h2><a id="user-content-read-a-switch-a-number-the-clock-or-the-screens-size" class="anchor" aria-label="Permalink: Read a switch, a number, the clock or the screen's size" href="#read-a-switch-a-number-the-clock-or-the-screens-size"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>params</code> sets the lanes <code>x0</code> to <code>w255</code> your shader reads from <code>t120</code>:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">wet</span>]
+<span class="pl-smi">params</span> = { <span class="pl-smi">x200</span> = <span class="pl-s"><span class="pl-pds">"</span>Wet<span class="pl-pds">"</span></span>, <span class="pl-smi">y200</span> = <span class="pl-c1">0.5</span>, <span class="pl-smi">x255</span> = { <span class="pl-smi">time</span> = <span class="pl-c1">1</span> }, <span class="pl-smi">y255</span> = { <span class="pl-smi">screen</span> = <span class="pl-s"><span class="pl-pds">"</span>width<span class="pl-pds">"</span></span> }, <span class="pl-smi">z255</span> = { <span class="pl-smi">screen</span> = <span class="pl-s"><span class="pl-pds">"</span>height<span class="pl-pds">"</span></span> } }</pre></div>
+<div class="highlight highlight-source-hlsl"><pre><span class="pl-c1">Texture1D</span>&lt;<span class="pl-k">float4</span>&gt; IniParams : <span class="pl-c1">register</span>(t120);
+<span class="pl-k">float</span> wet = IniParams[<span class="pl-c1">200</span>].x;   <span class="pl-c">// the Wet switch: 0 off, 1 on</span>
+<span class="pl-k">float</span> t   = IniParams[<span class="pl-c1">255</span>].x;   <span class="pl-c">// the clock in seconds, times 1</span>
+<span class="pl-k">float2</span> px = IniParams[<span class="pl-c1">255</span>].yz;  <span class="pl-c">// the size in pixels the game draws its scene at</span></pre></div>
+<table>
+<thead>
+<tr>
+<th align="left">A lane set to</th>
+<th align="left">Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A number</td>
+<td align="left">That number</td>
+</tr>
+<tr>
+<td align="left">A switch's name</td>
+<td align="left">Its choice: 1 on and 0 off; a numbered choice's number; a named choice's WWMI value; in a switch you wrote, the choice's place from 0</td>
+</tr>
+<tr>
+<td align="left"><code>{ time = 1 }</code></td>
+<td align="left">The clock in seconds, times that number</td>
+</tr>
+<tr>
+<td align="left">
+<code>{ screen = … }</code>, <code>"width"</code> or <code>"height"</code>
+</td>
+<td align="left">The width or height in pixels the game draws its scene at</td>
+</tr>
+<tr>
+<td align="left">A list of rows, each a <code>when</code> and a <code>value</code>
+</td>
+<td align="left">The value of the first row whose <code>when</code> holds</td>
+</tr>
+</tbody>
+</table>
+<p>A slider cannot be named. A lane you leave out reads 0.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="read-the-games-textures-and-buffers"><a class="anchor" href="#read-the-games-textures-and-buffers" aria-hidden="true">#</a>Read the game's textures and buffers</h2><a id="user-content-read-the-games-textures-and-buffers" class="anchor" aria-label="Permalink: Read the game's textures and buffers" href="#read-the-games-textures-and-buffers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">wet</span>]
+<span class="pl-smi">inputs.ps-t13</span>  = { <span class="pl-smi">game</span> = <span class="pl-s"><span class="pl-pds">"</span>matcap<span class="pl-pds">"</span></span>, <span class="pl-smi">part</span> = <span class="pl-c1">3</span> }   <span class="pl-c"><span class="pl-c">#</span> the game's matcap of part 3</span>
+<span class="pl-smi">inputs.ps-cb13</span> = { <span class="pl-smi">game</span> = <span class="pl-s"><span class="pl-pds">"</span>ps-cb4<span class="pl-pds">"</span></span> }             <span class="pl-c"><span class="pl-c">#</span> the game's pixel buffer 4, read at b13</span></pre></div>
+<p><code>game</code> at a texture takes a role of <a href="description.html#roles">Roles</a>, and <code>part</code> a part by its number or its name. The
+game's texture is bound only once Overtone has kept it from play on this machine, and only if the mod names its
+<code>object</code>. Until then your shader is skipped. You need no line for a game buffer read at the register the game binds
+it to.</p>
+<p>You can read only a game buffer that the game's shader for that part declares, and only up to the end of the
+256-byte block where that declaration ends. Otherwise the part draws in its own shader, and its piece in <strong>Model</strong>
+says <code>In the part's own shader: its shader is made for another of the game's shaders</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="replace-a-parts-own-shader"><a class="anchor" href="#replace-a-parts-own-shader" aria-hidden="true">#</a>Replace a part's own shader</h2><a id="user-content-replace-a-parts-own-shader" class="anchor" aria-label="Permalink: Replace a part's own shader" href="#replace-a-parts-own-shader"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Give the part or piece the material, rather than a layer:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">glass</span>]
+<span class="pl-smi">over</span> = <span class="pl-s"><span class="pl-pds">"</span>own<span class="pl-pds">"</span></span>
+<span class="pl-smi">hlsl</span> = { <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Glass.hlsl<span class="pl-pds">"</span></span> }
+
+[<span class="pl-en">piece</span>.<span class="pl-en">Visor</span>]
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>glass<span class="pl-pds">"</span></span></pre></div>
+<p>Where your shader cannot draw, the part's own shader draws instead. To draw only with your shader or not at all, add
+<code>only</code> to the <code>hlsl</code> table. The part then casts no shadow:</p>
+<div class="highlight highlight-source-toml"><pre><span class="pl-smi">hlsl</span> = { <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Glass.hlsl<span class="pl-pds">"</span></span>, <span class="pl-smi">only</span> = <span class="pl-c1">true</span> }</pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="ship-your-shaders"><a class="anchor" href="#ship-your-shaders" aria-hidden="true">#</a>Ship your shaders</h2><a id="user-content-ship-your-shaders" class="anchor" aria-label="Permalink: Ship your shaders" href="#ship-your-shaders"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Every file in the pack.</strong> A mod's <em>pack</em> is the folder that holds it with its other versions, or its own folder
+if there is none. A shader and the files it <code>#include</code>s are read from inside it; a path out of it is refused.</li>
+<li>
+<strong>Sizes.</strong> Each file up to 4 MiB, a shader and its includes up to 16 MiB and 64 files.</li>
+<li>
+<strong>Kept.</strong> Timbre keeps each compiled stage on this machine and compiles it again once its file changes.</li>
+<li>
+<strong>DXBC alone.</strong> Overtone converts and draws a shader shipped only as fxc's compiled file. It does the same with
+3DMigoto's cached file when the HLSL beside it does not compile.</li>
+<li>
+<strong>Room.</strong> A material reads at most 16 inputs and one game buffer by <code>game</code>. A vertex shader can read only what the
+game's vertex layout for the part carries. A vertex shader that leaves the shape keys unread draws in the part's
+own shader.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Cover part of a piece.</strong> A layer covers all of its part or piece.</li>
+<li>
+<strong>Patch the game's own shader.</strong> A <code>[ShaderRegex]</code> section is left out.</li>
+<li>
+<strong>Draw in another pass.</strong> Your shader draws in the colour pass alone.</li>
+<li>
+<strong>Blend another way.</strong> A WWMI layer blending any way but alpha, add, multiply, premultiplied or a fixed strength
+is left out.</li>
+<li>
+<strong>Move a parameter by a key that steps it.</strong> A variable no switch offers is sent at its first value.</li>
+<li>
+<strong>Run a compute shader another ini starts.</strong> A compute shader that another ini starts at <code>[Present]</code>, or one
+reading another mod, is left out.</li>
+<li>
+<strong>Let two compute shaders write one buffer.</strong> Where two of a mod's own compute shaders write the same buffer for the
+same switch choices, the pieces drawn from it are left out: which one wins depends on the order the ini runs them.</li>
+<li>
+<strong>Move a part of more than 256 bones.</strong> If the mod's own compute shader moves a part weighted to more than 256
+bones, the mod is not made native.</li>
+<li>
+<strong>See every moved part in ray tracing.</strong> With ray tracing on, a part the mod's own compute shader moves can be
+missing from reflections and ray-traced shadows.</li>
+<li>
+<strong>Run a hull or domain shader.</strong> A draw through one is left out.</li>
+<li>
+<strong>Run a geometry shader with ray tracing on.</strong> With ray tracing on, a layer with a geometry shader is left out. A
+part or piece whose only stage of yours is a geometry shader draws in its own shader.</li>
+<li>
+<strong>Fill one picture from two parts.</strong> Only the first part's pieces are drawn into it, and Timbre marks the line.</li>
+<li>
+<strong>Draw a piece into a picture without a shader of yours.</strong> Its material needs an <code>hlsl</code> or a <code>game_shader</code>. A piece
+cut by its part's <code>fx</code>, or moved by your compute shader, is left out too, and the log says so.</li>
+<li>
+<strong>Keep a picture from the frame before.</strong> A picture your pieces draw into is cleared at each use.</li>
+<li>
+<strong>Draw a texture from the clock, a slider or the game's textures.</strong> A <code>[render]</code> reads only the mod's files and its
+switches. Timbre marks a <code>game</code> or <code>worn</code> input, and a render that reads the clock is not made.</li>
+<li>
+<strong>See a pass in Timbre's model.</strong> It draws renders, never a pass.</li>
+<li>
+<strong>Run a pass anywhere but before a piece.</strong> <code>runs</code> takes only <code>before</code> and a piece's name.</li>
+<li>
+<strong>Give a pass a picture or <code>params</code>.</strong> A pass reads files, its own part's textures and the game's pixel constant
+buffers. One reading a picture of yours or <code>t120</code> is not run.</li>
+<li><strong>Draw it on a Mac or Linux.</strong></li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="description.html#materials-materialname">Description reference</a>: every key a material and a layer take.</li>
+<li>
+<a href="write-a-description.html">Write a description</a>: switches and conditions to show an effect by.</li>
+<li>
+<a href="troubleshoot.html">When a mod does not draw right</a>.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1211.0 and Overtone 26.1211.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="finishes.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Give a mod a finish</strong></a><a class="card later" href="write-a-description.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Write a description</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#turn-on-a-mods-effect">Turn on a mod's effect</a><a href="#when-an-effect-does-not-show">When an effect does not show</a><a href="#your-first-shader">Your first shader</a><a href="#how-overtone-runs-your-shader">How Overtone runs your shader</a><a href="#lay-an-effect-over-a-part">Lay an effect over a part</a><a href="#draw-an-effect-with-no-mesh">Draw an effect with no mesh</a><a href="#build-on-each-triangle-with-a-geometry-shader">Build on each triangle with a geometry shader</a><a href="#read-the-parts-own-textures">Read the part's own textures</a><a href="#read-a-texture-of-your-own">Read a texture of your own</a><a href="#read-pieces-drawn-into-a-picture">Read pieces drawn into a picture</a><a href="#draw-a-texture-with-your-shader">Draw a texture with your shader</a><a href="#compute-a-texture-before-a-piece-draws">Compute a texture before a piece draws</a><a href="#change-the-games-constants-before-a-piece-draws">Change the game's constants before a piece draws</a><a href="#read-a-switch-a-number-the-clock-or-the-screens-size">Read a switch, a number, the clock or the screen's size</a><a href="#read-the-games-textures-and-buffers">Read the game's textures and buffers</a><a href="#replace-a-parts-own-shader">Replace a part's own shader</a><a href="#ship-your-shaders">Ship your shaders</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1211.0/Timbre_26.1211.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1211.0 · Overtone 26.1211.0 · MCP server 26.1211.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape a character's body · Tonewright</title>
+<meta name="description" content="Shape a character's body in one mod from the mod's **Body** page in Timbre and see it in game as you drag: the sliders, what 0 and below 0 mean, and taking a shape off.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/body.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Shape a character's body · Tonewright">
+<meta property="og:description" content="Shape a character's body in one mod from the mod's **Body** page in Timbre and see it in game as you drag: the sliders, what 0 and below 0 mean, and taking a shape off.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1211.0/Timbre_26.1211.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html" aria-current="page">Shape a character's body</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Shape a character's body</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html" aria-current="page">Shape a character's body</a><a href="share-a-mod.html">Share a mod</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Play with mods</span></p>
+      <h1 class="rise" style="--i:1">Shape a character's body</h1>
+      <p class="lead rise" style="--i:2">Shape a character's body in one mod from the mod's **Body** page in Timbre and see it in game as you drag: the sliders, what 0 and below 0 mean, and taking a shape off.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>3 min read</span><span>Timbre 26.1211.0 · Overtone 26.1211.0</span></p>
+      
+      <div class="prose"><p>Give a character a fuller bust, wider hips or slimmer arms in an outfit you wear, with no body mod made for it.</p>
+<ul>
+<li>
+<strong>See it in game as you drag.</strong> The running game follows the sliders; <strong>Save</strong> keeps the shape.</li>
+<li>
+<strong>Each outfit its own shape.</strong> A slim outfit and a voluptuous one each take the values that suit them.</li>
+<li>
+<strong>Clothes follow the skin.</strong> A top moves with the chest it covers.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Timbre holds a mod of the character that draws its body (<a href="add-mods.html">Add your mods</a>).</li>
+<li>To see the shape as you drag, the game is running with Overtone and the character wears that mod
+(<a href="play.html">Play with Overtone</a>).</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-shape"><a class="anchor" href="#your-first-shape" aria-hidden="true">#</a>Your first shape</h2><a id="user-content-your-first-shape" class="anchor" aria-label="Permalink: Your first shape" href="#your-first-shape"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>About a minute, with the game and Timbre side by side.</p>
+<ol>
+<li>In the <strong>Library</strong>, open the character's page and click the mod.</li>
+<li>Click <strong>Body</strong>, beside <strong>Model</strong>. The page shows the character wearing the mod, every slider at <code>0%</code>.</li>
+<li>Drag <strong>Fuller</strong> to <code>+60%</code>. The model on the page and the character in game fill out as you drag.</li>
+<li>Click <strong>Save</strong>. The foot says the shape is saved, and the game keeps it from then on.</li>
+</ol>
+<p>Leave the page without saving and the game goes back to the saved shape within a few seconds.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-sliders"><a class="anchor" href="#the-sliders" aria-hidden="true">#</a>The sliders</h2><a id="user-content-the-sliders" class="anchor" aria-label="Permalink: The sliders" href="#the-sliders"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Click a part in the index on the left to bring its sliders up and the model close to it. Sliders add up.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Part</th>
+<th align="left">Sliders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Whole body</strong></td>
+<td align="left">
+<strong>Fuller</strong>; <strong>Toned</strong>, firmer and more muscled</td>
+</tr>
+<tr>
+<td align="left"><strong>Chest and shoulders</strong></td>
+<td align="left">
+<strong>Bust</strong>; <strong>Bust lift</strong>; <strong>Bust firmness</strong>; <strong>Bust spacing</strong>; <strong>Shoulders</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Waist and belly</strong></td>
+<td align="left">
+<strong>Waist</strong>; <strong>Belly</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Hips and legs</strong></td>
+<td align="left">
+<strong>Hips</strong>; <strong>Glutes</strong>; <strong>Thighs</strong>; <strong>Calves</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Arms</strong></td>
+<td align="left">
+<strong>Upper arms</strong>; <strong>Forearms</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-a-value-means"><a class="anchor" href="#what-a-value-means" aria-hidden="true">#</a>What a value means</h2><a id="user-content-what-a-value-means" class="anchor" aria-label="Permalink: What a value means" href="#what-a-value-means"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>0 is the mod as its author made it.</strong> Each slider runs from <code>−400%</code> to <code>400%</code>, the tick at <code>100%</code> a full step. A
+value adds to the mod's shape, so <code>+30%</code> on a slim outfit and on a voluptuous one gives each a little more of its own.</li>
+<li>
+<strong>Below 0, a fuller mod first comes back to the character's own shape.</strong> <strong>Hips</strong>, <strong>Glutes</strong> and <strong>Thighs</strong> at
+<code>−100%</code> take a part the author made fuller back to the game's shape; past it, the part slims further.</li>
+<li>
+<strong>Below 0, the bust gets smaller in its own shape.</strong> <strong>Bust</strong> at <code>−100%</code> makes each breast about a third of its
+size, as round or pointed as the author made it.</li>
+<li>
+<strong>Type a value to set it exactly.</strong> Click the value beside a slider, type a number and press <strong>Enter</strong>.</li>
+<li>
+<strong>A hatched track means a piece folds past there.</strong> The row names the piece: look at it before you save.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="undo-reset-and-take-a-shape-off"><a class="anchor" href="#undo-reset-and-take-a-shape-off" aria-hidden="true">#</a>Undo, reset and take a shape off</h2><a id="user-content-undo-reset-and-take-a-shape-off" class="anchor" aria-label="Permalink: Undo, reset and take a shape off" href="#undo-reset-and-take-a-shape-off"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">To</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Put one slider back to <code>0%</code>
+</td>
+<td align="left">Double-click it</td>
+</tr>
+<tr>
+<td align="left">Step back or forward</td>
+<td align="left">
+<strong>Undo</strong> or <strong>Redo</strong>; a whole drag is one step</td>
+</tr>
+<tr>
+<td align="left">Take the shape off</td>
+<td align="left">
+<strong>Reset all</strong>, then <strong>Save</strong>
+</td>
+</tr>
+<tr>
+<td align="left">See the mod's own shape</td>
+<td align="left">Hold <strong>Before</strong>, or <strong>B</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="when-the-shape-is-not-enough"><a class="anchor" href="#when-the-shape-is-not-enough" aria-hidden="true">#</a>When the shape is not enough</h2><a id="user-content-when-the-shape-is-not-enough" class="anchor" aria-label="Permalink: When the shape is not enough" href="#when-the-shape-is-not-enough"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Case</th>
+<th align="left">Result</th>
+<th align="left">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A piece on bones of its own, such as armour</td>
+<td align="left">Stays its size, the body under it held back</td>
+<td align="left">Lower the slider</td>
+</tr>
+<tr>
+<td align="left">Two mods worn together, such as an outfit and a skin</td>
+<td align="left">Each shaped by its own values; the one under may show through</td>
+<td align="left">Set both alike</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Belly</strong> below 0 on a mod made rounder</td>
+<td align="left">Comes back only a little</td>
+<td align="left">Nothing yet</td>
+</tr>
+<tr>
+<td align="left">A mod you edit in Blender</td>
+<td align="left">Shaped again once you save it there</td>
+<td align="left">Nothing</td>
+</tr>
+<tr>
+<td align="left">A mod updated to a new version</td>
+<td align="left">Keeps its shape</td>
+<td align="left">Nothing</td>
+</tr>
+<tr>
+<td align="left">A mod you were sent, or split or regrouped</td>
+<td align="left">Arrives unshaped</td>
+<td align="left">Set its shape again</td>
+</tr>
+<tr>
+<td align="left"><strong>No body shape for this mod yet</strong></td>
+<td align="left">The mod draws no body, or Overtone has no body for the character</td>
+<td align="left">Nothing yet</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="keys-on-the-body-page"><a class="anchor" href="#keys-on-the-body-page" aria-hidden="true">#</a>Keys on the Body page</h2><a id="user-content-keys-on-the-body-page" class="anchor" aria-label="Permalink: Keys on the Body page" href="#keys-on-the-body-page"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>B</strong></td>
+<td align="left">Held, shows the mod's own shape</td>
+</tr>
+<tr>
+<td align="left"><strong>Ctrl+Z</strong></td>
+<td align="left">Undo</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Ctrl+Shift+Z</strong>, <strong>Ctrl+Y</strong>
+</td>
+<td align="left">Redo</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Give every outfit of a character one shape at once, or copy a shape to another mod.</li>
+<li>Shape a part no slider names, or with a brush on the model.</li>
+<li>Make the character taller, or the limbs longer.</li>
+<li>Change the shape from the overlay in game.</li>
+<li>Shape a character wearing no mod.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li><a href="faces.html">Give a character an expression</a></li>
+<li><a href="outfits.html">Mix outfits and loadouts</a></li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1211.0 and Overtone 26.1211.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="faces.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Give a character an expression</strong></a><a class="card later" href="share-a-mod.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Share a mod</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-shape">Your first shape</a><a href="#the-sliders">The sliders</a><a href="#what-a-value-means">What a value means</a><a href="#undo-reset-and-take-a-shape-off">Undo, reset and take a shape off</a><a href="#when-the-shape-is-not-enough">When the shape is not enough</a><a href="#keys-on-the-body-page">Keys on the Body page</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1211.0/Timbre_26.1211.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1211.0 · Overtone 26.1211.0 · MCP server 26.1211.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>
