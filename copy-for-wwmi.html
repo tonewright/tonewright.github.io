@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy a mod for WWMI-Tools · Tonewright</title>
+<meta name="description" content="How to write a copy of a mod that WWMI-Tools can export, to make a WWMI version of it too.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/copy-for-wwmi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Copy a mod for WWMI-Tools · Tonewright">
+<meta property="og:description" content="How to write a copy of a mod that WWMI-Tools can export, to make a WWMI version of it too.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1218.0/Timbre_26.1218.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="share-a-mod.html">Send a mod to a friend</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html" aria-current="page">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Copy a mod for WWMI-Tools</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="share-a-mod.html">Send a mod to a friend</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html" aria-current="page">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Copy a mod for WWMI-Tools</h1>
+      <p class="lead rise" style="--i:2">How to write a copy of a mod that WWMI-Tools can export, to make a WWMI version of it too.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>4 min read</span><span>Timbre 26.1218.0 · Overtone 26.1218.0</span></p>
+      
+      <div class="prose"><p>A mod you edit in Blender with Overtone names its bones by what they are, and WWMI-Tools wants its own numbers. One
+button writes a copy WWMI-Tools exports as it is:</p>
+<ul>
+<li>
+<strong>No renaming.</strong> Vertex groups, pieces, UV maps, colours and shape keys get the names WWMI-Tools reads.</li>
+<li>
+<strong>Your mod stays as it is.</strong> The copy is a new <code>.blend</code>. Your open scene and your mod do not change.</li>
+<li>
+<strong>The WWMI mod is yours.</strong> You export it in WWMI-Tools, and its ini, textures and toggles are yours to write.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>The mod is open in Blender (<a href="edit-in-blender.html#open-a-mod-and-save-it">Open a mod and save it</a>).</li>
+<li>You have WWMI-Tools, and the character's folder it makes from a frame dump with <strong>Extract Objects From Dump</strong>: the one
+holding <code>Metadata.json</code>. Extract the character again if the game has updated since.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="copy-the-mod"><a class="anchor" href="#copy-the-mod" aria-hidden="true">#</a>Copy the mod</h2><a id="user-content-copy-the-mod" class="anchor" aria-label="Permalink: Copy the mod" href="#copy-the-mod"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Save the scene with <strong>Ctrl+S</strong>.</li>
+<li>Press <strong>N</strong> for the sidebar and open <strong>Overtone → To and from WWMI-Tools</strong>.</li>
+<li>In <strong>Object Sources</strong>, pick the character's folder, the one you would pick there in WWMI-Tools.</li>
+<li>Press <strong>Copy for WWMI-Tools</strong>. A file window opens in that folder, with a name filled in.</li>
+<li>Choose a place outside the mod's own folder, and confirm. A message says where the copy is, and what was changed or
+left out.</li>
+</ol>
+<p>If a file of that name is there, Blender asks before it is replaced, as you may have worked in it.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="export-it"><a class="anchor" href="#export-it" aria-hidden="true">#</a>Export it</h2><a id="user-content-export-it" class="anchor" aria-label="Permalink: Export it" href="#export-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Open the copy in a Blender that has WWMI-Tools, and open its panel in the sidebar.</li>
+<li>If the message told you to set <strong>Mode</strong>, fill the panel as the table below says. Otherwise it is filled, and the mod
+goes to a folder beside the copy, with the copy's name.</li>
+<li>Press <strong>Export Mod</strong>.</li>
+<li>Add the textures and toggles to the exported mod.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">In WWMI-Tools</th>
+<th align="left">Set it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Mode</strong></td>
+<td align="left"><strong>Export Mod</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Skeleton</strong></td>
+<td align="left"><strong>Merged</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Components</strong></td>
+<td align="left">The <code>WWMI</code> collection</td>
+</tr>
+<tr>
+<td align="left"><strong>Object Sources</strong></td>
+<td align="left">The folder you picked for the copy</td>
+</tr>
+<tr>
+<td align="left"><strong>Mod Folder</strong></td>
+<td align="left">An empty folder for the mod. Left empty, the mod's files land wherever Blender was started.</td>
+</tr>
+<tr>
+<td align="left"><strong>Mirror Mesh</strong></td>
+<td align="left">On</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-to-check-in-the-copy"><a class="anchor" href="#what-to-check-in-the-copy" aria-hidden="true">#</a>What to check in the copy</h2><a id="user-content-what-to-check-in-the-copy" class="anchor" aria-label="Permalink: What to check in the copy" href="#what-to-check-in-the-copy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Why</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A piece no longer swings by itself</td>
+<td align="left">WWMI has no number for its bones, so their weights went to the nearest bone above</td>
+<td align="left">Nothing, or weight it to the character's own hair or skirt bones, then copy again</td>
+</tr>
+<tr>
+<td align="left">A shape key is missing</td>
+<td align="left">It is the mod's own, and the game has no number for it; or it is muted</td>
+<td align="left">Add it by hand as WWMI-Tools' own custom shape key; or unmute it, save and copy again</td>
+</tr>
+<tr>
+<td align="left">All shape keys of a piece are missing</td>
+<td align="left">A modifier beside <strong>Armature</strong> is on</td>
+<td align="left">Turn off the modifier in the viewport, save and copy again</td>
+</tr>
+<tr>
+<td align="left">A piece is missing</td>
+<td align="left">It was hidden when you saved, or it belongs to another of the mod's models</td>
+<td align="left">Show it and copy again, or copy again with that model's folder</td>
+</tr>
+<tr>
+<td align="left">Pieces of two choices lie over each other</td>
+<td align="left">A copy holds every piece a switch shows</td>
+<td align="left">Delete those you do not want, or give them toggles in the exported mod</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="when-nothing-is-written"><a class="anchor" href="#when-nothing-is-written" aria-hidden="true">#</a>When nothing is written</h2><a id="user-content-when-nothing-is-written" class="anchor" aria-label="Permalink: When nothing is written" href="#when-nothing-is-written"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">The message</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Save the scene first</code></td>
+<td align="left">Press <strong>Ctrl+S</strong>: the copy is made of the saved mod.</td>
+</tr>
+<tr>
+<td align="left"><code>there is no … in …: pick the folder … extracted the character into</code></td>
+<td align="left">Pick the folder that holds <code>Metadata.json</code>, not the frame dump it was made from.</td>
+</tr>
+<tr>
+<td align="left"><code>… does not hold this mod's parts: it is another character's, another outfit's, or from another version of the game</code></td>
+<td align="left">Pick the folder of the character and outfit the mod is for. If it is that one, extract the character again.</td>
+</tr>
+<tr>
+<td align="left"><code>… is from a version of the game Overtone does not know: extract the character again with …, or update Overtone if you just did</code></td>
+<td align="left">Extract the character again. If you just did, the game is newer than your Overtone: update Overtone.</td>
+</tr>
+<tr>
+<td align="left"><code>… and this mod are of two versions of the game, as they number … apart: extract the character again with …, or if you just did, this mod is the older one and cannot be copied</code></td>
+<td align="left">Extract the character again. If you just did, look for an update of the mod: one made before the game changed the character has no right numbers to give.</td>
+</tr>
+<tr>
+<td align="left"><code>… weighs on …, and neither it nor a bone above it has a number in …</code></td>
+<td align="left">Weight that piece to the character's own bones.</td>
+</tr>
+</tbody>
+</table>
+<p>A vertex on no bone, or UV maps renamed or reordered, stops a copy as it stops a save: see
+<a href="edit-in-blender.html#when-a-save-is-not-taken">When a save is not taken</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Copy textures, switches, sliders or finishes.</strong> A WWMI mod has those in its ini. Write them there.</li>
+<li>
+<strong>Copy a mod of several models at once.</strong> Each model has its own folder, so make a copy for each.</li>
+<li>
+<strong>Copy a mod of a game WWMI-Tools does not export.</strong> The button is not there.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="edit-in-blender.html">Edit a mod in Blender</a>: change the mod itself.</li>
+<li>
+<a href="create-a-mod.html#if-you-have-a-blend-made-for-wwmi-tools">If you have a <code>.blend</code> made for WWMI-Tools</a>: the other way round.</li>
+<li>
+<a href="bones.html#wwmi-numbers">Bones' names</a>: how a WWMI number finds its bone.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1218.0 and Overtone 26.1218.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="paint-weights.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Paint weights in Blender</strong></a><a class="card later" href="paint.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Paint a mod's textures</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#copy-the-mod">Copy the mod</a><a href="#export-it">Export it</a><a href="#what-to-check-in-the-copy">What to check in the copy</a><a href="#when-nothing-is-written">When nothing is written</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1218.0/Timbre_26.1218.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1218.0 · Overtone 26.1218.0 · MCP server 26.1218.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>
