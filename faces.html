@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give a character an expression · Tonewright</title>
+<meta name="description" content="Choose, change and save a character's expression, in the overlay or in Timbre, and pick one of eight with a key.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/faces.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Give a character an expression · Tonewright">
+<meta property="og:description" content="Choose, change and save a character's expression, in the overlay or in Timbre, and pick one of eight with a key.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html" aria-current="page">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Give a character an expression</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html" aria-current="page">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Play with mods</span></p>
+      <h1 class="rise" style="--i:1">Give a character an expression</h1>
+      <p class="lead rise" style="--i:2">Choose, change and save a character's expression, in the overlay or in Timbre, and pick one of eight with a key.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>6 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>Give any character a smile, a wink or a pout while you play. It works on the character's own face and on most face
+mods. The character still blinks.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Start the game with Overtone (<a href="play.html">Play with Overtone</a>).</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-expression"><a class="anchor" href="#your-first-expression" aria-hidden="true">#</a>Your first expression</h2><a id="user-content-your-first-expression" class="anchor" aria-label="Permalink: Your first expression" href="#your-first-expression"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Press <strong>Home</strong> in the game. The overlay opens.</li>
+<li>Press <strong>Ctrl+3</strong>, or click <strong>Expressions</strong> at the top. You see the expressions for the character on screen.</li>
+<li>Click <code>Smile</code>. The character smiles.</li>
+<li>Click <code>Smile</code> again. The character's own face comes back.</li>
+</ol>
+<p>Each character keeps its own expression, and still wears it the next time you play. You don't need to save.</p>
+<p><strong>Strength</strong> is under the list. It sets how strong the expression is and starts at 80%. It stays the same when you pick
+another expression.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-expressions-you-get"><a class="anchor" href="#the-expressions-you-get" aria-hidden="true">#</a>The expressions you get</h2><a id="user-content-the-expressions-you-get" class="anchor" aria-label="Permalink: The expressions you get" href="#the-expressions-you-get"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>They are under <strong>Built in</strong>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Kind</th>
+<th align="left">Expressions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Still faces</td>
+<td align="left">
+<code>Smile</code>, <code>Grin</code>, <code>Wink</code>, <code>Smug</code>, <code>Surprised</code>, <code>Angry</code>, <code>Sad</code>, <code>Content</code>, <code>Bored</code>, <code>Scared</code>, <code>Crossed eyes</code>, <code>Sultry</code>, <code>Laugh</code>, <code>Blissful</code>, <code>Dazed</code>, <code>Blank</code>, <code>Shocked</code>, <code>Scream</code>, <code>Tearful</code>, <code>Worried</code>, <code>Puppy eyes</code>, <code>Embarrassed</code>, <code>Pout</code>, <code>Disgusted</code>, <code>Gritted teeth</code>, <code>Determined</code>, <code>Suspicious</code>, <code>Kiss</code>, <code>Yawn</code>, <code>Asleep</code>, <code>Cat smile</code>, <code>Puffed cheeks</code>, <code>Puzzled</code>, <code>Bedroom eyes</code>, <code>Shy</code>, <code>Wince</code>, <code>Whistle</code>, <code>Beaming</code>, <code>Goofy</code>, <code>Maniacal</code>, <code>Horrified</code>, <code>Frustrated</code>, <code>Duck face</code>
+</td>
+</tr>
+<tr>
+<td align="left">Tongue out</td>
+<td align="left">
+<code>Ahegao</code>, <code>Tongue out</code>, <code>Bleh</code>, <code>Lick left</code>, <code>Lick right</code>, <code>Tongue tip</code>, <code>Cheeky</code>
+</td>
+</tr>
+<tr>
+<td align="left">Moods: the face changes for a moment now and then</td>
+<td align="left">
+<code>Cheerful</code>, <code>Flirty</code>, <code>Drowsy</code>, <code>Nervous</code>, <code>Naughty</code>, <code>Hungry</code>, <code>Taunting</code>, <code>Side eye</code>
+</td>
+</tr>
+<tr>
+<td align="left">Moving faces that repeat</td>
+<td align="left">
+<code>Panting</code>, <code>Chewing</code>, <code>Rolling eyes</code>, <code>Moaning</code>, <code>Giggle</code>
+</td>
+</tr>
+<tr>
+<td align="left">Moving faces that play once and stay on the last face</td>
+<td align="left">
+<code>Lick lips</code>, <code>Blown kiss</code>, <code>Slow wink</code>, <code>Gasp</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Some faces can't make every expression. The overlay hides those. Timbre lists them under <strong>Can't be worn</strong> and says why.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="change-one-part-of-the-face"><a class="anchor" href="#change-one-part-of-the-face" aria-hidden="true">#</a>Change one part of the face</h2><a id="user-content-change-one-part-of-the-face" class="anchor" aria-label="Permalink: Change one part of the face" href="#change-one-part-of-the-face"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Use the rows under <strong>Piece by piece</strong>. Click the arrows on a row, or point at it and press <strong>Left</strong> or <strong>Right</strong>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Row</th>
+<th align="left">Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Brows</code></td>
+<td align="left">
+<code>Happy</code>, <code>Raised</code>, <code>One raised</code>, <code>Flat</code>, <code>Sad</code>, <code>Angry</code>
+</td>
+</tr>
+<tr>
+<td align="left"><code>Eyes</code></td>
+<td align="left">
+<code>Smiling</code>, <code>Half closed</code>, <code>Closed</code>, <code>Wink</code>, <code>Wide</code>, <code>Angry</code>
+</td>
+</tr>
+<tr>
+<td align="left"><code>Gaze</code></td>
+<td align="left">
+<code>Up</code>, <code>Down</code>, <code>Left</code>, <code>Right</code>, <code>Crossed</code>, <code>Small pupils</code>
+</td>
+</tr>
+<tr>
+<td align="left"><code>Mouth</code></td>
+<td align="left">
+<code>Smile</code>, <code>Smirk</code>, <code>Laugh</code>, <code>Open</code>, <code>Round</code>, <code>Angry</code>
+</td>
+</tr>
+<tr>
+<td align="left"><code>Tongue</code></td>
+<td align="left">
+<code>Out</code>, <code>Down</code>, <code>Up</code>, <code>Left</code>, <code>Right</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>As worn</strong> takes the part from the expression you picked. <strong>Own</strong> gives the part back to the game.</p>
+<p>Your changes are lost when you pick an expression or quit the game. Save them to keep them.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="save-a-face-of-your-own"><a class="anchor" href="#save-a-face-of-your-own" aria-hidden="true">#</a>Save a face of your own</h2><a id="user-content-save-a-face-of-your-own" class="anchor" aria-label="Permalink: Save a face of your own" href="#save-a-face-of-your-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Change a row under <strong>Piece by piece</strong>.</li>
+<li>Press <strong>Save</strong>, or <strong>Ctrl+S</strong>. A name field opens.</li>
+<li>Type a name no other expression has and press <strong>Enter</strong>. The face appears under <strong>Yours</strong>.</li>
+</ol>
+<p>You can use it on every character whose face can make it. A saved face holds still, even if you made it from a mood or a
+moving face.</p>
+<p>To delete it, wear it and press <strong>Delete</strong> twice. The first press only asks. The face also goes from every other character
+who wears it, from your loadouts and from the eight quick ones.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="change-expression-with-one-key"><a class="anchor" href="#change-expression-with-one-key" aria-hidden="true">#</a>Change expression with one key</h2><a id="user-content-change-expression-with-one-key" class="anchor" aria-label="Permalink: Change expression with one key" href="#change-expression-with-one-key"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Hold a key to see eight expressions at the bottom of the screen. No key is set until you choose one:</p>
+<ol>
+<li>In the overlay, open <strong>Settings → Keys</strong> and set <strong>Quick expressions</strong> (<a href="play.html#in-game-keys">In-game keys</a>).</li>
+<li>Press <code>Save 1 change</code>.</li>
+<li>Hold your key in the game. The eight expressions appear.</li>
+<li>Point at one, or press its number. The character shows it.</li>
+<li>Let go of the key. The character keeps it.</li>
+</ol>
+<p>Let go on the expression the character already wears to take it off. Press <strong>Esc</strong> or point away from them all to
+change nothing.</p>
+<p>To choose your own eight, open <strong>Expressions</strong> in the overlay, point at an expression and press <strong>1</strong> to <strong>8</strong>. Every
+character has the same eight.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="edit-expressions-in-timbre"><a class="anchor" href="#edit-expressions-in-timbre" aria-hidden="true">#</a>Edit expressions in Timbre</h2><a id="user-content-edit-expressions-in-timbre" class="anchor" aria-label="Permalink: Edit expressions in Timbre" href="#edit-expressions-in-timbre"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>In Timbre you see the face on a model and can change it in more detail.</p>
+<ol>
+<li>Open the character's page and click <strong>Expressions</strong>.</li>
+<li>Click an expression. The model shows it. If the game is running, so does the character on screen.</li>
+<li>Press <strong>Wear</strong> to keep it on the character.</li>
+</ol>
+<p>To change it:</p>
+<ol>
+<li>Change a row under <strong>Piece by piece</strong>, or open <strong>Shape keys</strong> and drag a slider. A shape key is one small movement of
+the face, such as closing the left eye.</li>
+<li>Press <strong>Save</strong>. A face of yours is saved over the old one. For any other, a <strong>Name</strong> field opens, filled with
+<code>My face</code>.</li>
+<li>Type a name and press <strong>Save</strong> again. The character wears your new face.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Button</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Take off</strong></td>
+<td align="left">Gives the character's own face back</td>
+</tr>
+<tr>
+<td align="left"><strong>Discard</strong></td>
+<td align="left">Drops a change you haven't saved</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="left">Deletes a face of yours, after asking</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Whole body</strong>, <strong>Face</strong>
+</td>
+<td align="left">Moves the camera on the model</td>
+</tr>
+</tbody>
+</table>
+<p>A dot beside a name means you changed it and haven't saved. Timbre keeps the change until you quit, and asks before it
+quits.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="make-a-new-expression-in-timbre"><a class="anchor" href="#make-a-new-expression-in-timbre" aria-hidden="true">#</a>Make a new expression in Timbre</h2><a id="user-content-make-a-new-expression-in-timbre" class="anchor" aria-label="Permalink: Make a new expression in Timbre" href="#make-a-new-expression-in-timbre"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>On the character's <strong>Expressions</strong> page, click <strong>New expression</strong>. You start from the character's own face.</li>
+<li>Under <strong>Add a shape key</strong>, click a part of the face, or type in <strong>Search shape keys</strong>. The names are the game's own,
+such as <code>M_Laugh</code>.</li>
+<li>Point at a name. The model shows what it does.</li>
+<li>Click it to add it. Click it again to take it out.</li>
+<li>Drag its slider. Above 100% it goes further than the game does and can tear the face.</li>
+<li>Press <strong>Save</strong>, type a name and press <strong>Save</strong> again. The face appears under <strong>Yours</strong>, and the character wears it.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="wear-an-expression-a-mod-ships"><a class="anchor" href="#wear-an-expression-a-mod-ships" aria-hidden="true">#</a>Wear an expression a mod ships</h2><a id="user-content-wear-an-expression-a-mod-ships" class="anchor" aria-label="Permalink: Wear an expression a mod ships" href="#wear-an-expression-a-mod-ships"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Some mods come with expressions of their own. While the character wears the mod, they are in the list under <code>From</code> and
+the mod's name. Take the mod off and they go too.</p>
+<p>If a mod's expression has the name of one under <strong>Built in</strong>, you see the mod's. If it has the name of one of yours, you
+see yours.</p>
+<p>To add expressions to a mod, see
+<a href="write-a-description.html#give-the-character-an-expression">Give the character an expression</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="when-it-does-not-work"><a class="anchor" href="#when-it-does-not-work" aria-hidden="true">#</a>When it does not work</h2><a id="user-content-when-it-does-not-work" class="anchor" aria-label="Permalink: When it does not work" href="#when-it-does-not-work"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">
+<code>No expressions for this character yet</code>, and the character wears a face mod</td>
+<td align="left">Install the mod's update once its author makes one (<a href="add-mods.html#update-a-mod">Update a mod</a>).</td>
+</tr>
+<tr>
+<td align="left">The same, with no face mod</td>
+<td align="left">Open the overlay's <strong>Expressions</strong> page with the character on screen. If it still says so, update Overtone when Timbre offers it.</td>
+</tr>
+<tr>
+<td align="left"><code>This mod's face has none</code></td>
+<td align="left">This face mod can't change expression. Take it off to use expressions.</td>
+</tr>
+<tr>
+<td align="left">No <code>Tongue</code> row, or tongue faces are missing</td>
+<td align="left">Overtone can't find the mouth on this face. Wear the character's own face for a tongue face.</td>
+</tr>
+<tr>
+<td align="left">
+<code>No face to show here yet</code> on Timbre's model</td>
+<td align="left">Turn on a mod for the character, or <a href="create-a-mod.html#1-dump-the-character">dump the character</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>This mod's face was made for another version of the game, so its expressions can't be shown on it here.</code></td>
+<td align="left">Look at the expression in the game instead.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="keys-on-the-expressions-page-in-game"><a class="anchor" href="#keys-on-the-expressions-page-in-game" aria-hidden="true">#</a>Keys on the Expressions page in game</h2><a id="user-content-keys-on-the-expressions-page-in-game" class="anchor" aria-label="Permalink: Keys on the Expressions page in game" href="#keys-on-the-expressions-page-in-game"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Arrow keys</td>
+<td align="left">Move around. On a row, <strong>Left</strong> and <strong>Right</strong> change it.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Enter</strong>, <strong>Space</strong>
+</td>
+<td align="left">Wear the expression, or take it off</td>
+</tr>
+<tr>
+<td align="left">
+<strong>1</strong> to <strong>8</strong>
+</td>
+<td align="left">Put the expression among the quick eight</td>
+</tr>
+<tr>
+<td align="left"><strong>Ctrl+S</strong></td>
+<td align="left">Save the face you made</td>
+</tr>
+<tr>
+<td align="left"><strong>Delete</strong></td>
+<td align="left">Take the expression off. If it is one of yours, press twice to delete it.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Rename a face of yours.</li>
+<li>Save a mood or a moving face of your own, unless you write it into a mod.</li>
+<li>Have the tongue out with the mouth shut.</li>
+<li>Make the eyes follow the camera.</li>
+<li>See an expression from far away. The game's own face comes back at a distance.</li>
+<li>Undo a change to an expression in Timbre's <strong>History</strong>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="outfits.html#loadouts">Mix outfits and loadouts</a>: a loadout also keeps each character's expression.</li>
+<li>
+<a href="play.html">Play with Overtone</a>: the overlay and every in-game key.</li>
+<li>
+<a href="write-a-description.html#give-the-character-an-expression">Write a description</a>: give a mod expressions of its own.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="outfits.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Mix outfits and loadouts</strong></a><a class="card later" href="body.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Shape a character's body</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-expression">Your first expression</a><a href="#the-expressions-you-get">The expressions you get</a><a href="#change-one-part-of-the-face">Change one part of the face</a><a href="#save-a-face-of-your-own">Save a face of your own</a><a href="#change-expression-with-one-key">Change expression with one key</a><a href="#edit-expressions-in-timbre">Edit expressions in Timbre</a><a href="#make-a-new-expression-in-timbre">Make a new expression in Timbre</a><a href="#wear-an-expression-a-mod-ships">Wear an expression a mod ships</a><a href="#when-it-does-not-work">When it does not work</a><a href="#keys-on-the-expressions-page-in-game">Keys on the Expressions page in game</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

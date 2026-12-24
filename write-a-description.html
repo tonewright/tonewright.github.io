@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a description · Tonewright</title>
+<meta name="description" content="Change a mod by hand: its switches, textures, outfits, sliders and expressions.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/write-a-description.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Write a description · Tonewright">
+<meta property="og:description" content="Change a mod by hand: its switches, textures, outfits, sliders and expressions.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html" aria-current="page">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Write a description</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html" aria-current="page">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Write a description</h1>
+      <p class="lead rise" style="--i:2">Change a mod by hand: its switches, textures, outfits, sliders and expressions.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>9 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>Every mod has a settings file, <code>overtone.mod.toml</code>. It says what each switch shows and what each part wears. Timbre
+writes it when you import or dump a mod. Edit it to add things an import can't, such as a third hairstyle or a key for
+a whole outfit.</p>
+<p>If you know WWMI's ini files:</p>
+<ul>
+<li>You use names, not hashes. Pieces have the names you gave them in Blender.</li>
+<li>A switch is one short table. There are no <code>if</code> blocks.</li>
+<li>Timbre marks mistakes as you type.</li>
+<li>You don't reload. A saved change shows in game a moment later.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>You need a mod in your library that Timbre imported (<a href="add-mods.html">Add your mods</a>) or dumped (<a href="create-a-mod.html">How to create a
+mod</a>).</li>
+<li>Start the game and wear the mod, so you see each change.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-change"><a class="anchor" href="#your-first-change" aria-hidden="true">#</a>Your first change</h2><a id="user-content-your-first-change" class="anchor" aria-label="Permalink: Your first change" href="#your-first-change"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Give a switch another key.</p>
+<ol>
+<li>In Timbre, open the mod's page and go to its <strong>Inside</strong> tab. You see its switches.</li>
+<li>Click a switch. The file opens at that switch, with a line such as <code>key = "5"</code>.</li>
+<li>Change <code>"5"</code> to <code>"Alt+5"</code>.</li>
+<li>Press <strong>Ctrl+S</strong>. If you made a mistake, Timbre underlines it.</li>
+<li>In game, press <strong>Alt+5</strong>. The switch changes. <strong>5</strong> alone does nothing now.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true">#</a>How it works</h2><a id="user-content-how-it-works" class="anchor" aria-label="Permalink: How it works" href="#how-it-works"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>A piece is one object in Blender.</strong> You use its name from there. A piece you don't mention is always drawn.</li>
+<li>
+<strong>A part is a section of the character.</strong> The game draws it, and it has a number, such as <code>Part 3</code> in Blender.</li>
+<li>
+<strong>A switch has choices.</strong> Each choice lists the pieces it shows and the textures it puts on.</li>
+<li>
+<strong>A condition joins switches.</strong> Use one when something depends on two of them.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="give-a-piece-several-looks"><a class="anchor" href="#give-a-piece-several-looks" aria-hidden="true">#</a>Give a piece several looks</h2><a id="user-content-give-a-piece-several-looks" class="anchor" aria-label="Permalink: Give a piece several looks" href="#give-a-piece-several-looks"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>List the choices in order. Here <strong>/</strong> goes from short to long to braid, and <strong>Alt+/</strong> goes back.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Hair</span>]
+<span class="pl-smi">name</span>       = <span class="pl-s"><span class="pl-pds">"</span>Hairstyle<span class="pl-pds">"</span></span>
+<span class="pl-smi">choices</span>    = [<span class="pl-s"><span class="pl-pds">"</span>Short<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Long<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Braid<span class="pl-pds">"</span></span>]
+<span class="pl-smi">default</span>    = <span class="pl-s"><span class="pl-pds">"</span>Long<span class="pl-pds">"</span></span>
+<span class="pl-smi">key</span>        = <span class="pl-s"><span class="pl-pds">"</span>/<span class="pl-pds">"</span></span>
+<span class="pl-smi">back</span>       = <span class="pl-s"><span class="pl-pds">"</span>Alt+/<span class="pl-pds">"</span></span>
+<span class="pl-smi">Short.show</span> = [<span class="pl-s"><span class="pl-pds">"</span>HairShort<span class="pl-pds">"</span></span>]
+<span class="pl-smi">Long.show</span>  = [<span class="pl-s"><span class="pl-pds">"</span>HairLong<span class="pl-pds">"</span></span>]
+<span class="pl-smi">Braid.show</span> = [<span class="pl-s"><span class="pl-pds">"</span>HairBraid<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Ribbon<span class="pl-pds">"</span></span>]</pre></div>
+<ul>
+<li>
+<code>Ribbon</code> shows only with the braid.</li>
+<li>
+<code>default</code> is where it starts. <code>name</code> is what players see.</li>
+<li>Set <code>wrap</code> to <code>false</code> to stop at the last choice.</li>
+</ul>
+<p>For a simple on-off switch, leave <code>choices</code> out and write <code>on.show</code>. Set <code>default</code> to <code>off</code> to start it off.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="change-textures-with-two-switches"><a class="anchor" href="#change-textures-with-two-switches" aria-hidden="true">#</a>Change textures with two switches</h2><a id="user-content-change-textures-with-two-switches" class="anchor" aria-label="Permalink: Change textures with two switches" href="#change-textures-with-two-switches"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>wear</code> changes a texture while a choice is on. If a texture depends on two switches, add a rule.</p>
+<p>Here <code>Dye</code> makes the jacket gold. With the hood up, the gold jacket needs another file.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Dye</span>]
+<span class="pl-smi">choices</span>           = [<span class="pl-s"><span class="pl-pds">"</span>Plain<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Gold<span class="pl-pds">"</span></span>]
+<span class="pl-smi">key</span>               = <span class="pl-s"><span class="pl-pds">"</span>8<span class="pl-pds">"</span></span>
+<span class="pl-smi">Gold.wear.3</span>       = { <span class="pl-smi">diffuse</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Jacket_Gold_D.dds<span class="pl-pds">"</span></span> }
+<span class="pl-smi">Gold.wear.Buttons</span> = { <span class="pl-smi">diffuse</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Buttons_Gold_D.dds<span class="pl-pds">"</span></span> }
+
+[<span class="pl-en">option</span>.<span class="pl-en">Hood</span>]
+<span class="pl-smi">key</span>     = <span class="pl-s"><span class="pl-pds">"</span>7<span class="pl-pds">"</span></span>
+<span class="pl-smi">on.show</span> = [<span class="pl-s"><span class="pl-pds">"</span>Hood<span class="pl-pds">"</span></span>]
+
+[[<span class="pl-en">rule</span>]]
+<span class="pl-smi">when</span>   = <span class="pl-s"><span class="pl-pds">'</span>Dye is Gold and Hood<span class="pl-pds">'</span></span>
+<span class="pl-smi">wear.3</span> = { <span class="pl-smi">diffuse</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Jacket_Gold_Hood_D.dds<span class="pl-pds">"</span></span> }</pre></div>
+<ul>
+<li>
+<code>wear.3</code> changes all of part 3. <code>wear.Buttons</code> changes only that piece.</li>
+<li>The rule wins over <code>Gold.wear.3</code>, because it asks for more.</li>
+<li>Don't let two switches set the same texture of the same part. If both can be on at once, the file is refused. Let one
+switch set it and write a rule for each mix (<a href="description.html#which-texture-wins">Which texture wins</a>).</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="show-a-piece-only-when-two-switches-agree"><a class="anchor" href="#show-a-piece-only-when-two-switches-agree" aria-hidden="true">#</a>Show a piece only when two switches agree</h2><a id="user-content-show-a-piece-only-when-two-switches-agree" class="anchor" aria-label="Permalink: Show a piece only when two switches agree" href="#show-a-piece-only-when-two-switches-agree"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Give the condition a name, then use it on the piece. Here the tattoo shows only with no socks and a short skirt.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">when</span>]
+<span class="pl-smi">bare_legs</span> = <span class="pl-s"><span class="pl-pds">'</span>not Socks and Skirt is Short<span class="pl-pds">'</span></span>
+
+[<span class="pl-en">piece</span>.<span class="pl-en">Tattoo</span>]
+<span class="pl-smi">when</span> = <span class="pl-s"><span class="pl-pds">'</span>bare_legs<span class="pl-pds">'</span></span></pre></div>
+<p><code>[piece."*"]</code> does this for every piece, and <code>[piece."3/*"]</code> for every piece of part 3. More you can write is in
+<a href="description.html#conditions">Conditions</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="put-on-a-whole-outfit-with-one-key"><a class="anchor" href="#put-on-a-whole-outfit-with-one-key" aria-hidden="true">#</a>Put on a whole outfit with one key</h2><a id="user-content-put-on-a-whole-outfit-with-one-key" class="anchor" aria-label="Permalink: Put on a whole outfit with one key" href="#put-on-a-whole-outfit-with-one-key"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A look sets several switches at once. The switches you don't name stay as they are.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">look</span>.<span class="pl-en">Beach</span>]
+<span class="pl-smi">key</span>   = <span class="pl-s"><span class="pl-pds">"</span>F5<span class="pl-pds">"</span></span>
+<span class="pl-smi">Top</span>   = <span class="pl-s"><span class="pl-pds">"</span>Bikini<span class="pl-pds">"</span></span>
+<span class="pl-smi">Shoes</span> = <span class="pl-c1">false</span>
+<span class="pl-smi">Hair</span>  = <span class="pl-s"><span class="pl-pds">"</span>Braid<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">look</span>.<span class="pl-en">Weather</span>]
+<span class="pl-smi">key</span>   = <span class="pl-s"><span class="pl-pds">"</span>F6<span class="pl-pds">"</span></span>
+<span class="pl-smi">steps</span> = [{ <span class="pl-smi">Top</span> = <span class="pl-s"><span class="pl-pds">"</span>Coat<span class="pl-pds">"</span></span>, <span class="pl-smi">Shoes</span> = <span class="pl-c1">true</span> }, { <span class="pl-smi">Top</span> = <span class="pl-s"><span class="pl-pds">"</span>Bikini<span class="pl-pds">"</span></span> }]</pre></div>
+<p><strong>F5</strong> puts on the beach look. <strong>F6</strong> puts on the coat and shoes, and the next press puts on the bikini. Players also
+find looks in the overlay's <strong>Outfit</strong>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="hide-one-of-the-games-parts"><a class="anchor" href="#hide-one-of-the-games-parts" aria-hidden="true">#</a>Hide one of the game's parts</h2><a id="user-content-hide-one-of-the-games-parts" class="anchor" aria-label="Permalink: Hide one of the game's parts" href="#hide-one-of-the-games-parts"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Overtone already hides the parts your pieces replace. To hide another one, write its number:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">remove</span>.<span class="pl-en">6</span>]</pre></div>
+<p>The game also wears some meshes under an outfit, such as a skirt's shadow. Hide one by the name <strong>Mix</strong> shows for it.
+Here it is hidden only while the skirt is short:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">remove</span>.<span class="pl-en">shadow</span>]
+<span class="pl-smi">underlayer</span> = <span class="pl-s"><span class="pl-pds">"</span>skirt shadow<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">mesh</span>.<span class="pl-en">shadow</span>]
+<span class="pl-smi">when</span> = <span class="pl-s"><span class="pl-pds">'</span>Skirt is Short<span class="pl-pds">'</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="make-a-body-shape-slider-move-smoothly"><a class="anchor" href="#make-a-body-shape-slider-move-smoothly" aria-hidden="true">#</a>Make a body-shape slider move smoothly</h2><a id="user-content-make-a-body-shape-slider-move-smoothly" class="anchor" aria-label="Permalink: Make a body-shape slider move smoothly" href="#make-a-body-shape-slider-move-smoothly"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>An imported mod that changes the body's shape already has a slider. Give it keys to hold:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">slider</span>.<span class="pl-en">Chest</span>]
+<span class="pl-smi">range</span>  = [<span class="pl-c1">0.0</span>, <span class="pl-c1">1.0</span>]
+<span class="pl-smi">key</span>    = <span class="pl-s"><span class="pl-pds">"</span>Up<span class="pl-pds">"</span></span>
+<span class="pl-smi">back</span>   = <span class="pl-s"><span class="pl-pds">"</span>Down<span class="pl-pds">"</span></span>
+<span class="pl-smi">rate</span>   = <span class="pl-c1">0.5</span>
+<span class="pl-smi">drives</span> = [{ <span class="pl-smi">shapekey</span> = <span class="pl-s"><span class="pl-pds">"</span>Chest<span class="pl-pds">"</span></span> }]</pre></div>
+<ul>
+<li>
+<code>shapekey</code> is the shape key's name in Blender. You can <a href="create-a-mod.html#4-add-a-shape-key">add one</a>.</li>
+<li>
+<code>rate</code> is how far it moves in a second.</li>
+<li>To move it in steps, write <code>stops = [0.0, 0.5, 1.0]</code> instead of <code>rate</code>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="let-a-stocking-be-rolled-down"><a class="anchor" href="#let-a-stocking-be-rolled-down" aria-hidden="true">#</a>Let a stocking be rolled down</h2><a id="user-content-let-a-stocking-be-rolled-down" class="anchor" aria-label="Permalink: Let a stocking be rolled down" href="#let-a-stocking-be-rolled-down"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A stocking, sock, glove or sleeve can roll along the leg or arm with a slider.</p>
+<ol>
+<li>In Timbre, open the mod and press <strong>Model</strong>.</li>
+<li>Click the stocking on the model, or click its name under <strong>Parts</strong>.</li>
+<li>Press <strong>Make it pullable</strong>. A slider for it appears in the <strong>Card</strong> tab, under <strong>More</strong>. If both legs are one piece,
+you get one for each side.</li>
+<li>Drag the slider. The stocking rolls down on the model, and in game when you let go.</li>
+</ol>
+<p>If you can't press the button, Timbre says why:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Timbre says</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Can't be pulled: it crosses no knee, ankle, elbow or wrist</code></td>
+<td align="left">Nothing. It is too short to roll.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: it doesn't go all the way round the limb</code></td>
+<td align="left">Close the gap in Blender.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: its left and right are one surface</code></td>
+<td align="left">Split the legs into two pieces in Blender.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: it has no opening at its far end</code></td>
+<td align="left">Nothing. It is closed there, like a glove with fingers.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: nothing is under it, so a hole would show</code></td>
+<td align="left">Add the skin under it in Blender.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: its mesh has no room for more bones</code></td>
+<td align="left">Make fewer pieces of the mod pullable.</td>
+</tr>
+<tr>
+<td align="left"><code>Can't be pulled: its mesh can't be cut as it stands</code></td>
+<td align="left">
+<a href="troubleshoot.html#reporting-a-problem">Report it</a> with the mod.</td>
+</tr>
+<tr>
+<td align="left">Nothing, and there is no button</td>
+<td align="left">It is not worn on an arm or leg, or it has a slider already.</td>
+</tr>
+</tbody>
+</table>
+<p>You can also write it by hand:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">slider</span>.<span class="pl-en">left_stocking</span>]
+<span class="pl-smi">name</span>   = <span class="pl-s"><span class="pl-pds">"</span>Left stocking<span class="pl-pds">"</span></span>
+<span class="pl-smi">key</span>    = <span class="pl-s"><span class="pl-pds">"</span>Alt+Down<span class="pl-pds">"</span></span>
+<span class="pl-smi">back</span>   = <span class="pl-s"><span class="pl-pds">"</span>Alt+Up<span class="pl-pds">"</span></span>
+<span class="pl-smi">drives</span> = [{ <span class="pl-smi">pull</span> = <span class="pl-s"><span class="pl-pds">"</span>Stocking.L<span class="pl-pds">"</span></span> }]</pre></div>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>pull</code></td>
+<td align="left">The piece. Use a list if one stocking is several pieces, such as <code>["Leg.L", "Foot.L"]</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>side</code></td>
+<td align="left">
+<code>"left"</code> or <code>"right"</code>, if one piece is on both limbs. Give each side its own slider.</td>
+</tr>
+<tr>
+<td align="left"><code>from</code></td>
+<td align="left">
+<code>"end"</code> rolls it from the far end, like a sleeve from its cuff.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="give-the-character-an-expression"><a class="anchor" href="#give-the-character-an-expression" aria-hidden="true">#</a>Give the character an expression</h2><a id="user-content-give-the-character-an-expression" class="anchor" aria-label="Permalink: Give the character an expression" href="#give-the-character-an-expression"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Use the face's shape keys. Timbre's <strong>Expressions</strong> page lists their names under <strong>Shape keys</strong>. Write the character's
+<code>object</code> at the top of the file, or the mod offers no expressions.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">expression</span>.<span class="pl-en">Wink</span>]
+<span class="pl-smi">keys</span>  = { <span class="pl-smi">E_Close_L</span> = <span class="pl-c1">1.0</span>, <span class="pl-smi">M_Smile_L</span> = <span class="pl-c1">0.5</span> }
+<span class="pl-smi">takes</span> = <span class="pl-c1">0.2</span>
+
+[<span class="pl-en">expression</span>.<span class="pl-en">Cheeky</span>]
+<span class="pl-smi">keys</span>   = { <span class="pl-smi">B_Happy</span> = <span class="pl-c1">0.4</span> }
+<span class="pl-smi">varies</span> = [{ <span class="pl-smi">to</span> = <span class="pl-s"><span class="pl-pds">"</span>Wink<span class="pl-pds">"</span></span>, <span class="pl-smi">every</span> = [<span class="pl-c1">8</span>, <span class="pl-c1">20</span>], <span class="pl-smi">hold</span> = <span class="pl-c1">0.4</span> }]
+
+[<span class="pl-en">expression</span>.<span class="pl-en">Chew</span>]
+<span class="pl-smi">steps</span> = [{ <span class="pl-smi">keys</span> = { <span class="pl-smi">A</span> = <span class="pl-c1">0.3</span> }, <span class="pl-smi">takes</span> = <span class="pl-c1">0.25</span> }, { <span class="pl-smi">keys</span> = { <span class="pl-smi">M_Nutcracker</span> = <span class="pl-c1">0.4</span> }, <span class="pl-smi">takes</span> = <span class="pl-c1">0.25</span> }]
+<span class="pl-smi">ends</span>  = <span class="pl-s"><span class="pl-pds">"</span>loop<span class="pl-pds">"</span></span></pre></div>
+<ul>
+<li>
+<code>Wink</code> eases in over 0.2 seconds and stays.</li>
+<li>
+<code>Cheeky</code> is a happy face that winks every 8 to 20 seconds.</li>
+<li>
+<code>Chew</code> plays its steps over and over.</li>
+</ul>
+<p>You can use a shape key you made. Start its name with <code>B_</code> for brows, <code>E_</code> for eyes, <code>Pupil_</code> for gaze or <code>M_</code> for
+mouth: <code>M_Blush</code>, not <code>Blush</code>. If Timbre shows <strong>Check this.</strong> on the line, a name is wrong and the expression is not
+offered.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="add-a-wet-or-oil-layer"><a class="anchor" href="#add-a-wet-or-oil-layer" aria-hidden="true">#</a>Add a wet or oil layer</h2><a id="user-content-add-a-wet-or-oil-layer" class="anchor" aria-label="Permalink: Add a wet or oil layer" href="#add-a-wet-or-oil-layer"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>For a plain shine you need no shader: <a href="finishes.html">give the part a finish</a>. To use a shader of your own, draw it over
+the part with a layer. Here it shows while the <code>Oil</code> switch is on.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">sheen</span>]
+<span class="pl-smi">over</span>        = <span class="pl-s"><span class="pl-pds">"</span>own<span class="pl-pds">"</span></span>
+<span class="pl-smi">hlsl</span>        = { <span class="pl-smi">pixel</span> = <span class="pl-s"><span class="pl-pds">"</span>Shaders/Oil.hlsl<span class="pl-pds">"</span></span> }
+<span class="pl-smi">blend</span>       = <span class="pl-s"><span class="pl-pds">"</span>alpha<span class="pl-pds">"</span></span>
+<span class="pl-smi">depth_write</span> = <span class="pl-c1">false</span>
+<span class="pl-smi">depth</span>       = <span class="pl-s"><span class="pl-pds">"</span>equal<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">layer</span>.<span class="pl-en">Oil</span>]
+<span class="pl-smi">on</span>       = <span class="pl-s"><span class="pl-pds">"</span>Body<span class="pl-pds">"</span></span>
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>sheen<span class="pl-pds">"</span></span>
+<span class="pl-smi">when</span>     = <span class="pl-s"><span class="pl-pds">'</span>Oil<span class="pl-pds">'</span></span></pre></div>
+<p>Timbre compiles the shader on Windows. Until then nothing is drawn, and the log says why. How to write one is in <a href="shaders.html">Draw
+with your own shader</a>.</p>
+<p>The game draws a part several times a frame. To put the layer only on the draws that use a certain effect texture, add
+<code>Draw has</code> and the texture's <a href="description.html#roles">role</a>. The file also needs the character's <code>object</code> at the top.</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">layer</span>.<span class="pl-en">Oil</span>]
+<span class="pl-smi">on</span>       = <span class="pl-s"><span class="pl-pds">"</span>Body<span class="pl-pds">"</span></span>
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>sheen<span class="pl-pds">"</span></span>
+<span class="pl-smi">when</span>     = <span class="pl-s"><span class="pl-pds">'</span>Oil and Draw has glowmask<span class="pl-pds">'</span></span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element" id="take-the-outline-off-a-piece"><a class="anchor" href="#take-the-outline-off-a-piece" aria-hidden="true">#</a>Take the outline off a piece</h2><a id="user-content-take-the-outline-off-a-piece" class="anchor" aria-label="Permalink: Take the outline off a piece" href="#take-the-outline-off-a-piece"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The game draws a dark line round the character. On lace or thin cloth it can show as dark edges. Take it off:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">"Lace</span> <span class="pl-en">bra"</span>]
+<span class="pl-smi">outline</span> = <span class="pl-c1">0</span></pre></div>
+<p>You can also write it on a part, or on a choice, as in <code>Lace.outline = 0</code>. The choice wins over the piece, and the
+piece over the part.</p>
+<p>A piece that its shader cuts into holes has no outline to begin with. Write <code>outline = 1</code> to bring it back.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="take-the-shadow-off-a-piece"><a class="anchor" href="#take-the-shadow-off-a-piece" aria-hidden="true">#</a>Take the shadow off a piece</h2><a id="user-content-take-the-shadow-off-a-piece" class="anchor" aria-label="Permalink: Take the shadow off a piece" href="#take-the-shadow-off-a-piece"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A doubled cloth layer or a glow can throw hard dark patches on the character. Stop it:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">"Coat</span> <span class="pl-en">back"</span>]
+<span class="pl-smi">shadow</span> = <span class="pl-c1">false</span></pre></div>
+<p>This also works on a part and on a choice.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="fix-what-an-import-wrote"><a class="anchor" href="#fix-what-an-import-wrote" aria-hidden="true">#</a>Fix what an import wrote</h2><a id="user-content-fix-what-an-import-wrote" class="anchor" aria-label="Permalink: Fix what an import wrote" href="#fix-what-an-import-wrote"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">What you see</th>
+<th align="left">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A switch has a name that says nothing</td>
+<td align="left">Right-click its row in <strong>Inside</strong> and pick <strong>Rename a switch</strong>, or add a <code>name</code>
+</td>
+</tr>
+<tr>
+<td align="left">Choices are called <code>0</code>, <code>1</code> and <code>2</code>
+</td>
+<td align="left">Add <code>names</code>: <code>{ 0 = "Short" }</code>
+</td>
+</tr>
+<tr>
+<td align="left">Names are in another language</td>
+<td align="left"><a href="translate-names.html">Translate them</a></td>
+</tr>
+<tr>
+<td align="left">A slider moves too fast or too slow</td>
+<td align="left">Change its <code>rate</code>
+</td>
+</tr>
+<tr>
+<td align="left">An update changed something you changed too</td>
+<td align="left">Pick <strong>Yours</strong> or <strong>Update</strong> under <strong>Changed by you and the update</strong>, then press <strong>Apply</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Add a part.</strong> You can use only the parts the game has.</li>
+<li>
+<strong>Make the outline thinner or thicker.</strong> It is on or off.</li>
+<li>
+<strong>Choose the order pieces are drawn in.</strong> It comes from the model.</li>
+<li>
+<strong>Roll up a skirt or a top.</strong> Only pieces around an arm or a leg roll.</li>
+<li>
+<strong>Make a slider for your own shader.</strong> A shader can read switches, not sliders.</li>
+<li>
+<strong>Give a slider two keys for one direction.</strong> Only the first one works.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="description.html">Description reference</a>: every key and value.</li>
+<li>
+<a href="lay-out-controls.html">Lay out a mod's controls</a>: headings, order and pictures for your switches.</li>
+<li>
+<a href="see-through.html">Make a piece see-through</a>: fade a piece, or make sheer cloth.</li>
+<li>
+<a href="troubleshoot.html#a-change-to-a-description-does-not-show">When a mod does not draw right</a>: a change that does not
+show.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="shaders.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Draw with your own shader</strong></a><a class="card later" href="lay-out-controls.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Lay out a mod's controls</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-change">Your first change</a><a href="#how-it-works">How it works</a><a href="#give-a-piece-several-looks">Give a piece several looks</a><a href="#change-textures-with-two-switches">Change textures with two switches</a><a href="#show-a-piece-only-when-two-switches-agree">Show a piece only when two switches agree</a><a href="#put-on-a-whole-outfit-with-one-key">Put on a whole outfit with one key</a><a href="#hide-one-of-the-games-parts">Hide one of the game's parts</a><a href="#make-a-body-shape-slider-move-smoothly">Make a body-shape slider move smoothly</a><a href="#let-a-stocking-be-rolled-down">Let a stocking be rolled down</a><a href="#give-the-character-an-expression">Give the character an expression</a><a href="#add-a-wet-or-oil-layer">Add a wet or oil layer</a><a href="#take-the-outline-off-a-piece">Take the outline off a piece</a><a href="#take-the-shadow-off-a-piece">Take the shadow off a piece</a><a href="#fix-what-an-import-wrote">Fix what an import wrote</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

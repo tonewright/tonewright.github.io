@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a mod does not draw right · Tonewright</title>
+<meta name="description" content="What to do, by symptom, when a mod does not show, looks wrong or ignores its key, or the game crashes, and how to report a problem.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/troubleshoot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="When a mod does not draw right · Tonewright">
+<meta property="og:description" content="What to do, by symptom, when a mod does not show, looks wrong or ignores its key, or the game crashes, and how to report a problem.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html" aria-current="page">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>When a mod does not draw right</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html" aria-current="page">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>When something's wrong</span></p>
+      <h1 class="rise" style="--i:1">When a mod does not draw right</h1>
+      <p class="lead rise" style="--i:2">What to do, by symptom, when a mod does not show, looks wrong or ignores its key, or the game crashes, and how to report a problem.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">Explanation</span><span>11 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>Find what you see, then work down its list. Most problems end at the first or second step.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">
+<strong>Play</strong> says the game is in a folder only an administrator can change</td>
+<td align="left"><a href="play.html#play-a-game-installed-in-program-files">Play a game installed in Program Files</a></td>
+</tr>
+<tr>
+<td align="left">The game says DirectX 12 or your graphics card is not supported</td>
+<td align="left"><a href="#the-game-says-your-graphics-card-is-not-supported">The game says your graphics card is not supported</a></td>
+</tr>
+<tr>
+<td align="left">The game says to use its launcher</td>
+<td align="left"><a href="#the-game-says-to-use-its-launcher">The game says to use its launcher</a></td>
+</tr>
+<tr>
+<td align="left">The overlay does not open in game</td>
+<td align="left"><a href="#the-overlay-does-not-open">The overlay does not open</a></td>
+</tr>
+<tr>
+<td align="left">Nothing of the mod shows</td>
+<td align="left"><a href="#the-mod-does-not-show-at-all">The mod does not show at all</a></td>
+</tr>
+<tr>
+<td align="left">The mod broke after a game update</td>
+<td align="left"><a href="#it-worked-before-a-game-update">It worked before a game update</a></td>
+</tr>
+<tr>
+<td align="left">Only part of the mod shows</td>
+<td align="left"><a href="#part-of-the-mod-shows-as-the-games-own">Part of the mod shows as the game's own</a></td>
+</tr>
+<tr>
+<td align="left">Wrong colours, plain or missing textures</td>
+<td align="left"><a href="#wrong-or-missing-textures">Wrong or missing textures</a></td>
+</tr>
+<tr>
+<td align="left">A black shape or a shadow under an outfit</td>
+<td align="left"><a href="#something-dark-shows-under-an-outfit">Something dark shows under an outfit</a></td>
+</tr>
+<tr>
+<td align="left">A saved change does not show</td>
+<td align="left"><a href="#a-change-to-a-description-does-not-show">A change to a description does not show</a></td>
+</tr>
+<tr>
+<td align="left">Flicker, stretching, parts vanishing, still faces</td>
+<td align="left"><a href="#parts-flicker-stretch-or-vanish">Parts flicker, stretch or vanish</a></td>
+</tr>
+<tr>
+<td align="left">A mod's key does nothing</td>
+<td align="left"><a href="#a-key-does-nothing">A key does nothing</a></td>
+</tr>
+<tr>
+<td align="left">A crash or a freeze</td>
+<td align="left"><a href="#the-game-crashes-or-hangs">The game crashes or hangs</a></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="where-to-look"><a class="anchor" href="#where-to-look" aria-hidden="true">#</a>Where to look</h2><a id="user-content-where-to-look" class="anchor" aria-label="Permalink: Where to look" href="#where-to-look"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Timbre's <strong>Health</strong>
+</td>
+<td align="left">Which mods have a problem, and what to do about each.</td>
+</tr>
+<tr>
+<td align="left">Timbre's <strong>Settings → Help</strong>
+</td>
+<td align="left">Whether something failed the last time you played.</td>
+</tr>
+<tr>
+<td align="left">The overlay's <strong>Outfit → Browse</strong> (press <strong>Home</strong> in game)</td>
+<td align="left">Which mods Overtone loaded, and which are on.</td>
+</tr>
+<tr>
+<td align="left">The overlay's <strong>Tools → Report</strong>
+</td>
+<td align="left">Whether any mod is drawing.</td>
+</tr>
+<tr>
+<td align="left">The log, <code>%LOCALAPPDATA%\Overtone\wuwa\overtone.log</code>
+</td>
+<td align="left">What Overtone did and why. Paste the path into Explorer to open it.</td>
+</tr>
+</tbody>
+</table>
+<p>Each game start adds a part to the log that begins <code>=== run started</code>. Read the last one. Search it for the mod's name:
+if the name is not there, Overtone never loaded the mod.</p>
+<p><strong>Is the mod itself broken?</strong> If you have the XXMI Launcher, install the mod there too, from its archive. If it
+looks wrong there as well, tell its author.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-game-says-your-graphics-card-is-not-supported"><a class="anchor" href="#the-game-says-your-graphics-card-is-not-supported" aria-hidden="true">#</a>The game says your graphics card is not supported</h2><a id="user-content-the-game-says-your-graphics-card-is-not-supported" class="anchor" aria-label="Permalink: The game says your graphics card is not supported" href="#the-game-says-your-graphics-card-is-not-supported"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The game stops as it starts, with <code>DirectX 12 is not supported on your system</code> or a message about a
+<code>D3D11-compatible GPU</code>. Windows compatibility settings can cause this even on a good graphics card. Clear them on each
+of these programs:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Program</th>
+<th align="left">Where it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>timbre.exe</code></td>
+<td align="left">The folder you installed Timbre in</td>
+</tr>
+<tr>
+<td align="left">The game's own <code>.exe</code>
+</td>
+<td align="left">The game's folder</td>
+</tr>
+<tr>
+<td align="left"><code>Client-Win64-Shipping.exe</code></td>
+<td align="left">
+<code>Client\Binaries\Win64</code> in the game's folder</td>
+</tr>
+<tr>
+<td align="left">Any other launcher you use</td>
+<td align="left">Its own folder</td>
+</tr>
+</tbody>
+</table>
+<p>Close the game. Then, for each program:</p>
+<ol>
+<li>Right-click it and choose <strong>Properties</strong>.</li>
+<li>Open <strong>Compatibility</strong> and untick every box.</li>
+<li>Press <strong>Change settings for all users</strong>. If Windows asks, press <strong>Yes</strong>. A second window opens.</li>
+<li>Untick every box there too.</li>
+<li>Press <strong>OK</strong> in both windows.</li>
+</ol>
+<p>Press <strong>Play</strong> in Timbre. The game reaches its login screen.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-game-says-to-use-its-launcher"><a class="anchor" href="#the-game-says-to-use-its-launcher" aria-hidden="true">#</a>The game says to use its launcher</h2><a id="user-content-the-game-says-to-use-its-launcher" class="anchor" aria-label="Permalink: The game says to use its launcher" href="#the-game-says-to-use-its-launcher"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A shortcut straight to the game's program does not work. Start the game with <strong>Play</strong> in Timbre, or from its own
+launcher.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-overlay-does-not-open"><a class="anchor" href="#the-overlay-does-not-open" aria-hidden="true">#</a>The overlay does not open</h2><a id="user-content-the-overlay-does-not-open" class="anchor" aria-label="Permalink: The overlay does not open" href="#the-overlay-does-not-open"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Home</strong> opens the overlay, unless you changed the key. If it opens nothing, Overtone is not running.</p>
+<ol>
+<li>Close the game and press <strong>Play</strong> in Timbre. Overtone is installed again if it was missing.</li>
+<li>Open <strong>Settings → Play</strong>. It must say <strong>Overtone is installed</strong>.</li>
+<li>Still no overlay? Open <a href="#where-to-look">the log</a> and search its last run for these words:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">The log says</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>the game was started on DirectX 11</code></td>
+<td align="left">Set the launcher you use to DirectX 12, or start the game with <strong>Play</strong>.</td>
+</tr>
+<tr>
+<td align="left"><code>a device that is not DirectX 12</code></td>
+<td align="left">The same: start the game with <strong>Play</strong>, not from its launcher.</td>
+</tr>
+<tr>
+<td align="left"><code>no DirectX 12 device had been made</code></td>
+<td align="left">Close Timbre. Start the game once from its own launcher. After that, <strong>Play</strong> works again.</td>
+</tr>
+<tr>
+<td align="left">
+<code>mods cannot draw</code> and <code>stopped a run on this machine</code> or <code>could not be read</code>
+</td>
+<td align="left">The game may have crashed before with mods on. Install any waiting Windows update, delete <code>%LOCALAPPDATA%\Overtone\dxgi-runs.txt</code>, and play again.</td>
+</tr>
+<tr>
+<td align="left">Neither of those, but <code>the game was handed</code>
+</td>
+<td align="left">Another program got in first, and the line names it. Close that program, or clear the <a href="#the-game-says-your-graphics-card-is-not-supported">compatibility settings</a>.</td>
+</tr>
+<tr>
+<td align="left">
+<code>mods cannot draw</code> and anything else</td>
+<td align="left">Press <strong>Play</strong> in Timbre.</td>
+</tr>
+</tbody>
+</table>
+<p>None of these, or it did not help? <a href="#reporting-a-problem">Report it</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-mod-does-not-show-at-all"><a class="anchor" href="#the-mod-does-not-show-at-all" aria-hidden="true">#</a>The mod does not show at all</h2><a id="user-content-the-mod-does-not-show-at-all" class="anchor" aria-label="Permalink: The mod does not show at all" href="#the-mod-does-not-show-at-all"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>
+<p>Press <strong>F8</strong>. It turns all mods off and on, so they may be off. If <strong>Home</strong> opens no overlay, see
+<a href="#the-overlay-does-not-open">The overlay does not open</a>.</p>
+</li>
+<li>
+<p>Look at <strong>Health</strong> in Timbre. If the mod is listed there, do this:</p>
+<table>
+<thead>
+<tr>
+<th align="left">
+<strong>Health</strong> says</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>New mods</strong></td>
+<td align="left">Press <strong>Describe</strong>.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Files missing</strong> or <strong>Can't read its files</strong>
+</td>
+<td align="left">Install the mod again through Timbre.</td>
+</tr>
+<tr>
+<td align="left"><strong>Made by a newer Overtone</strong></td>
+<td align="left">Update Timbre, then press <strong>Play</strong>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Not moved to this version</strong></td>
+<td align="left">Close any other Overtone tool, then press <strong>Try again</strong>.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Draws nothing</strong>, naming a file that ends in <code>.INI</code>
+</td>
+<td align="left">Rename the file so it ends in <code>.ini</code>, in lower case.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Find the mod in the overlay's <strong>Outfit → Browse</strong> and turn it on.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">The mod says <strong>Not read</strong>
+</td>
+<td align="left">Update Timbre, close the game, then press <strong>Play</strong>.</td>
+</tr>
+<tr>
+<td align="left">The mod is not there</td>
+<td align="left">
+<a href="add-mods.html">Add it through Timbre</a>, then press <strong>F10</strong> in game.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Check what the character wears. A mod for a skin shows only on that skin.</p>
+</li>
+<li>
+<p>Check for a second outfit. Of two outfits that change the same part, only one shows. Timbre's <strong>Loadout</strong> page marks
+that character <strong>Clash</strong>. Turn one off, or <a href="outfits.html#mix-pieces-of-several-outfits">mix them</a>.</p>
+</li>
+<li>
+<p>Open the overlay's <strong>Tools → Report</strong>. If it says <strong>Ray tracing is on</strong>, turn ray tracing off in the game's
+graphics settings.</p>
+</li>
+<li>
+<p>Search <a href="#where-to-look">the log</a> for the mod's name. A line that says <code>not drawn</code> gives the reason.</p>
+</li>
+</ol>
+<p>A folder left by another mod manager, such as one whose name starts with <code>IMM_TEMP_</code>, is never read. Add the mod again
+from its download.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="it-worked-before-a-game-update"><a class="anchor" href="#it-worked-before-a-game-update" aria-hidden="true">#</a>It worked before a game update</h2><a id="user-content-it-worked-before-a-game-update" class="anchor" aria-label="Permalink: It worked before a game update" href="#it-worked-before-a-game-update"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The update may have changed the character's model, so the mod no longer fits. Overtone cannot repair this yet. Wait for
+the author's new version, then <a href="add-mods.html#update-a-mod">update the mod</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="part-of-the-mod-shows-as-the-games-own"><a class="anchor" href="#part-of-the-mod-shows-as-the-games-own" aria-hidden="true">#</a>Part of the mod shows as the game's own</h2><a id="user-content-part-of-the-mod-shows-as-the-games-own" class="anchor" aria-label="Permalink: Part of the mod shows as the game's own" href="#part-of-the-mod-shows-as-the-games-own"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Open <strong>Health</strong> in Timbre and look for the mod:</p>
+<table>
+<thead>
+<tr>
+<th align="left">
+<strong>Health</strong> says</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Files missing</strong></td>
+<td align="left">Install the mod again through Timbre.</td>
+</tr>
+<tr>
+<td align="left"><strong>Files don't match</strong></td>
+<td align="left">Its files come from two versions of the mod. Get it again from its author.</td>
+</tr>
+<tr>
+<td align="left"><strong>Not drawn whole</strong></td>
+<td align="left">Overtone can't draw some of its pieces yet. Wait for an update, or take the mod off.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="wrong-or-missing-textures"><a class="anchor" href="#wrong-or-missing-textures" aria-hidden="true">#</a>Wrong or missing textures</h2><a id="user-content-wrong-or-missing-textures" class="anchor" aria-label="Permalink: Wrong or missing textures" href="#wrong-or-missing-textures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Wait a few seconds. Textures can start blurred while they load.</li>
+<li>Open the mod in Timbre and press <strong>Model</strong>. Click the colour swatch of the part that looks wrong.</li>
+<li>Look under <strong>Swapped here, no role yet</strong>. Timbre does not know what these textures are for, such as colour or
+bumps. Press <strong>Use</strong> to take Timbre's guess, or choose yourself.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Why, and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A part is black or flat</td>
+<td align="left">A texture may be missing from the mod. Install it again.</td>
+</tr>
+<tr>
+<td align="left">A glowing part looks plain</td>
+<td align="left">Overtone does not draw glow maps yet.</td>
+</tr>
+<tr>
+<td align="left">Every mod wears the game's textures, or lace and tattoos show as solid panels</td>
+<td align="left">You turned off a <a href="#for-mod-authors-the-developer-switches">developer switch</a>. Turn it on again.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="something-dark-shows-under-an-outfit"><a class="anchor" href="#something-dark-shows-under-an-outfit" aria-hidden="true">#</a>Something dark shows under an outfit</h2><a id="user-content-something-dark-shows-under-an-outfit" class="anchor" aria-label="Permalink: Something dark shows under an outfit" href="#something-dark-shows-under-an-outfit"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Some characters wear something of the game's own under their clothes, such as Lynae's black shirt.
+<a href="outfits.html#hide-what-shows-under-an-outfit">Hide what shows under an outfit</a> takes it away. If there is no line for it
+there, <a href="#reporting-a-problem">report it</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="a-change-to-a-description-does-not-show"><a class="anchor" href="#a-change-to-a-description-does-not-show" aria-hidden="true">#</a>A change to a description does not show</h2><a id="user-content-a-change-to-a-description-does-not-show" class="anchor" aria-label="Permalink: A change to a description does not show" href="#a-change-to-a-description-does-not-show"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Press <strong>F10</strong> in game. If the change shows now, turn on <strong>Reload when files change</strong>
+(<a href="play.html#see-your-changes-in-game">See your changes in game</a>).</li>
+<li>Open the mod's <strong>Inside</strong> tab in Timbre. It underlines each line with a problem
+(<a href="#for-mod-authors-timbres-notes-on-a-line">What each note means</a>).</li>
+<li>Check that nothing else sets the same texture. A switch or a rule wins over a part's own line
+(<a href="description.html#which-texture-wins">Which texture wins</a>).</li>
+<li>Search <a href="#where-to-look">the log</a> for the mod's name. It names each line it skipped, and why.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="parts-flicker-stretch-or-vanish"><a class="anchor" href="#parts-flicker-stretch-or-vanish" aria-hidden="true">#</a>Parts flicker, stretch or vanish</h2><a id="user-content-parts-flicker-stretch-or-vanish" class="anchor" aria-label="Permalink: Parts flicker, stretch or vanish" href="#parts-flicker-stretch-or-vanish"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">The mod turns into the game's model from far away</td>
+<td align="left">Turn on <strong>Keep mods at a distance</strong> in the overlay's <strong>Settings → Drawing</strong>.</td>
+</tr>
+<tr>
+<td align="left">The character fades when the camera is close</td>
+<td align="left">The game does that. <strong>F7</strong> stops it.</td>
+</tr>
+<tr>
+<td align="left">Faces don't blink or speak with ray tracing on</td>
+<td align="left">Close the game. In Timbre's <strong>Health</strong>, open <strong>Faces don't move</strong> and press <strong>Use Overtone's line</strong>. Start the game again.</td>
+</tr>
+<tr>
+<td align="left">Sheer cloth or another see-through part is missing</td>
+<td align="left">Turn on <strong>See-through parts</strong> (<a href="#for-mod-authors-the-developer-switches">The developer switches</a>).</td>
+</tr>
+<tr>
+<td align="left">Parts stretch or flicker, or the mod copies another character's pose</td>
+<td align="left">
+<a href="#reporting-a-problem">Report it</a>.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="a-key-does-nothing"><a class="anchor" href="#a-key-does-nothing" aria-hidden="true">#</a>A key does nothing</h2><a id="user-content-a-key-does-nothing" class="anchor" aria-label="Permalink: A key does nothing" href="#a-key-does-nothing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Check that the mod is on screen. Its keys work only then. The overlay's <strong>Outfit</strong> says <strong>not on screen</strong> beside a
+switch that can't work now.</li>
+<li>Let go of <strong>Shift</strong>, <strong>Ctrl</strong> and <strong>Alt</strong>, unless the key is shown with one. <code>5</code> does nothing while you hold
+<strong>Shift</strong> to run.</li>
+<li>If the overlay is open, click on the game. Until then the overlay takes some keys itself.</li>
+<li>Are two characters on screen, with mods that use the same key? The press goes to the one you see most of, or to
+neither.</li>
+<li>Use the overlay's <strong>Outfit</strong> page. Every switch is there, with no key needed.</li>
+</ol>
+<p>To give the mod another key, open the mod in Timbre, press <strong>Keys</strong> beside <strong>Variants</strong>, then click the key. Timbre
+says <strong>The game uses this</strong> if the game needs that key.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="the-game-crashes-or-hangs"><a class="anchor" href="#the-game-crashes-or-hangs" aria-hidden="true">#</a>The game crashes or hangs</h2><a id="user-content-the-game-crashes-or-hangs" class="anchor" aria-label="Permalink: The game crashes or hangs" href="#the-game-crashes-or-hangs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>
+<a href="#reporting-a-problem">Report it</a> before you start the game again. The report then holds what the crash left
+behind.</li>
+<li>Start the game and press <strong>F8</strong> to turn mods off. If it no longer crashes, a mod is the cause. Turn your newest
+mods off in Timbre, press <strong>F8</strong> again, and turn them back on one at a time.</li>
+<li>If it crashes as it starts, open <strong>Settings → Play</strong>. Turn on <strong>Skip the game's launcher</strong>, and turn off ReShade
+or any other tool under <strong>Add-ons</strong>.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="reporting-a-problem"><a class="anchor" href="#reporting-a-problem" aria-hidden="true">#</a>Reporting a problem</h2><a id="user-content-reporting-a-problem" class="anchor" aria-label="Permalink: Reporting a problem" href="#reporting-a-problem"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Update first. A problem in an old version isn't looked into: press <strong>Check now</strong> in <strong>Settings → About</strong>.</p>
+<p>You need a free GitHub account.</p>
+<ol>
+<li>In Timbre, press <strong>Report a problem</strong>, near the foot of the left bar. After some crashes, Timbre shows a banner
+with <strong>Report it</strong> that opens the same page.</li>
+<li>Pick what went wrong: <strong>Game crashed</strong>, <strong>Mod looks wrong</strong>, <strong>Timbre misbehaves</strong> or <strong>Something else</strong>.</li>
+<li>Say what happened. Tick the mods it is about, if Timbre shows any.</li>
+<li>If the game froze, press the line that counts the attachments and turn on <strong>Hang dump</strong>. It helps most with
+freezes, but may hold your user name.</li>
+<li>Press <strong>Send report</strong>. Timbre saves a file, shows it in its folder, and opens GitHub with your note filled in.</li>
+<li>Drag the file onto the GitHub page, then submit the issue. Without the file, nobody can see your logs.</li>
+</ol>
+<p>Your report stays on Timbre's page, with where it stands:</p>
+<table>
+<thead>
+<tr>
+<th align="left">The card says</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Waiting for you</strong></td>
+<td align="left">The report is not on GitHub yet. Open the card, press <strong>Open GitHub</strong>, add the file and submit.</td>
+</tr>
+<tr>
+<td align="left"><strong>On GitHub</strong></td>
+<td align="left">Nothing. It is in the queue.</td>
+</tr>
+<tr>
+<td align="left"><strong>Fixed</strong></td>
+<td align="left">Update Timbre.</td>
+</tr>
+<tr>
+<td align="left"><strong>You have the fix</strong></td>
+<td align="left">Nothing. If it still happens, press <strong>Still happening</strong>.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Closed</strong>, <strong>Not planned</strong> or <strong>Duplicate</strong>
+</td>
+<td align="left">It was closed without a fix. Press <strong>Still happening</strong> to say so on GitHub.</td>
+</tr>
+<tr>
+<td align="left"><strong>Moved or deleted</strong></td>
+<td align="left">The report is no longer on GitHub. Send a new one if you still need help.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Known problems</strong> lists what others have reported. For help while you wait, press <strong>Join Discord</strong>.</p>
+<p>Without Timbre, attach these files from <code>%LOCALAPPDATA%\Overtone\wuwa</code>: <code>overtone.log</code>, <code>overtone-native-crash.txt</code>
+and any file whose name starts with <code>overtone-hang-</code>. Copy them before you start the game again.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="play.html">Play with Overtone</a>: every key and setting named here.</li>
+<li>
+<a href="from-wwmi.html">Coming from WWMI</a>: what works differently from WWMI.</li>
+<li>
+<a href="add-mods.html">Add your mods</a>: add a mod again, or its update.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="for-mod-authors-timbres-notes-on-a-line"><a class="anchor" href="#for-mod-authors-timbres-notes-on-a-line" aria-hidden="true">#</a>For mod authors: Timbre's notes on a line</h2><a id="user-content-for-mod-authors-timbres-notes-on-a-line" class="anchor" aria-label="Permalink: For mod authors: Timbre's notes on a line" href="#for-mod-authors-timbres-notes-on-a-line"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Timbre underlines a problem in the mod's <strong>Inside</strong> tab, with one of these notes.
+<a href="description.html#when-something-is-wrong">When something is wrong</a> says what Refused and Skipped mean.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Note</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Doesn't read.</strong></td>
+<td align="left">Not valid TOML. Refused.</td>
+</tr>
+<tr>
+<td align="left"><strong>Doesn't match its export.</strong></td>
+<td align="left">A value Overtone cannot read, such as a <code>default</code> that is no choice. Refused.</td>
+</tr>
+<tr>
+<td align="left"><strong>Made by a newer Overtone.</strong></td>
+<td align="left">Update Timbre.</td>
+</tr>
+<tr>
+<td align="left"><strong>Not moved to this version.</strong></td>
+<td align="left">Close other Overtone tools, then try again.</td>
+</tr>
+<tr>
+<td align="left"><strong>Not read.</strong></td>
+<td align="left">A key Overtone does not know. Skipped.</td>
+</tr>
+<tr>
+<td align="left"><strong>Unknown section.</strong></td>
+<td align="left">A table Overtone does not know. Skipped, with all in it.</td>
+</tr>
+<tr>
+<td align="left"><strong>Stated twice.</strong></td>
+<td align="left">A table is written twice. The later one counts.</td>
+</tr>
+<tr>
+<td align="left"><strong>Unknown switch.</strong></td>
+<td align="left">A condition or a look names a switch the mod does not have.</td>
+</tr>
+<tr>
+<td align="left"><strong>Unknown condition.</strong></td>
+<td align="left">A name that no switch and no <code>[when]</code> has. What it controls does not draw.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Missing texture.</strong>, <strong>Missing file.</strong>, <strong>Missing mesh file.</strong>
+</td>
+<td align="left">The file is not in the mod's folder.</td>
+</tr>
+<tr>
+<td align="left"><strong>Wrong size.</strong></td>
+<td align="left">A mesh file has the wrong size. That mesh is not drawn.</td>
+</tr>
+<tr>
+<td align="left"><strong>Not drawn.</strong></td>
+<td align="left">It cannot draw as written, such as a piece the model lacks.</td>
+</tr>
+<tr>
+<td align="left"><strong>Check this.</strong></td>
+<td align="left">It draws as written, but is probably not what you meant.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="for-mod-authors-the-report-and-the-log"><a class="anchor" href="#for-mod-authors-the-report-and-the-log" aria-hidden="true">#</a>For mod authors: the report and the log</h2><a id="user-content-for-mod-authors-the-report-and-the-log" class="anchor" aria-label="Permalink: For mod authors: the report and the log" href="#for-mod-authors-the-report-and-the-log"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A <em>mesh</em> is one model of a mod, and <em>sheets</em> are its textures.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Where</th>
+<th align="left">You see</th>
+<th align="left">It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Tools → Report → Mods on screen</strong></td>
+<td align="left"><code>waiting</code></td>
+<td align="left">The mesh's files are still loading.</td>
+</tr>
+<tr>
+<td align="left">The same</td>
+<td align="left">
+<code>without a palette</code>, and nothing drawn</td>
+<td align="left">Overtone found the mod but not its bones. <a href="#reporting-a-problem">Report it</a>.</td>
+</tr>
+<tr>
+<td align="left">The same</td>
+<td align="left">No <code>sheets placed</code> count</td>
+<td align="left">The description gives those parts no role.</td>
+</tr>
+<tr>
+<td align="left">The log</td>
+<td align="left">
+<code>pressed:</code> after a key</td>
+<td align="left">Why a press moved nothing.</td>
+</tr>
+<tr>
+<td align="left">The log</td>
+<td align="left"><code>on screen and never drawn:</code></td>
+<td align="left">The game draws the character, but the mesh no longer matches its model.</td>
+</tr>
+<tr>
+<td align="left">The log</td>
+<td align="left">
+<code>Draw has</code> and a name</td>
+<td align="left">A layer or pass tests a name Overtone does not know, so it never draws. Check it against <a href="description.html#roles">Roles</a> and <a href="description.html#masks-mask">Masks</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Settings → Help → Log detail</strong> keeps more in the log. Raise it only when asked.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="for-mod-authors-the-developer-switches"><a class="anchor" href="#for-mod-authors-the-developer-switches" aria-hidden="true">#</a>For mod authors: the developer switches</h2><a id="user-content-for-mod-authors-the-developer-switches" class="anchor" aria-label="Permalink: For mod authors: the developer switches" href="#for-mod-authors-the-developer-switches"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Replace textures</strong>, <strong>Cut parts by their masks</strong> and <strong>See-through parts</strong> are on by default. They are in the
+overlay's <strong>Settings → Debug</strong>, which shows only in developer mode:</p>
+<ol>
+<li>In Timbre, open <strong>Settings → About</strong>.</li>
+<li>Click Timbre's version seven times in a row. It says <strong>Developer mode is on</strong>.</li>
+</ol>
+<p>To turn it off, use <strong>Developer mode</strong> in <strong>Settings → Developer</strong>. Without Timbre, add <code>Developer=1</code> under
+<code>[Overtone]</code> in <code>%APPDATA%\Overtone\settings.ini</code>.</p></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="skeleton.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>The character skeleton</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#where-to-look">Where to look</a><a href="#the-game-says-your-graphics-card-is-not-supported">The game says your graphics card is not supported</a><a href="#the-game-says-to-use-its-launcher">The game says to use its launcher</a><a href="#the-overlay-does-not-open">The overlay does not open</a><a href="#the-mod-does-not-show-at-all">The mod does not show at all</a><a href="#it-worked-before-a-game-update">It worked before a game update</a><a href="#part-of-the-mod-shows-as-the-games-own">Part of the mod shows as the game's own</a><a href="#wrong-or-missing-textures">Wrong or missing textures</a><a href="#something-dark-shows-under-an-outfit">Something dark shows under an outfit</a><a href="#a-change-to-a-description-does-not-show">A change to a description does not show</a><a href="#parts-flicker-stretch-or-vanish">Parts flicker, stretch or vanish</a><a href="#a-key-does-nothing">A key does nothing</a><a href="#the-game-crashes-or-hangs">The game crashes or hangs</a><a href="#reporting-a-problem">Reporting a problem</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

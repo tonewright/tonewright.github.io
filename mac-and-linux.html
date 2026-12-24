@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timbre on a Mac or Linux · Tonewright</title>
+<meta name="description" content="Install Timbre on Linux, what works there, playing through Proton at your own risk, and a Timbre already on a Mac.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/mac-and-linux.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Timbre on a Mac or Linux · Tonewright">
+<meta property="og:description" content="Install Timbre on Linux, what works there, playing through Proton at your own risk, and a Timbre already on a Mac.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html" aria-current="page">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Timbre on a Mac or Linux</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html" aria-current="page">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Play with mods</span></p>
+      <h1 class="rise" style="--i:1">Timbre on a Mac or Linux</h1>
+      <p class="lead rise" style="--i:2">Install Timbre on Linux, what works there, playing through Proton at your own risk, and a Timbre already on a Mac.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>4 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>On Linux, Timbre manages your mods but does not start the game. Play on a Windows PC, or on Linux
+<a href="#play-through-proton">through Proton</a> at your own risk.</p>
+<p><strong>There is no Mac download right now.</strong> If Timbre is already on your Mac, see
+<a href="#a-timbre-already-on-your-mac">A Timbre already on your Mac</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Linux on a 64-bit Intel or AMD processor.</li>
+<li>To play on Linux: the game already runs there through Proton.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="install-on-linux"><a class="anchor" href="#install-on-linux" aria-hidden="true">#</a>Install on Linux</h2><a id="user-content-install-on-linux" class="anchor" aria-label="Permalink: Install on Linux" href="#install-on-linux"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Open the <a href="https://github.com/tonewright/overtone-releases/releases">releases page</a> and find the newest release named
+Index and a number, such as Index 30. The Linux file is there, not in the Timbre release.</li>
+<li>Download <code>Timbre_&lt;version&gt;_amd64.AppImage</code> and move it to a folder of yours, such as <code>~/Applications</code>.</li>
+<li>In your file manager, open the file's <strong>Properties</strong> and allow it to run as a program. Or run
+<code>chmod +x Timbre_*.AppImage</code>.</li>
+<li>Double-click it. Timbre opens.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="play-through-proton"><a class="anchor" href="#play-through-proton" aria-hidden="true">#</a>Play through Proton</h2><a id="user-content-play-through-proton" class="anchor" aria-label="Permalink: Play through Proton" href="#play-through-proton"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Overtone is made for Windows, and we don't test it on Linux. Some players use it through Proton, and some had freezes
+and crashes. Mods may be against the game's terms of service and can get your account restricted or banned.</p>
+<p>You put Overtone in the game's folder by hand:</p>
+<ol>
+<li>
+<p>Download these three files and rename the first two.</p>
+<table>
+<thead>
+<tr>
+<th align="left">File</th>
+<th align="left">Where</th>
+<th align="left">Rename it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>overtone-dxgi.dll</code></td>
+<td align="left">the newest Overtone runtime on the <a href="https://github.com/tonewright/overtone-releases/releases">releases page</a>
+</td>
+<td align="left"><code>dxgi.dll</code></td>
+</tr>
+<tr>
+<td align="left"><code>overtone-d3d12.dll</code></td>
+<td align="left">the same release</td>
+<td align="left"><code>d3d12.dll</code></td>
+</tr>
+<tr>
+<td align="left"><code>dxcompiler.dll</code></td>
+<td align="left">the folder <code>bin/x64</code> of <a href="https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2607/dxc_2026_07_29.zip">Microsoft's shader compiler</a>
+</td>
+<td align="left">keep its name</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Put them in <code>Client/Binaries/Win64</code> in the game's folder, beside <code>Client-Win64-Shipping.exe</code>.</p>
+</li>
+<li>
+<p>Find the game's Proton prefix, the folder that holds its <code>drive_c</code>. In Steam it is
+<code>steamapps/compatdata/&lt;number&gt;/pfx</code>. In another launcher, look in its settings for the game.</p>
+</li>
+<li>
+<p>In the prefix, open or create the file <code>drive_c/users/steamuser/AppData/Roaming/Overtone/settings.ini</code>. If
+<code>users</code> has a folder with your own name and no <code>steamuser</code>, use yours.</p>
+</li>
+<li>
+<p>Write these two lines in it. The path is your mods folder, which Timbre shows as <strong>Mods</strong> under
+<strong>Settings → Folders</strong>. Put <code>Z:</code> in front and turn each <code>/</code> into <code>\</code>. For <code>/home/you/Mods</code>:</p>
+<div class="highlight highlight-source-ini"><pre><span class="pl-en">[Game.wuwa]</span>
+<span class="pl-k">Library</span>=Z:\home\you\Mods</pre></div>
+</li>
+<li>
+<p>Set the game's launch options. In Steam:</p>
+<pre lang="text"><code>WINEDLLOVERRIDES="dxgi,d3d12=n,b" %command% -dx12
+</code></pre>
+<p>In another launcher, add the environment variable <code>WINEDLLOVERRIDES</code> with the value <code>dxgi,d3d12=n,b</code>, and add <code>-dx12</code>
+to the game's arguments.</p>
+</li>
+<li>
+<p>Start the game and press <strong>Home</strong>. The overlay opens.</p>
+</li>
+</ol>
+<p>After each Timbre update, download Overtone's two files again. An old Overtone may not draw all your mods.</p>
+<p>A mod's own <a href="shaders.html">shader effects</a>, such as water or snow, don't show on Linux.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">No overlay, and no log</td>
+<td align="left">Check the launch options, and the names and folder of the three files.</td>
+</tr>
+<tr>
+<td align="left">No overlay, but a log</td>
+<td align="left">The game may run on DirectX 11. Check <code>-dx12</code>, or pick DirectX 12 in the game's launcher.</td>
+</tr>
+<tr>
+<td align="left">The overlay, but no mods</td>
+<td align="left">Check the path in <code>settings.ini</code>. The log says which folder the mods were read from.</td>
+</tr>
+<tr>
+<td align="left">The game crashes or freezes</td>
+<td align="left">Take <code>dxgi.dll</code> and <code>d3d12.dll</code> out of the game's folder and start it again. If it runs now, <a href="troubleshoot.html#reporting-a-problem">report the problem</a>. Add the log and the files beside it that start with <code>overtone-</code> yourself, and say which Proton and graphics card you have.</td>
+</tr>
+</tbody>
+</table>
+<p>The log is <code>drive_c/users/steamuser/AppData/Local/Overtone/wuwa/overtone.log</code> in the prefix.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="updates"><a class="anchor" href="#updates" aria-hidden="true">#</a>Updates</h2><a id="user-content-updates" class="anchor" aria-label="Permalink: Updates" href="#updates"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>When a new Timbre is out, a banner shows. Press <strong>Update</strong>, then <strong>Update now</strong>. Timbre replaces itself and opens again.</p>
+<p>If <strong>Settings → About</strong> says <strong>Timbre can't update itself where it is</strong>, Timbre is in a folder it can't write to. Move
+it to a folder of yours, such as <code>~/Applications</code>, and open it again.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="a-timbre-already-on-your-mac"><a class="anchor" href="#a-timbre-already-on-your-mac" aria-hidden="true">#</a>A Timbre already on your Mac</h2><a id="user-content-a-timbre-already-on-your-mac" class="anchor" aria-label="Permalink: A Timbre already on your Mac" href="#a-timbre-already-on-your-mac"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>It still works, but gets no new releases for now.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Newer Timbre needed</strong></td>
+<td align="left">A newer Timbre on Windows opened these mods. Use them there until there is a new Mac release.</td>
+</tr>
+<tr>
+<td align="left">macOS asks if Timbre may open a folder</td>
+<td align="left">Press <strong>Allow</strong>.</td>
+</tr>
+<tr>
+<td align="left"><strong>Timbre can't open your mods</strong></td>
+<td align="left">Press <strong>Open System Settings</strong>, open the row of <strong>Timbre</strong> and turn on the folder your mods are in. Then go back to Timbre. If nothing changes, quit Timbre and open it again.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-works-here"><a class="anchor" href="#what-works-here" aria-hidden="true">#</a>What works here</h2><a id="user-content-what-works-here" class="anchor" aria-label="Permalink: What works here" href="#what-works-here"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">On a Mac or Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Add, sort, switch and update mods</td>
+<td align="left">Yes</td>
+</tr>
+<tr>
+<td align="left">The preview and Paint</td>
+<td align="left">Yes</td>
+</tr>
+<tr>
+<td align="left">Delete a mod</td>
+<td align="left">Yes. It goes to the Trash.</td>
+</tr>
+<tr>
+<td align="left">Edit a mod in Blender</td>
+<td align="left">Not tested. Timbre looks in <strong>Applications</strong> on a Mac, and for the command <code>blender</code> on Linux. If it finds none, press <strong>Choose</strong> under <strong>Settings → Folders → Blender</strong>.</td>
+</tr>
+<tr>
+<td align="left">The Blender add-on <a href="edit-in-blender.html#edit-without-timbre">without Timbre</a>
+</td>
+<td align="left">No</td>
+</tr>
+<tr>
+<td align="left">Play, in-game settings, and a live view of the game</td>
+<td align="left">No. On Linux, <a href="#play-through-proton">Overtone goes in by hand</a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="ai-apps.html">AI apps</a></td>
+<td align="left">No</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="when-it-does-not-open"><a class="anchor" href="#when-it-does-not-open" aria-hidden="true">#</a>When it does not open</h2><a id="user-content-when-it-does-not-open" class="anchor" aria-label="Permalink: When it does not open" href="#when-it-does-not-open"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>These are for Linux.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Nothing happens on Ubuntu</td>
+<td align="left">Install FUSE 2: <code>sudo apt install libfuse2</code>, or <code>libfuse2t64</code> on Ubuntu 24.04 and later.</td>
+</tr>
+<tr>
+<td align="left">The window stays white</td>
+<td align="left">
+<a href="#install-on-linux">Download the newest AppImage</a> and open it instead.</td>
+</tr>
+<tr>
+<td align="left"><strong>Timbre can't open your mods</strong></td>
+<td align="left">Your account can't read the mods folder. Give yourself permission in the folder's <strong>Properties</strong>, then go back to Timbre.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="getting-started.html">Getting started</a>: your first mod, on Windows.</li>
+<li>
+<a href="play.html">Play with Overtone</a>: the overlay and every in-game key.</li>
+<li>
+<a href="add-mods.html">Add your mods</a>: more ways to add mods, and updates.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="ai-app-tools.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Every tool an AI app has</strong></a><a class="card later" href="create-a-mod.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>How to create a mod</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#install-on-linux">Install on Linux</a><a href="#play-through-proton">Play through Proton</a><a href="#updates">Updates</a><a href="#a-timbre-already-on-your-mac">A Timbre already on your Mac</a><a href="#what-works-here">What works here</a><a href="#when-it-does-not-open">When it does not open</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

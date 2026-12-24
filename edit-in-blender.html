@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit a mod in Blender · Tonewright</title>
+<meta name="description" content="Open a mod in Blender, change it, add or bring in pieces, undo, and fix a save the mod did not take.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/edit-in-blender.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Edit a mod in Blender · Tonewright">
+<meta property="og:description" content="Open a mod in Blender, change it, add or bring in pieces, undo, and fix a save the mod did not take.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html" aria-current="page">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Edit a mod in Blender</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html" aria-current="page">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Edit a mod in Blender</h1>
+      <p class="lead rise" style="--i:2">Open a mod in Blender, change it, add or bring in pieces, undo, and fix a save the mod did not take.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>12 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>Open a mod in Blender, change it and press <strong>Ctrl+S</strong>. The game shows the change a moment later. There is nothing to
+export, and bones have names such as <code>upper arm.L</code> instead of numbers.</p>
+<p>Used WWMI-Tools before? See <a href="#coming-from-wwmi-tools">what is different</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>You have Blender 4.5 or later. If Timbre does not find it, press <strong>Choose</strong> under
+<strong>Settings → Folders → Blender</strong> and pick Blender's program. On a Mac or Linux, see
+<a href="mac-and-linux.html#what-works-here">What works here</a>.</li>
+<li>The mod is in Timbre: one you added, or a dump you made (<a href="create-a-mod.html">How to create a mod</a>). It must be
+<a href="add-mods.html#what-native-means">native</a>, and Timbre does that for you when you add it.</li>
+<li>To see your saves in game, start the game with Overtone
+(<a href="play.html#see-your-changes-in-game">See your changes in game</a>).</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="open-a-mod-and-save-it"><a class="anchor" href="#open-a-mod-and-save-it" aria-hidden="true">#</a>Open a mod and save it</h2><a id="user-content-open-a-mod-and-save-it" class="anchor" aria-label="Permalink: Open a mod and save it" href="#open-a-mod-and-save-it"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>In Timbre, open the mod and press <strong>Blender</strong>.</li>
+<li>Change something: move vertices, sculpt, paint weights or add a modifier.</li>
+<li>Press <strong>Ctrl+S</strong>. The game shows it a moment later.</li>
+</ol>
+<p>The status bar at the bottom of Blender tells you how the save went:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Status bar</th>
+<th align="left">Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>taken; the game draws it at its next reload</code></td>
+<td align="left">It worked</td>
+</tr>
+<tr>
+<td align="left"><code>saved; the game or Timbre rebuilds the mod when it next reads it</code></td>
+<td align="left">It worked, and shows soon</td>
+</tr>
+<tr>
+<td align="left"><code>unchanged</code></td>
+<td align="left">You changed nothing the game draws. Poses do not count.</td>
+</tr>
+<tr>
+<td align="left">
+<code>not taken:</code> or <code>was not written:</code> and why</td>
+<td align="left">The game still shows your last good save. See <a href="#when-a-save-is-not-taken">When a save is not taken</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>meshes not skinned to an armature left out</code></td>
+<td align="left">Those meshes are not in a <code>Part</code> collection. <a href="#bring-in-a-mesh-from-elsewhere">Bring them in</a>, or ignore it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Modifiers drop shape keys.</strong> A piece with a modifier on, other than <strong>Armature</strong>, loses its shape keys in game. Turn
+the modifier off in the viewport to keep them.</p>
+<p>To change how saving works, press <strong>N</strong> in the 3D view and open <strong>Overtone → Saves</strong>. All three are on at the start.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Turn off</th>
+<th align="left">And saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Send to game on save</strong></td>
+<td align="left">Changes only your Blender file. Press <strong>Export</strong> to update the game.</td>
+</tr>
+<tr>
+<td align="left"><strong>Skip hidden pieces</strong></td>
+<td align="left">Sends hidden pieces too</td>
+</tr>
+<tr>
+<td align="left"><strong>Apply modifiers</strong></td>
+<td align="left">Leaves modifiers out, so pieces keep their shape keys</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-see-in-blender"><a class="anchor" href="#what-you-see-in-blender" aria-hidden="true">#</a>What you see in Blender</h2><a id="user-content-what-you-see-in-blender" class="anchor" aria-label="Permalink: What you see in Blender" href="#what-you-see-in-blender"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">In Blender</th>
+<th align="left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">
+<code>Part 0</code>, <code>Face · Part 2</code> and so on</td>
+<td align="left">A collection for each section the game draws. <code>Part 3</code> is <code>Component 3</code> in WWMI-Tools.</td>
+</tr>
+<tr>
+<td align="left">An object inside a <code>Part</code>
+</td>
+<td align="left">A <em>piece</em>. Switches find it by its name.</td>
+</tr>
+<tr>
+<td align="left"><code>Rig</code></td>
+<td align="left">The character's skeleton. <a href="skeleton.html">The character skeleton</a> shows it, and <a href="bones.html">Bone names</a> explains the names.</td>
+</tr>
+<tr>
+<td align="left">
+<code>model Part 0</code>, <code>weapon Rig</code> and so on</td>
+<td align="left">A mod with several models, such as an outfit and a weapon</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="add-a-piece"><a class="anchor" href="#add-a-piece" aria-hidden="true">#</a>Add a piece</h2><a id="user-content-add-a-piece" class="anchor" aria-label="Permalink: Add a piece" href="#add-a-piece"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The easiest way is to copy one that already bends right.</p>
+<ol>
+<li>Click a piece in the part you want, and press <strong>Shift+D</strong>.</li>
+<li>Reshape the copy into what you want, such as a strap or a longer skirt.</li>
+<li>Press <strong>F2</strong> and give it a name.</li>
+<li>Press <strong>Ctrl+S</strong>.</li>
+</ol>
+<p>The copy bends with the character at once. To turn it on and off in game, see
+<a href="create-a-mod.html#3-make-a-piece-switchable">Make a piece switchable</a>.</p>
+<p>To move a piece to another part, press <strong>M</strong> and pick that part's collection. Leave Edit Mode before you save.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="bring-in-a-mesh-from-elsewhere"><a class="anchor" href="#bring-in-a-mesh-from-elsewhere" aria-hidden="true">#</a>Bring in a mesh from elsewhere</h2><a id="user-content-bring-in-a-mesh-from-elsewhere" class="anchor" aria-label="Permalink: Bring in a mesh from elsewhere" href="#bring-in-a-mesh-from-elsewhere"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>For a full example, see <a href="move-a-piece.html">Move a piece to another character</a>. For a whole <code>.blend</code> made with
+WWMI-Tools, see <a href="create-a-mod.html#if-you-have-a-blend-made-for-wwmi-tools">If you have a <code>.blend</code> made for WWMI-Tools</a>.</p>
+<ol>
+<li>Open your mod from Timbre with <strong>Blender</strong>.</li>
+<li>Bring the mesh in with <strong>File → Append</strong> or <strong>File → Import</strong>. If it has a skeleton, bring that too.</li>
+<li>Place it on the character.</li>
+<li>Press <strong>M</strong> and move it into a <code>Part</code> collection. Skin goes in a body part and cloth in a clothes part, because the
+game draws the piece the way it draws that part.</li>
+<li>Check that it has a UV map (<strong>Object Data Properties → UV Maps</strong>). The first one is used for textures.</li>
+<li>Leave Edit Mode and press <strong>Ctrl+S</strong>.</li>
+</ol>
+<p>The status bar says something like <code>Skirt taken into Part 3: from Carlotta, 61 groups by word</code>. The mesh now bends
+with the character, in the place you put it. It wears the part's textures until you
+<a href="#give-a-piece-its-own-textures">give it its own</a>.</p>
+<p><strong>Did it come out wrong?</strong> Press <strong>Take back</strong> under <strong>Overtone → Weights</strong> before you close Blender. <strong>Ctrl+Z</strong> does
+not undo this. Anything you did to the mesh after the save is lost.</p>
+<p>The mesh now waits, and a save skips it. Fix it, then pick <strong>Comes from</strong> or give it a new name (<strong>F2</strong>), and save
+again. Moving vertices or repainting alone does not bring it back in.</p>
+<div class="markdown-heading"><h3 class="heading-element" id="what-keeps-the-weights-it-came-with"><a class="anchor" href="#what-keeps-the-weights-it-came-with" aria-hidden="true">#</a>What keeps the weights it came with</h3><a id="user-content-what-keeps-the-weights-it-came-with" class="anchor" aria-label="Permalink: What keeps the weights it came with" href="#what-keeps-the-weights-it-came-with"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">The mesh</th>
+<th align="left">What happens</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Comes from a mod of the same character</td>
+<td align="left">Keeps its weights</td>
+<td align="left">Nothing</td>
+</tr>
+<tr>
+<td align="left">Comes with another character's skeleton</td>
+<td align="left">Keeps its weights, on this character's bones. Hair, skirts and cloth go to the nearest bones of that kind.</td>
+<td align="left">Pose it to check</td>
+</tr>
+<tr>
+<td align="left">Is a skirt or hair much longer than the character's</td>
+<td align="left">Gets swinging bones of its own, whose names start with <code>borrowed</code>
+</td>
+<td align="left">Nothing</td>
+</tr>
+<tr>
+<td align="left">Is a skirt or hair a little longer than the character's</td>
+<td align="left">Swings as far down as the character's own. Below that a skirt follows the thighs, and hair the head.</td>
+<td align="left">Paint it if you want more</td>
+</tr>
+<tr>
+<td align="left">Has numbered groups, from WWMI-Tools</td>
+<td align="left">Overtone works out the character, or asks you to <code>pick Comes from</code>
+</td>
+<td align="left"><a href="#say-where-a-mesh-comes-from">Say where it comes from</a></td>
+</tr>
+<tr>
+<td align="left">Has no skeleton, and groups named like <code>Rig</code>'s bones</td>
+<td align="left">Keeps its weights</td>
+<td align="left">Nothing</td>
+</tr>
+<tr>
+<td align="left">Has an MMD skeleton</td>
+<td align="left">Keeps its weights</td>
+<td align="left">Pose it to check</td>
+</tr>
+<tr>
+<td align="left">Comes from any other tool</td>
+<td align="left">Copies the weights of the skin nearest to it</td>
+<td align="left">
+<a href="#when-to-paint-weights-yourself">Paint it</a>, or rename its bones to <code>Rig</code>'s names before you save</td>
+</tr>
+<tr>
+<td align="left">Has shape keys</td>
+<td align="left">Keeps them by name. Keys with only a number, such as <code>Deform 14</code>, are dropped if they come from another character.</td>
+<td align="left">Name them first. <a href="create-a-mod.html#4-add-a-shape-key">Then add what moves them</a>.</td>
+</tr>
+<tr>
+<td align="left">Comes in a pose</td>
+<td align="left">Goes back to its rest pose</td>
+<td align="left">Apply the pose before you save</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element" id="say-where-a-mesh-comes-from"><a class="anchor" href="#say-where-a-mesh-comes-from" aria-hidden="true">#</a>Say where a mesh comes from</h3><a id="user-content-say-where-a-mesh-comes-from" class="anchor" aria-label="Permalink: Say where a mesh comes from" href="#say-where-a-mesh-comes-from"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A mesh with numbered groups does not say which character the numbers belong to. If Overtone cannot tell:</p>
+<ol>
+<li>Select the mesh.</li>
+<li>Press <strong>N</strong> and open <strong>Overtone → Weights</strong>.</li>
+<li>Pick the character in <strong>Comes from</strong>.</li>
+<li>Press <strong>Ctrl+S</strong>.</li>
+</ol>
+<div class="markdown-heading"><h3 class="heading-element" id="when-to-paint-weights-yourself"><a class="anchor" href="#when-to-paint-weights-yourself" aria-hidden="true">#</a>When to paint weights yourself</h3><a id="user-content-when-to-paint-weights-yourself" class="anchor" aria-label="Permalink: When to paint weights yourself" href="#when-to-paint-weights-yourself"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A mesh with no weights copies them from the skin under it. That is not always right:</p>
+<table>
+<thead>
+<tr>
+<th align="left">The mesh</th>
+<th align="left">What it gets</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Lies on the body: a top, straps, stockings</td>
+<td align="left">Bends well with the body</td>
+<td align="left">Pose <code>Rig</code> to check</td>
+</tr>
+<tr>
+<td align="left">Hangs away from the body: long hair, a loose skirt, a cape</td>
+<td align="left">Moves with the back or thigh near it, and does not swing</td>
+<td align="left">Paint it on the hair, skirt or cloth bones</td>
+</tr>
+<tr>
+<td align="left">Should not bend: a hat, a badge, a weapon</td>
+<td align="left">Bends with the skin under it</td>
+<td align="left">Give every vertex full weight on one bone, such as <code>head</code>
+</td>
+</tr>
+<tr>
+<td align="left">Is painted only at one end, such as the waist of a skirt</td>
+<td align="left">All of it follows that end</td>
+<td align="left">Paint the rest, or clear the paint</td>
+</tr>
+</tbody>
+</table>
+<p><a href="paint-weights.html">Paint weights in Blender</a> shows how.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="give-a-piece-its-own-textures"><a class="anchor" href="#give-a-piece-its-own-textures" aria-hidden="true">#</a>Give a piece its own textures</h2><a id="user-content-give-a-piece-its-own-textures" class="anchor" aria-label="Permalink: Give a piece its own textures" href="#give-a-piece-its-own-textures"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Textures you set in Blender show only in Blender. For the game:</p>
+<ol>
+<li>
+<p>Put the textures in the mod's <code>Textures</code> folder.</p>
+</li>
+<li>
+<p>In Timbre, open the mod's <strong>Inside</strong> and click a row. The description opens beside it.</p>
+</li>
+<li>
+<p>Add this with your own names, and press <strong>Save</strong>:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">material</span>.<span class="pl-en">hat</span>]
+<span class="pl-smi">diffuse</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Hat_D.dds<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">piece</span>.<span class="pl-en">"Straw</span> <span class="pl-en">hat"</span>]
+<span class="pl-smi">material</span> = <span class="pl-s"><span class="pl-pds">"</span>hat<span class="pl-pds">"</span></span></pre></div>
+</li>
+</ol>
+<p>The name after <code>piece.</code> is the piece's name in Blender. The other kinds of texture are in
+<a href="description.html#parts-and-textures-partn">Parts and textures</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="hide-or-remove-pieces"><a class="anchor" href="#hide-or-remove-pieces" aria-hidden="true">#</a>Hide or remove pieces</h2><a id="user-content-hide-or-remove-pieces" class="anchor" aria-label="Permalink: Hide or remove pieces" href="#hide-or-remove-pieces"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Hide a piece in Blender and it is hidden in game.</strong> Use its eye or monitor icon. Hide or delete every piece of a
+part, and the whole part is gone.</li>
+<li>
+<strong>A switch wins over the eye icon.</strong> If a switch shows the piece, the switch decides. To try a switch in Blender, use
+the lists under <strong>Overtone → State</strong>.</li>
+<li>
+<strong>Renamed a piece that a switch names?</strong> Change the name in the description too, or the save is not taken.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="undo-your-changes"><a class="anchor" href="#undo-your-changes" aria-hidden="true">#</a>Undo your changes</h2><a id="user-content-undo-your-changes" class="anchor" aria-label="Permalink: Undo your changes" href="#undo-your-changes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>To go back to an earlier save:</p>
+<ol>
+<li>Press <strong>N</strong> and open <strong>Overtone → Saves</strong>.</li>
+<li>Under <strong>Earlier saves</strong>, pick one, such as <code>Today 14:32</code>.</li>
+<li>Press <strong>Restore</strong>. Blender and the game go back to that save.</li>
+</ol>
+<p>What you had before stays in the list. Saves are kept for up to 30 days.</p>
+<table>
+<thead>
+<tr>
+<th align="left">To undo</th>
+<th align="left">In Timbre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A save, with Blender closed</td>
+<td align="left">Press <strong>Take back</strong> beside it in <strong>History</strong>
+</td>
+</tr>
+<tr>
+<td align="left">Changes only Blender has, such as modifiers</td>
+<td align="left">Press <strong>Reset</strong> on the mod's page. The scene is made again from the model, and a backup is kept.</td>
+</tr>
+<tr>
+<td align="left">Every Blender change to a mod that came from WWMI</td>
+<td align="left">Close the game and Blender, then press <strong>Re-derive</strong> on the mod's page. The mod is rebuilt from its WWMI files, and your Blender changes go to the Recycle Bin.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="edit-without-timbre"><a class="anchor" href="#edit-without-timbre" aria-hidden="true">#</a>Edit without Timbre</h2><a id="user-content-edit-without-timbre" class="anchor" aria-label="Permalink: Edit without Timbre" href="#edit-without-timbre"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>On Windows you can install the Blender add-on by itself:</p>
+<ol>
+<li>Download <code>overtone-blender-windows-x64.zip</code> from the
+<a href="https://github.com/tonewright/overtone-releases/releases">releases page</a>.</li>
+<li>In Blender, open <strong>Edit → Preferences → Get Extensions</strong>.</li>
+<li>In the menu at the top right, choose <strong>Install from Disk</strong> and pick the zip.</li>
+<li>Press <strong>N</strong> in the 3D view and open the <strong>Overtone</strong> tab.</li>
+<li>Press <strong>Open Mod</strong> and pick the mod's folder, the one with <code>overtone.mod.toml</code> in it. <strong>Ctrl+S</strong> saves it as usual.</li>
+</ol>
+<p>To update the add-on, install the newer zip the same way.</p>
+<p>Have Timbre? You do not need the zip. Close Blender, open <strong>Settings → Folders</strong> and press <strong>Turn on</strong> beside
+<strong>Overtone in Blender</strong>. Blender then always has the <strong>Overtone</strong> tab, and Timbre keeps it up to date.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Timbre's <strong>Blender</strong> button is off</td>
+<td align="left">Install Blender 4.5 or later, or pick yours under <strong>Settings → Folders → Blender</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><code>Close Blender to finish updating Overtone's add-on, then open the mod again</code></td>
+<td align="left">Close every Blender window, then open the mod from Timbre</td>
+</tr>
+<tr>
+<td align="left"><code>the mod did not open: this folder holds no Overtone mod</code></td>
+<td align="left">Pick the folder with <code>overtone.mod.toml</code> in it. Add a WWMI mod in Timbre first.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="when-a-save-is-not-taken"><a class="anchor" href="#when-a-save-is-not-taken" aria-hidden="true">#</a>When a save is not taken</h2><a id="user-content-when-a-save-is-not-taken" class="anchor" aria-label="Permalink: When a save is not taken" href="#when-a-save-is-not-taken"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The game keeps showing your last good save until you fix the problem. A red <code>Part</code> collection has a piece that does not
+reach the game. Select the piece, and <strong>Overtone → Weights</strong> says why. A yellow one
+<a href="paint-weights.html#find-the-weights-a-save-cut">lost some weights</a>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>object … belongs to no part: put it in the part's `Part N` collection, or name it after one of the part's pieces</code></td>
+<td align="left">Press <strong>M</strong> and move it into a <code>Part</code> collection</td>
+</tr>
+<tr>
+<td align="left"><code>object … has no UV map: give it one, as its textures and tangents are laid out by it</code></td>
+<td align="left">Add one in <strong>Object Data Properties → UV Maps</strong> and unwrap it</td>
+</tr>
+<tr>
+<td align="left"><code>object … has no weights: every piece of a character is skinned</code></td>
+<td align="left">Weight it to <code>Rig</code>'s bones</td>
+</tr>
+<tr>
+<td align="left"><code>… no weight on any bone: show and select the piece, press Select them in Overtone's Weights panel and weight them</code></td>
+<td align="left">Weight those vertices to <code>Rig</code>'s bones</td>
+</tr>
+<tr>
+<td align="left"><code>is not one of the character's</code></td>
+<td align="left">Weight it only to <code>Rig</code>'s own bones. Bones you add do not work.</td>
+</tr>
+<tr>
+<td align="left"><code>pick Comes from</code></td>
+<td align="left"><a href="#say-where-a-mesh-comes-from">Say where the mesh comes from</a></td>
+</tr>
+<tr>
+<td align="left"><code>numbers fit no part of this character</code></td>
+<td align="left">Open the mod it comes from and append the mesh with its <code>Rig</code>. Or clear its vertex groups, and it copies the skin's weights.</td>
+</tr>
+<tr>
+<td align="left">
+<code>was not written:</code> and a list of UV maps</td>
+<td align="left">Put the UV maps back as the message lists them</td>
+</tr>
+<tr>
+<td align="left"><code>changed outside Blender</code></td>
+<td align="left">Something else changed the mod, such as an update. Close Blender and open the mod from Timbre again. Your scene is kept.</td>
+</tr>
+<tr>
+<td align="left">A name from a switch that no piece has</td>
+<td align="left">Rename the piece back, or change the name in the description</td>
+</tr>
+<tr>
+<td align="left">Too many bones</td>
+<td align="left">Weight the piece to fewer bones</td>
+</tr>
+<tr>
+<td align="left">Missing vertex colours</td>
+<td align="left">You removed <code>_COLOR</code> or <code>_ATTR6</code> from the piece. Press <strong>Ctrl+Z</strong>.</td>
+</tr>
+<tr>
+<td align="left"><code>part of Overtone's add-on is missing; close Blender, then open the mod from Timbre, or remove the add-on and install it again</code></td>
+<td align="left">Do what it says. An antivirus may have deleted the file.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="coming-from-wwmi-tools"><a class="anchor" href="#coming-from-wwmi-tools" aria-hidden="true">#</a>Coming from WWMI-Tools</h2><a id="user-content-coming-from-wwmi-tools" class="anchor" aria-label="Permalink: Coming from WWMI-Tools" href="#coming-from-wwmi-tools"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Task</th>
+<th align="left">In WWMI-Tools</th>
+<th align="left">Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Start</td>
+<td align="left">Frame dump, then extract objects</td>
+<td align="left">Press <strong>F11</strong> in game, or open any mod in Timbre</td>
+</tr>
+<tr>
+<td align="left">Put a mesh on the character</td>
+<td align="left">Move it into <code>Component 3</code> and rename it</td>
+<td align="left">Move it into <code>Part 3</code>. Any name works.</td>
+</tr>
+<tr>
+<td align="left">Apply transforms</td>
+<td align="left">By hand</td>
+<td align="left">Done when you save</td>
+</tr>
+<tr>
+<td align="left">Weights from another mod</td>
+<td align="left">Rename every group, or transfer weights</td>
+<td align="left"><a href="#what-keeps-the-weights-it-came-with">Kept when you save</a></td>
+</tr>
+<tr>
+<td align="left">Vertex groups</td>
+<td align="left">Numbers, with no gaps</td>
+<td align="left">Bone names, such as <code>upper arm.L</code>
+</td>
+</tr>
+<tr>
+<td align="left">Find a bone by its number</td>
+<td align="left">The group's name</td>
+<td align="left">
+<strong>Find number</strong> under <strong>Overtone → Weights</strong>
+</td>
+</tr>
+<tr>
+<td align="left">UV maps and <code>COLOR</code>
+</td>
+<td align="left">Exact names and order</td>
+<td align="left">Missing ones are filled in</td>
+</tr>
+<tr>
+<td align="left">Toggles and textures</td>
+<td align="left">The ini</td>
+<td align="left">The description (<a href="write-a-description.html">Write a description</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>To move your own WWMI-Tools mod here, drop the exported mod on Timbre's window and press <strong>Import</strong>. Then press
+<strong>Blender</strong>. Your objects are there, under the same names. To get your quads and modifiers back too,
+<a href="create-a-mod.html#if-you-have-a-blend-made-for-wwmi-tools">bring in its <code>.blend</code></a>.</p>
+<p>To make a WWMI version of a mod, see <a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="keys"><a class="anchor" href="#keys" aria-hidden="true">#</a>Keys</h2><a id="user-content-keys" class="anchor" aria-label="Permalink: Keys" href="#keys"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">To</th>
+<th align="left">Press</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Save, and see it in game</td>
+<td align="left"><strong>Ctrl+S</strong></td>
+</tr>
+<tr>
+<td align="left">Rename a piece</td>
+<td align="left"><strong>F2</strong></td>
+</tr>
+<tr>
+<td align="left">Copy a piece</td>
+<td align="left"><strong>Shift+D</strong></td>
+</tr>
+<tr>
+<td align="left">Move a piece to another part</td>
+<td align="left"><strong>M</strong></td>
+</tr>
+<tr>
+<td align="left">Show the sidebar with the <strong>Overtone</strong> tab</td>
+<td align="left"><strong>N</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Add a part.</strong> A mod can only replace parts the game already draws.</li>
+<li>
+<strong>Add bones by hand.</strong> Weights must be on <code>Rig</code>'s bones.</li>
+<li>
+<strong>Change how the character's own hair and skirt swing.</strong> They keep the game's physics.</li>
+<li>
+<strong>Use Blender's materials in game.</strong> <a href="#give-a-piece-its-own-textures">Give the piece textures</a> instead.</li>
+<li>
+<strong>Show a glow map or your own outline colour.</strong> A glow mask works: give the piece a <code>glowmask</code>
+(<a href="description.html#roles">Roles</a>).</li>
+<li>
+<strong>Open an MMD file directly.</strong> Blender needs another add-on to read <code>.pmx</code> files.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="paint-weights.html">Paint weights in Blender</a>: paint a piece and close gaps between pieces.</li>
+<li>
+<a href="paint.html">Paint a mod's textures</a>: change the look in Timbre.</li>
+<li>
+<a href="troubleshoot.html">When a mod does not draw right</a>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="for-authors-blenders-own-gltf-export-and-where-things-are"><a class="anchor" href="#for-authors-blenders-own-gltf-export-and-where-things-are" aria-hidden="true">#</a>For authors: Blender's own glTF export, and where things are</h2><a id="user-content-for-authors-blenders-own-gltf-export-and-where-things-are" class="anchor" aria-label="Permalink: For authors: Blender's own glTF export, and where things are" href="#for-authors-blenders-own-gltf-export-and-where-things-are"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>You can also edit <code>model.glb</code> without Overtone's add-on. Import and export it with <strong>glTF 2.0 (.glb/.gltf)</strong>. On export,
+tick these, or the save is refused or loses weights:</p>
+<ul>
+<li>
+<strong>Data → Mesh → Tangents</strong> and <strong>Attributes</strong>
+</li>
+<li><strong>Data → Skinning → Include All Bone Influences</strong></li>
+<li><strong>Include → Custom Properties</strong></li>
+</ul>
+<p>Triangulate faces with more than four sides first (<strong>Ctrl+T</strong>). A new object needs a custom property <code>overtone_part</code>
+with its part's number.</p>
+<table>
+<thead>
+<tr>
+<th align="left">File</th>
+<th align="left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>model.glb</code></td>
+<td align="left">The model. Each save writes it again.</td>
+</tr>
+<tr>
+<td align="left"><code>.overtone/blender/model.blend</code></td>
+<td align="left">Your Blender scene. If the <strong>Overtone</strong> tab is not there, saving it changes only this file.</td>
+</tr>
+<tr>
+<td align="left"><code>.overtone/built/</code></td>
+<td align="left">What the game draws. Never edit it.</td>
+</tr>
+<tr>
+<td align="left"><code>.overtone/original/</code></td>
+<td align="left">What each save is compared with. Keep it when you copy or zip the mod, or it can't be edited in Blender there.</td>
+</tr>
+<tr>
+<td align="left"><code>.overtone/legacy/</code></td>
+<td align="left">The WWMI files the mod came with</td>
+</tr>
+</tbody>
+</table></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="create-a-mod.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>How to create a mod</strong></a><a class="card later" href="move-a-piece.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Move a piece to another character</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#open-a-mod-and-save-it">Open a mod and save it</a><a href="#what-you-see-in-blender">What you see in Blender</a><a href="#add-a-piece">Add a piece</a><a href="#bring-in-a-mesh-from-elsewhere">Bring in a mesh from elsewhere</a><a href="#give-a-piece-its-own-textures">Give a piece its own textures</a><a href="#hide-or-remove-pieces">Hide or remove pieces</a><a href="#undo-your-changes">Undo your changes</a><a href="#edit-without-timbre">Edit without Timbre</a><a href="#when-a-save-is-not-taken">When a save is not taken</a><a href="#coming-from-wwmi-tools">Coming from WWMI-Tools</a><a href="#keys">Keys</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

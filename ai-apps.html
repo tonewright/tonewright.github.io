@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use an AI app with your mods · Tonewright</title>
+<meta name="description" content="Connect Claude, Cursor or another AI app to your mods from Timbre, what to ask it, and how to keep it from changing a mod without your yes.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/ai-apps.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Use an AI app with your mods · Tonewright">
+<meta property="og:description" content="Connect Claude, Cursor or another AI app to your mods from Timbre, what to ask it, and how to keep it from changing a mod without your yes.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html" aria-current="page">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Use an AI app with your mods</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html" aria-current="page">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Play with mods</span></p>
+      <h1 class="rise" style="--i:1">Use an AI app with your mods</h1>
+      <p class="lead rise" style="--i:2">Connect Claude, Cursor or another AI app to your mods from Timbre, what to ask it, and how to keep it from changing a mod without your yes.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>4 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>Connect an AI app once, and then:</p>
+<ul>
+<li>Ask it why a mod looks wrong. It reads the mod, the log and the running game to answer.</li>
+<li>Ask it to change a mod. It shows you the change first.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Timbre is installed on Windows (<a href="getting-started.html#1-install-timbre">Install Timbre</a>). This does not work on a Mac
+or Linux yet.</li>
+<li>Your AI app is installed, and you have opened it once. Timbre finds Claude Desktop, Claude Code, Cursor, VS Code,
+Windsurf, Zed, Codex, Gemini CLI and LM Studio. You can
+<a href="#connect-an-app-timbre-does-not-list">connect another app by hand</a>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-connection"><a class="anchor" href="#your-first-connection" aria-hidden="true">#</a>Your first connection</h2><a id="user-content-your-first-connection" class="anchor" aria-label="Permalink: Your first connection" href="#your-first-connection"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>In Timbre, open <strong>Settings → AI apps</strong>. Your app is under <strong>On this computer</strong>.</li>
+<li>Press <strong>Connect</strong> beside it. Timbre downloads what it needs. The row then says
+<code>Connected. Restart {app} to use it.</code>
+</li>
+<li>Close the app and open it again. If it still has an icon by the clock, quit it there too.</li>
+<li>Ask it <code>Which mods do I have?</code>. It lists your mods.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="what-an-ai-app-can-do"><a class="anchor" href="#what-an-ai-app-can-do" aria-hidden="true">#</a>What an AI app can do</h2><a id="user-content-what-an-ai-app-can-do" class="anchor" aria-label="Permalink: What an AI app can do" href="#what-an-ai-app-can-do"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Ask it to</th>
+<th align="left">For example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Read your mods</td>
+<td align="left"><code>What switches does my Changli outfit have?</code></td>
+</tr>
+<tr>
+<td align="left">Read the log</td>
+<td align="left"><code>Why didn't my mod load last time I played?</code></td>
+</tr>
+<tr>
+<td align="left">Look at the running game</td>
+<td align="left"><code>Is my Rover mod drawn right now?</code></td>
+</tr>
+<tr>
+<td align="left">Find why a mod looks wrong</td>
+<td align="left"><code>Changli's hair is black in game. Why?</code></td>
+</tr>
+<tr>
+<td align="left">Change a mod</td>
+<td align="left"><code>Turn off the hat in this mod.</code></td>
+</tr>
+</tbody>
+</table>
+<p>Name the mod and the character, and keep the game running when you ask about what you see.
+<a href="ai-app-tools.html">Every tool an AI app has</a> lists all it can do.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="say-yes-to-each-change"><a class="anchor" href="#say-yes-to-each-change" aria-hidden="true">#</a>Say yes to each change</h2><a id="user-content-say-yes-to-each-change" class="anchor" aria-label="Permalink: Say yes to each change" href="#say-yes-to-each-change"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The app first shows you a change. To write it, it calls <code>apply</code>, and your app should ask you whether to allow that.</p>
+<ul>
+<li>
+<strong>Check that it asks.</strong> If it changes a mod without asking, turn on asking in the app's own settings.</li>
+<li>
+<strong>Read the change before you allow it.</strong> <code>apply</code> writes only what the app showed you.</li>
+<li>
+<strong>Allow it once, not always.</strong> An app that may always use <code>apply</code> changes mods without asking you.</li>
+<li>
+<strong>Take care with mods from people you don't trust.</strong> A mod's files can hold text that tries to mislead the app.</li>
+</ul>
+<p>To undo a change to a mod's description, ask <code>Put this mod's description back as it was before.</code> What you wear can be
+put back the same way. The app can't take back other changes.</p>
+<p>The app can also record a character from the running game as a new mod. That needs no <code>apply</code>, and changes none of your
+mods.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="connect-an-app-timbre-does-not-list"><a class="anchor" href="#connect-an-app-timbre-does-not-list" aria-hidden="true">#</a>Connect an app Timbre does not list</h2><a id="user-content-connect-an-app-timbre-does-not-list" class="anchor" aria-label="Permalink: Connect an app Timbre does not list" href="#connect-an-app-timbre-does-not-list"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Open <strong>Settings → AI apps</strong> and find <strong>Other apps</strong>.</li>
+<li>Press <strong>Download</strong> beside <strong>MCP server</strong>. If there is only <strong>Copy</strong>, you have it already.</li>
+<li>Press <strong>Copy</strong> beside <strong>Entry to paste</strong>.</li>
+<li>Paste it into your app's list of MCP servers. Your app's help says where that list is.</li>
+<li>Restart the app. It lists <code>overtone</code> among its servers.</li>
+</ol>
+<p>Does your app ask only for a program to run? Give it the path shown under <strong>MCP server</strong>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="what-a-row-says"><a class="anchor" href="#what-a-row-says" aria-hidden="true">#</a>What a row says</h2><a id="user-content-what-a-row-says" class="anchor" aria-label="Permalink: What a row says" href="#what-a-row-says"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">The row says</th>
+<th align="left">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Nothing but the path of a file</td>
+<td align="left">Press <strong>Connect</strong>.</td>
+</tr>
+<tr>
+<td align="left"><code>Connected</code></td>
+<td align="left">Nothing.</td>
+</tr>
+<tr>
+<td align="left"><code>Connected. Restart {app} to use it.</code></td>
+<td align="left">Restart the app.</td>
+</tr>
+<tr>
+<td align="left"><code>Starts another copy of the server. Connect to use this one.</code></td>
+<td align="left">Press <strong>Connect</strong>, unless you set up that other copy yourself and want to keep it.</td>
+</tr>
+<tr>
+<td align="left"><code>Timbre can't read this file, so it leaves it alone. Paste the entry below by hand.</code></td>
+<td align="left">Paste the entry yourself, or fix the app's file.</td>
+</tr>
+</tbody>
+</table>
+<p>If something goes wrong:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Problem</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Your app has no row</td>
+<td align="left">Open the app once, then come back to this page.</td>
+</tr>
+<tr>
+<td align="left">A banner says the download failed</td>
+<td align="left">Check your connection and press the button again.</td>
+</tr>
+<tr>
+<td align="left">A banner says the app changed its file</td>
+<td align="left">Press <strong>Connect</strong> again.</td>
+</tr>
+<tr>
+<td align="left">
+<strong>Connect</strong> is back after you restart the app</td>
+<td align="left">Quit the app, press <strong>Connect</strong>, then open the app.</td>
+</tr>
+<tr>
+<td align="left">The app can't do something this guide names</td>
+<td align="left">Restart the app. Timbre may have updated the server while the app was open.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="disconnect-an-app"><a class="anchor" href="#disconnect-an-app" aria-hidden="true">#</a>Disconnect an app</h2><a id="user-content-disconnect-an-app" class="anchor" aria-label="Permalink: Disconnect an app" href="#disconnect-an-app"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Press <strong>Disconnect</strong> beside it, then restart the app. Uninstalling Timbre disconnects every app for you
+(<a href="play.html#uninstall-timbre">Uninstall Timbre</a>).</p>
+<p>Timbre keeps a copy of the app's file from before its first change, in <code>%LOCALAPPDATA%\Overtone\clients</code>. It can hold
+your private keys for other services, so don't send it to anyone.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">You try to</th>
+<th align="left">What you can do instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Connect an app on a Mac or Linux</td>
+<td align="left">Nothing yet.</td>
+</tr>
+<tr>
+<td align="left">Connect an app that takes only a web address</td>
+<td align="left">Use an app that can start a program.</td>
+</tr>
+<tr>
+<td align="left">Ask the app about <strong>Health</strong>, GameBanana, or adding a mod</td>
+<td align="left">Do it in Timbre.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="ai-app-tools.html">Every tool an AI app has</a>: what you can ask of each tool.</li>
+<li>
+<a href="troubleshoot.html">When a mod does not draw right</a>: fix a mod yourself, and report a problem.</li>
+<li>
+<a href="write-a-description.html">Write a description</a>: what the app changes when it changes a description.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="body.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Shape a character's body</strong></a><a class="card later" href="ai-app-tools.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Every tool an AI app has</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-connection">Your first connection</a><a href="#what-an-ai-app-can-do">What an AI app can do</a><a href="#say-yes-to-each-change">Say yes to each change</a><a href="#connect-an-app-timbre-does-not-list">Connect an app Timbre does not list</a><a href="#what-a-row-says">What a row says</a><a href="#disconnect-an-app">Disconnect an app</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a piece see-through · Tonewright</title>
+<meta name="description" content="Make stockings, a veil or a visor see-through with one line of text.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/see-through.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Make a piece see-through · Tonewright">
+<meta property="og:description" content="Make stockings, a veil or a visor see-through with one line of text.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html" aria-current="page">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Make a piece see-through</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html">Paint a mod's textures</a><a href="see-through.html" aria-current="page">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Make a piece see-through</h1>
+      <p class="lead rise" style="--i:2">Make stockings, a veil or a visor see-through with one line of text.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>9 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      
+      <div class="prose"><p>You add one line to the mod's description, the text file that holds its settings. It works on any mod.</p>
+<ul>
+<li>
+<strong>Only what you name changes.</strong> The rest of the mod stays solid.</li>
+<li>
+<strong>You get a slider.</strong> It is in Timbre and in the overlay in game.</li>
+<li>
+<strong>You see it at once.</strong> Save the file and look at the game.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Have the mod in your library and see that it draws in game (<a href="add-mods.html">Add your mods</a>).</li>
+<li>Know what you want to change. A <em>part</em> is a section of the character, such as hair or body. A <em>piece</em> is one
+object in a part, by its name in Blender. Timbre's <strong>Model</strong> lists both.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-see-through-part"><a class="anchor" href="#your-first-see-through-part" aria-hidden="true">#</a>Your first see-through part</h2><a id="user-content-your-first-see-through-part" class="anchor" aria-label="Permalink: Your first see-through part" href="#your-first-see-through-part"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>
+<p>In Timbre, open the mod's <strong>Model</strong> and find the part. Note its number, such as <code>Part 3</code>.</p>
+</li>
+<li>
+<p>Open <strong>Inside</strong> and click a row. The description opens beside it.</p>
+</li>
+<li>
+<p>Add this at the end, with your part's number:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">"3/*"</span>]
+<span class="pl-smi">opacity</span> = <span class="pl-c1">0.5</span></pre></div>
+</li>
+<li>
+<p>Press <strong>Save (Ctrl+S)</strong>. In game, that part is half see-through.</p>
+</li>
+<li>
+<p>In game, press <strong>Home</strong> and open <strong>Outfit</strong>. The mod has a slider called <code>Part 3 · Opacity</code>.</p>
+</li>
+</ol>
+<p>If the file names the part, as in <code>[part.skirt]</code>, write that name instead: <code>[piece."skirt/*"]</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="choose-what-it-covers"><a class="anchor" href="#choose-what-it-covers" aria-hidden="true">#</a>Choose what it covers</h2><a id="user-content-choose-what-it-covers" class="anchor" aria-label="Permalink: Choose what it covers" href="#choose-what-it-covers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>opacity</code> runs from 0 to 1. At 1 the piece is solid. At 0 it is gone, and it has no slider.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Heading</th>
+<th align="left">Covers</th>
+<th align="left">Slider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>[piece."3/Frills"]</code></td>
+<td align="left">The piece <code>Frills</code> in part 3</td>
+<td align="left"><code>Frills · Opacity</code></td>
+</tr>
+<tr>
+<td align="left"><code>[piece.Frills]</code></td>
+<td align="left">Every piece named <code>Frills</code>
+</td>
+<td align="left"><code>Frills · Opacity</code></td>
+</tr>
+<tr>
+<td align="left"><code>[piece."3/*"]</code></td>
+<td align="left">Every piece of part 3</td>
+<td align="left"><code>Part 3 · Opacity</code></td>
+</tr>
+<tr>
+<td align="left"><code>[piece."*"]</code></td>
+<td align="left">Every piece of the mod</td>
+<td align="left"><code>Opacity</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<strong>The narrowest heading wins.</strong> A piece with its own line ignores the line for its part.</li>
+<li>
+<strong>Write each heading once.</strong> If the file already has it, add your line under it.</li>
+<li>
+<strong>You can rename the slider.</strong> Add <code>name = "Lace"</code> under the piece's heading.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="fade-it-from-top-to-bottom"><a class="anchor" href="#fade-it-from-top-to-bottom" aria-hidden="true">#</a>Fade it from top to bottom</h2><a id="user-content-fade-it-from-top-to-bottom" class="anchor" aria-label="Permalink: Fade it from top to bottom" href="#fade-it-from-top-to-bottom"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>This skirt is nearly solid at the waist and thin at the hem:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">"3/Skirt"</span>]
+<span class="pl-smi">opacity</span> = { <span class="pl-smi">top</span> = <span class="pl-c1">0.9</span>, <span class="pl-smi">bottom</span> = <span class="pl-c1">0.1</span> }</pre></div>
+<p>This one stays solid for the first 40% of the way down:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">"3/Skirt"</span>]
+<span class="pl-smi">opacity</span> = { <span class="pl-smi">bottom</span> = <span class="pl-c1">0.1</span>, <span class="pl-smi">from</span> = <span class="pl-c1">0.4</span> }</pre></div>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">What it sets</th>
+<th align="left">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>top</code></td>
+<td align="left">How solid the top is</td>
+<td align="left">1</td>
+</tr>
+<tr>
+<td align="left"><code>bottom</code></td>
+<td align="left">How solid the bottom is</td>
+<td align="left">1</td>
+</tr>
+<tr>
+<td align="left"><code>from</code></td>
+<td align="left">Where the fade starts. 0 is the top, 0.5 is halfway.</td>
+<td align="left">0</td>
+</tr>
+<tr>
+<td align="left"><code>to</code></td>
+<td align="left">Where the fade ends</td>
+<td align="left">1</td>
+</tr>
+</tbody>
+</table>
+<p>The fade follows the cloth as it moves. Pieces under one heading fade together, as if they were one.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="paint-where-it-is-thin"><a class="anchor" href="#paint-where-it-is-thin" aria-hidden="true">#</a>Paint where it is thin</h2><a id="user-content-paint-where-it-is-thin" class="anchor" aria-label="Permalink: Paint where it is thin" href="#paint-where-it-is-thin"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A mask lets you choose each spot, such as the holes in lace.</p>
+<ol>
+<li>
+<p>In an image editor, open the piece's diffuse texture.</p>
+</li>
+<li>
+<p>Paint its alpha channel: opaque where the cloth is whole, transparent where it is open.</p>
+</li>
+<li>
+<p>Save it in the mod's folder as a BC7 or BC3 DDS, such as <code>Textures/Skirt mask.dds</code>.</p>
+</li>
+<li>
+<p>Add the mask to the part, and turn it on for the piece:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">part</span>.<span class="pl-en">3</span>]
+<span class="pl-smi">fx</span> = <span class="pl-s"><span class="pl-pds">"</span>Textures/Skirt mask.dds<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">piece</span>.<span class="pl-en">"3/Skirt"</span>]
+<span class="pl-smi">opacity</span> = { <span class="pl-smi">density</span> = <span class="pl-c1">0.8</span>, <span class="pl-smi">mask</span> = <span class="pl-c1">true</span>, <span class="pl-smi">edge</span> = <span class="pl-c1">0.5</span> }</pre></div>
+</li>
+<li>
+<p>Press <strong>Save (Ctrl+S)</strong>. In game, the skirt is open where you painted it open.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Key</th>
+<th align="left">What it sets</th>
+<th align="left">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>density</code></td>
+<td align="left">How solid the cloth is</td>
+<td align="left">1</td>
+</tr>
+<tr>
+<td align="left"><code>mask</code></td>
+<td align="left">
+<code>true</code> reads the alpha of the part's <code>fx</code> texture</td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>edge</code></td>
+<td align="left">How much denser the cloth looks where it turns away from you, from 0 to 1</td>
+<td align="left">0</td>
+</tr>
+</tbody>
+</table>
+<p>A part has one <code>fx</code> texture for all its pieces. You can use these keys with a fade too.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="make-clear-glass-or-vinyl"><a class="anchor" href="#make-clear-glass-or-vinyl" aria-hidden="true">#</a>Make clear glass or vinyl</h2><a id="user-content-make-clear-glass-or-vinyl" class="anchor" aria-label="Permalink: Make clear glass or vinyl" href="#make-clear-glass-or-vinyl"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A see-through piece loses its shine as it gets clearer. The <strong>Glass</strong> finish keeps it:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">piece</span>.<span class="pl-en">Visor</span>]
+<span class="pl-smi">opacity</span> = <span class="pl-c1">0.1</span>
+
+[<span class="pl-en">finish</span>.<span class="pl-en">Visor</span>]
+<span class="pl-smi">like</span> = <span class="pl-s"><span class="pl-pds">"</span>glass<span class="pl-pds">"</span></span>
+<span class="pl-smi">on</span>   = [<span class="pl-s"><span class="pl-pds">"</span>Visor<span class="pl-pds">"</span></span>]</pre></div>
+<p>Press <strong>Save (Ctrl+S)</strong>. In game, you see through the visor and its highlights stay bright.</p>
+<p>For clear vinyl, write <code>"latex"</code> in place of <code>"glass"</code> and add <code>glare = 1</code>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="make-cloth-turn-see-through-when-wet"><a class="anchor" href="#make-cloth-turn-see-through-when-wet" aria-hidden="true">#</a>Make cloth turn see-through when wet</h2><a id="user-content-make-cloth-turn-see-through-when-wet" class="anchor" aria-label="Permalink: Make cloth turn see-through when wet" href="#make-cloth-turn-see-through-when-wet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>One slider can do both: the <code>wet</code> finish darkens the cloth, and <code>opacity</code> thins it.</p>
+<ol>
+<li>
+<p>Add the slider, the finish and the cloth:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">slider</span>.<span class="pl-en">Wet</span>]
+
+[<span class="pl-en">finish</span>.<span class="pl-en">Wet</span>]
+<span class="pl-smi">like</span>     = <span class="pl-s"><span class="pl-pds">"</span>wet<span class="pl-pds">"</span></span>
+<span class="pl-smi">on</span>       = [<span class="pl-s"><span class="pl-pds">"</span>Shirt<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Body<span class="pl-pds">"</span></span>]
+<span class="pl-smi">strength</span> = <span class="pl-s"><span class="pl-pds">"</span>Wet<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">piece</span>.<span class="pl-en">Shirt</span>]
+<span class="pl-smi">opacity</span> = { <span class="pl-smi">wet</span> = <span class="pl-c1">0.3</span>, <span class="pl-smi">by</span> = <span class="pl-s"><span class="pl-pds">"</span>Wet<span class="pl-pds">"</span></span> }</pre></div>
+</li>
+<li>
+<p>Press <strong>Save (Ctrl+S)</strong>.</p>
+</li>
+<li>
+<p>In the overlay's <strong>Outfit</strong>, drag <code>Wet</code> to 1. The shirt darkens, shines and turns see-through.</p>
+</li>
+</ol>
+<p><code>by</code> names the slider. <code>wet</code> is how solid the cloth is once the slider is at 1. It goes from 0.1 to 1.</p>
+<p>Use it on thin pale cloth, such as a white shirt.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="tear-holes-and-ladders"><a class="anchor" href="#tear-holes-and-ladders" aria-hidden="true">#</a>Tear holes and ladders</h2><a id="user-content-tear-holes-and-ladders" class="anchor" aria-label="Permalink: Tear holes and ladders" href="#tear-holes-and-ladders"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A tear opens a hole in tights, with ladders running up and down the leg from it. It needs no texture, and it fits
+any mod's tights.</p>
+<ol>
+<li>
+<p>Open the mod in Blender (<a href="edit-in-blender.html">Edit a mod in Blender</a>).</p>
+</li>
+<li>
+<p>Hold Shift and right-click the spot where the knit breaks, such as a knee. The 3D cursor moves there.</p>
+</li>
+<li>
+<p>Press N, open the <strong>View</strong> tab, and copy the three numbers of <strong>Location</strong> under <strong>3D Cursor</strong>.</p>
+</li>
+<li>
+<p>Add this to the description, with your numbers and the tights' piece names:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">tear</span>.<span class="pl-en">Knee</span>]
+<span class="pl-smi">on</span>   = [<span class="pl-s"><span class="pl-pds">"</span>Right tights<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Right foot tights<span class="pl-pds">"</span></span>]
+<span class="pl-smi">at</span>   = [<span class="pl-c1">-0.074</span>, <span class="pl-c1">0.010</span>, <span class="pl-c1">0.438</span>]
+<span class="pl-smi">hole</span> = <span class="pl-c1">32</span>
+<span class="pl-smi">up</span>   = <span class="pl-c1">150</span>
+<span class="pl-smi">down</span> = <span class="pl-c1">90</span></pre></div>
+</li>
+<li>
+<p>Press <strong>Save (Ctrl+S)</strong>. In game, the knee has a hole, and a bundle of ladders runs up the thigh and down the shin.</p>
+</li>
+</ol>
+<p>Sizes are in millimetres. <code>hole</code> is how wide the hole is; <code>up</code> and <code>down</code> are how far the longest ladders run. Leave
+out <code>hole</code> for a ladder with no hole, or <code>up</code> and <code>down</code> for a hole alone. Name every piece a ladder should run into,
+such as a foot: it stops where they end. Every key is in <a href="description.html#tears-tearname">Tears</a>.</p>
+<p>To tear the legs on every side, leave out <code>at</code> and say how many. Each tear gets a size and shape of its own:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">tear</span>.<span class="pl-en">Worn</span>]
+<span class="pl-smi">on</span>    = [<span class="pl-s"><span class="pl-pds">"</span>Right tights<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Left tights<span class="pl-pds">"</span></span>]
+<span class="pl-smi">count</span> = <span class="pl-c1">8</span>
+<span class="pl-smi">hole</span>  = <span class="pl-c1">30</span>
+<span class="pl-smi">up</span>    = <span class="pl-c1">150</span>
+<span class="pl-smi">down</span>  = <span class="pl-c1">110</span>
+<span class="pl-smi">seed</span>  = <span class="pl-c1">3</span></pre></div>
+<p>Change <code>seed</code> to any other number to move them. Renaming the tear moves them too; adding or reordering tears does not.</p>
+<p>To tear tights a step at a time, give each tear a <code>when</code>:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Ladders</span>]
+<span class="pl-smi">choices</span> = [<span class="pl-s"><span class="pl-pds">"</span>Whole<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Runs<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Torn<span class="pl-pds">"</span></span>]
+<span class="pl-smi">key</span>     = <span class="pl-s"><span class="pl-pds">"</span>7<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">tear</span>.<span class="pl-en">Shin</span>]
+<span class="pl-smi">on</span>   = [<span class="pl-s"><span class="pl-pds">"</span>Right tights<span class="pl-pds">"</span></span>]
+<span class="pl-smi">at</span>   = [<span class="pl-c1">-0.07</span>, <span class="pl-c1">0.02</span>, <span class="pl-c1">0.30</span>]
+<span class="pl-smi">up</span>   = <span class="pl-c1">60</span>
+<span class="pl-smi">down</span> = <span class="pl-c1">80</span>
+<span class="pl-smi">when</span> = <span class="pl-s"><span class="pl-pds">'</span>Ladders in [Runs, Torn]<span class="pl-pds">'</span></span>
+
+[<span class="pl-en">tear</span>.<span class="pl-en">Knee</span>]
+<span class="pl-smi">on</span>   = [<span class="pl-s"><span class="pl-pds">"</span>Right tights<span class="pl-pds">"</span></span>]
+<span class="pl-smi">at</span>   = [<span class="pl-c1">-0.074</span>, <span class="pl-c1">0.010</span>, <span class="pl-c1">0.438</span>]
+<span class="pl-smi">hole</span> = <span class="pl-c1">16</span>
+<span class="pl-smi">when</span> = <span class="pl-s"><span class="pl-pds">'</span>Ladders is Torn<span class="pl-pds">'</span></span></pre></div>
+<p>Torn tights are see-through only where they are torn, unless you give them an <code>opacity</code> too. Their slider thins the
+cloth and leaves the holes open.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="change-it-with-a-switch"><a class="anchor" href="#change-it-with-a-switch" aria-hidden="true">#</a>Change it with a switch</h2><a id="user-content-change-it-with-a-switch" class="anchor" aria-label="Permalink: Change it with a switch" href="#change-it-with-a-switch"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>A switch can have a thick choice and a thin one:</p>
+<div class="highlight highlight-source-toml"><pre>[<span class="pl-en">option</span>.<span class="pl-en">Stockings</span>]
+<span class="pl-smi">choices</span>      = [<span class="pl-s"><span class="pl-pds">"</span>Thick<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Thin<span class="pl-pds">"</span></span>]
+<span class="pl-smi">key</span>          = <span class="pl-s"><span class="pl-pds">"</span>6<span class="pl-pds">"</span></span>
+<span class="pl-smi">Thick.show</span>   = [<span class="pl-s"><span class="pl-pds">"</span>Stockings<span class="pl-pds">"</span></span>]
+<span class="pl-smi">Thin.show</span>    = [<span class="pl-s"><span class="pl-pds">"</span>Stockings<span class="pl-pds">"</span></span>]
+<span class="pl-smi">Thin.opacity</span> = <span class="pl-c1">0.3</span></pre></div>
+<p>While <code>Thin</code> is chosen, its <code>opacity</code> wins over the piece's own line. It has no slider.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="move-the-slider"><a class="anchor" href="#move-the-slider" aria-hidden="true">#</a>Move the slider</h2><a id="user-content-move-the-slider" class="anchor" aria-label="Permalink: Move the slider" href="#move-the-slider"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The slider is in the overlay's <strong>Outfit</strong> and in the mod's <strong>Variants</strong> in Timbre. It starts at what the description
+says. The game keeps the value you leave it at.</p>
+<p>The slider goes down to 0.1. It thins the whole piece, so a mask or a fade keeps its shape.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="when-it-does-not-look-right"><a class="anchor" href="#when-it-does-not-look-right" aria-hidden="true">#</a>When it does not look right</h2><a id="user-content-when-it-does-not-look-right" class="anchor" aria-label="Permalink: When it does not look right" href="#when-it-does-not-look-right"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><strong>Inside</strong> marks a line it cannot use and says why.</p>
+<table>
+<thead>
+<tr>
+<th align="left">You see</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>opacity = 1.5 is not a number from 0 to 1</code></td>
+<td align="left">Write a value from 0 to 1</td>
+</tr>
+<tr>
+<td align="left"><code>from = 0.6 is not below to = 0.4</code></td>
+<td align="left">Make <code>from</code> the smaller number</td>
+</tr>
+<tr>
+<td align="left"><code>opacity's wet = 0.3 names no value in by</code></td>
+<td align="left">Add <code>by</code> with the slider's name</td>
+</tr>
+<tr>
+<td align="left"><code>opacity's by names Wet, which is no slider of the mod, so it stays dry</code></td>
+<td align="left">Add <code>[slider.Wet]</code>, or fix the name</td>
+</tr>
+<tr>
+<td align="left"><code>Skirt is cut and sheer through its mask, so the cut wins and it fades flat</code></td>
+<td align="left">Write <code>cut = false</code> on the piece</td>
+</tr>
+<tr>
+<td align="left"><code>Stockings Thin states opacity and shows no piece, so it fades nothing</code></td>
+<td align="left">Add <code>show</code> to that choice</td>
+</tr>
+<tr>
+<td align="left"><code>[piece.3/*] names no piece</code></td>
+<td align="left">Use the part's name, or name the piece itself</td>
+</tr>
+<tr>
+<td align="left">The mask does nothing</td>
+<td align="left">Add <code>fx</code> to the part. If it is there, check the piece wears no shader of the mod's own.</td>
+</tr>
+<tr>
+<td align="left">The mask leaves only whole spots and holes</td>
+<td align="left">Save the texture as BC7 or BC3, not BC1</td>
+</tr>
+<tr>
+<td align="left">A fine pattern of dots</td>
+<td align="left">Nothing. Some menus draw it this way, and so does the first moment after a switch.</td>
+</tr>
+<tr>
+<td align="left">No slider</td>
+<td align="left">The line says 0, or every piece has a line of its own</td>
+</tr>
+<tr>
+<td align="left">The slider moves nothing</td>
+<td align="left">A switch sets the opacity. Pick another choice, or edit that one.</td>
+</tr>
+<tr>
+<td align="left"><code>`hole` is 0.004 millimetres: write millimetres, not metres</code></td>
+<td align="left">Write sizes in millimetres: 4, not 0.004</td>
+</tr>
+<tr>
+<td align="left"><code>`count` is beside `at`: a tear is at a point or scattered</code></td>
+<td align="left">Keep <code>at</code> or <code>count</code>, not both</td>
+</tr>
+<tr>
+<td align="left"><code>[tear.Knee] is on `Legs`, which names no part or piece, and is read past</code></td>
+<td align="left">Use a piece name from Timbre's <strong>Model</strong>
+</td>
+</tr>
+<tr>
+<td align="left">A ladder stops short</td>
+<td align="left">Add the piece it runs into to <code>on</code>. On the top of a foot, it stops anyway.</td>
+</tr>
+<tr>
+<td align="left">No tear in game</td>
+<td align="left">Take off the <code>[layer]</code> over the piece. If there is none, the log says why.</td>
+</tr>
+<tr>
+<td align="left">The piece is gone</td>
+<td align="left">Turn on <strong>See-through parts</strong> (<a href="troubleshoot.html#parts-flicker-stretch-or-vanish">Parts flicker, stretch or vanish</a>)</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Make the game's own parts see-through.</strong> It works only on a mod's pieces.</li>
+<li>
+<strong>Move the slider with a key.</strong> You can only drag it.</li>
+<li>
+<strong>Keep the slider in a loadout.</strong> A loadout does not hold it.</li>
+<li>
+<strong>See the slider move in Timbre's Model.</strong> It shows what the description says, and it shows wet cloth dry.</li>
+<li>
+<strong>Fade sideways or along an arm.</strong> Paint a mask for that.</li>
+<li>
+<strong>See through a layer.</strong> A <code>[layer]</code> over a see-through piece covers its gaps.</li>
+<li>
+<strong>See more than two see-through layers at one spot.</strong> Two show, different cloths before layers of the same one.</li>
+<li><strong>Tint or bend what is behind glass.</strong></li>
+<li>
+<strong>Grow a tear with a slider.</strong> A switch adds tears; each is whole at once.</li>
+<li>
+<strong>Tear in play.</strong> Tears are where the description puts them, not where the cloth stretches.</li>
+<li>
+<strong>See tears in Timbre's Model.</strong> It shows the piece whole.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="finishes.html">Give a mod a finish</a>: more about wet cloth and glass.</li>
+<li>
+<a href="description.html#pieces-piecename">Description reference</a>: every key a piece takes.</li>
+<li>
+<a href="troubleshoot.html">When a mod does not draw right</a>.</li>
+</ul></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="paint.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Paint a mod's textures</strong></a><a class="card later" href="finishes.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Give a mod a finish</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-see-through-part">Your first see-through part</a><a href="#choose-what-it-covers">Choose what it covers</a><a href="#fade-it-from-top-to-bottom">Fade it from top to bottom</a><a href="#paint-where-it-is-thin">Paint where it is thin</a><a href="#make-clear-glass-or-vinyl">Make clear glass or vinyl</a><a href="#make-cloth-turn-see-through-when-wet">Make cloth turn see-through when wet</a><a href="#tear-holes-and-ladders">Tear holes and ladders</a><a href="#change-it-with-a-switch">Change it with a switch</a><a href="#move-the-slider">Move the slider</a><a href="#when-it-does-not-look-right">When it does not look right</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

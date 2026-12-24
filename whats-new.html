@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new · Tonewright</title>
+<meta name="description" content="What each release of Overtone, Timbre and the MCP server changed.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/whats-new.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="What's new · Tonewright">
+<meta property="og:description" content="What each release of Overtone, Timbre and the MCP server changed.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="news.css?v=1f183b9eba">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="news">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html">Guides</a><a href="whats-new.html" aria-current="page">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <section class="page-head wrap">
+    <p class="eyebrow eyebrow--gold rise">What's new</p>
+    <h1 class="rise" style="--i:1">What changed, release by release.</h1>
+    <p class="rise" style="--i:2">Every release of Overtone, Timbre and the MCP server, newest first. Timbre brings each one to you.</p>
+    <div class="head-row rise" style="--i:3"><div class="chips" id="chips"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="timbre" aria-pressed="false"><i></i>Timbre</button><button type="button" class="chip" data-f="runtime" aria-pressed="false"><i></i>Overtone</button><button type="button" class="chip" data-f="mcp" aria-pressed="false"><i></i>MCP server</button></div><a class="btn btn--quiet btn--small" href="https://github.com/tonewright/overtone-releases/releases">All releases on GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div>
+  </section>
+  <section class="feed wrap" id="feed"><section class="day"><div class="when"><time datetime="2026-12-24">24 December</time><small>2026</small><span class="latest"><i></i>Latest</span></div><div class="told"><article class="card rel small rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1224.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1224.0" aria-label="Timbre 26.1224.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Settings' In game page fills in as soon as Overtone is installed, without starting Timbre again.</li>
+<li>Picking the launcher's folder as the game's folder now works, and Play no longer goes missing without a word. (#412)</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1224.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1224.0" aria-label="Overtone 26.1224.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Clothes a mod shapes with its own shaders, such as a lace shawl or fitted underwear, are now imported with their switches.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Mod authors can soften the rebound after a hard landing and reduce how much a bone stretches.</li>
+<li>Mod authors can give the upper and lower glutes different amounts of swing and different settling times.</li>
+<li>The log and the overlay's Report now count all the video memory Overtone uses, so a problem report shows what grew.</li>
+<li>An outfit a mod lays over the screen, like the second dress of Anna - Starbound Pact, now shows, see-through where it is.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Updating Hsin - Mature Woman uses less memory: a mesh that has not changed is no longer built again.</li>
+<li>Long sessions stutter a little less when the game loads something new.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A see-through part of a mod no longer blinks to the game's own once each time you play.</li>
+<li>Switching to a character no longer makes parts of its mod blink as it appears.</li>
+<li>Layers over a mod's part are drawn where they belong when the mod skips a part, as on Hsin - Mature Woman's transformed stockings.</li>
+<li>A hat or other piece a mod takes off in several parts stays off, and no longer blinks.</li>
+<li>The evening gown of Anna's Starbound Pact mod wears its own dark cloth instead of the game's red skirt</li>
+<li>With ray tracing on and a mod in view, ReShade add-ons such as path tracing see the rays the game casts again.</li>
+<li>Learning about a character as you play no longer re-imports outfits you are not wearing, which could take gigabytes of memory.</li>
+<li>With ray tracing on, Overtone now fully leaves the game's ray tracing alone once the last modded character is gone.</li>
+<li>Denia - OG &amp; Maid &amp; Bondage wears its own face again, with and without the blush, after the 4.0 update.</li>
+<li>With ray tracing on, a modded character no longer reads textures the game has replaced within the same frame.</li>
+<li>With ray tracing on, video memory held for characters who have left is freed when the game drops the scene they were in.</li>
+<li>A part you gave back to the game in a mod's description stays given back after Overtone updates the mod.</li>
+<li>Anna - Starbound Pact and other mods keep their face and glow textures and the makeup layers over the face again.</li>
+<li>Flesh that swings now rebounds from a landing or a sudden stop at once, instead of hanging at its furthest and jerking back.</li>
+<li>Pieces such as Lynae's black shirt, Augusta's crown and Lupa's tail no longer show over mods that hide them.</li>
+<li>Fabric layers that use a signed 16-bit lookup texture now draw.</li>
+<li>A mod's look for an ultimate now stays on when the character is far from the camera. (#334)</li>
+<li>Ciaccona's own skirt no longer shows over a mod that hides it once the Liberation is used. (#436)</li>
+<li>A modded character keeps the mod's hair and body textures all through a change of form, such as Hiyuki's Liberation. (#460, #485, #488, #504)</li>
+<li>Keys that change one outfit in the world and another in the Liberation, as in Denia - Bunny Bunny Puff, now work in the world too.</li>
+<li>A mod animated piece by piece on a timer, like Phoebe - Witch's staff, now shows one still frame, not every frame at once.</li>
+<li>Mods that replace only part of an item or body, like Fallen Bride's hat, no longer change back when the camera moves away. (#491)</li>
+<li>The first start after the 4.0 update reads the right game version on one more of the game's clients.</li>
+<li>With ray tracing on, distant modded characters no longer stay in the game's outfit for seconds at a time.</li>
+<li>See-through pieces no longer smear in strips over the background with DLSS frame generation on.</li>
+<li>Body sliders of mods like Simple Hiyuki Sliders now appear in the overlay and in Timbre; their arrow keys do not move them yet.</li>
+<li>Qingxiao's mods with their own pieces for the Liberation now show them there. (#452)</li>
+<li>A shader you add to a mod made from a dump is compiled at Timbre's next start, instead of never.</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1224.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1224.0" aria-label="MCP server 26.1224.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-23">23 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1223.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1223.0" aria-label="Timbre 26.1223.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Uninstalling Timbre also takes Overtone out of your games and removes its settings and caches. Your library stays.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>The Strider Mechsuit is listed as its own character, Waybreaker, so its mods have a place of their own.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Updating a whole library takes about half the memory it did, saved mostly on mods that hold many outfits.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Timbre gives back the memory Paint used once you close it.</li>
+<li>A mod's page no longer opens on another game's mod for a moment after you switch games.</li>
+<li>Timbre uses far less memory once it has finished checking your mods.</li>
+<li>Timbre keeps responding while it makes your whole library native.</li>
+<li>Switching games no longer leaves Paint, mod toggles, art or Play stuck until Timbre restarts.</li>
+<li>Character pictures show in the Library again on PCs with an older WebView2. (#453)</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1223.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1223.0" aria-label="Overtone 26.1223.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>A mod's swinging chest settles naturally instead of wobbling, and its author can put it behind a switch.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Hair, bells and hems of a mod now swing with ray tracing on, and no longer trail a few frames behind the body.</li>
+<li>You can make bones swing on any character whose mesh supports them.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Long sessions no longer hold a frame for a few milliseconds every few seconds.</li>
+<li>Importing mods with large menus takes far less memory, and some import faster.</li>
+<li>Updating a large library's mods takes less memory.</li>
+<li>Mods show sooner when the camera moves close, with less work for your processor.</li>
+<li>Mods made of many ini files import and update faster.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>One dump now takes every piece of a character the game draws in pieces, such as the Waybreaker.</li>
+<li>More mods wear their own textures and effects, such as the water on the face of Rover - Bewitching Heart.</li>
+<li>You can now dump characters and weapons whose meshes have no vertex colours, such as the Waybreaker.</li>
+<li>A character already on screen no longer flickers for a frame without part of its mod as the camera moves or the game changes its shading</li>
+<li>Anna - Starbound Pact draws its body, hair and face, with the switches of both of its outfits</li>
+<li>A stocking stays visible through a see-through skirt worn over it, from every side.</li>
+<li>A modded character no longer flashes out of pose for a frame while part of its look is still being prepared.</li>
+<li>Characters no longer blink a few times when they first appear, from the second time you play.</li>
+<li>Two-sided see-through stockings and lace show the legs behind them instead of the scenery.</li>
+<li>A mod edited in Blender can be copied or unzipped without Timbre saying its last Blender save was not applied</li>
+<li>Mod authors can use chest, hips and thigh in a bones section on any character with a matching mesh.</li>
+<li>Imported mods no longer get holes from a mask meant for another piece, like the skin of Anna - Origin Toggles under its stockings.</li>
+<li>Camellya's hair and eyes now turn red in the Liberation while a mod is worn.</li>
+<li>Mods blink to the game's outfit less often when the camera first moves close to a character.</li>
+<li>A mod that borrows a character's own shader no longer draws with a weapon's or a prop's.</li>
+<li>Denia's skin no longer turns black or flickers during a Liberation while a mod is worn.</li>
+<li>A character's mod no longer blinks out of shape for a moment when you switch to that character.</li>
+<li>With ray tracing on, a mod in view no longer sends rays to another object's data, a likely cause of graphics card crashes.</li>
+<li>Mods that switch their textures on only while they draw, like Regensburg for Hsin, now wear them instead of the game's.</li>
+<li>A modded face now moves in every makeup its mod offers, such as Rover's in Bewitching Heart, not in only one of them.</li>
+<li>The game no longer crashes with the overlay open on Outfit when a character wearing mods for two skins comes into view. (#466)</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1223.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1223.0" aria-label="MCP server 26.1223.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-22">22 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1222.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1222.0" aria-label="Timbre 26.1222.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod's colour switch is ready sooner after you add or change the mod.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A piece with no material of its own now wears its part's textures when that material is two-sided or has its own shader.</li>
+<li>A slider that rolls stockings, gloves or sleeves down now works on mods where Overtone wrongly refused the piece.</li>
+<li>A mod's colour switch now works when you add or change the mod while the game is running.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1222.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1222.0" aria-label="Overtone 26.1222.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Tights can tear: a line in a mod's description opens a hole with ladders running up and down the leg.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Long skirts lying over the legs can be turned off, for every mod in the settings or for one mod by its author.</li>
+<li>A mod can now make its character's chest swing softly with every move, by three lines in its description.</li>
+<li>Long skirts brought in from another model now drape over the legs when a character runs, kicks or sits.</li>
+<li>A switch that recolours a mod with its own shader shows the new look at once, not after a few seconds.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Mods with a reshaped body take less video memory.</li>
+<li>Mods that follow a pose with one long sum, like Veloria Lab's Denia, import about twice as fast.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Large mods such as Hsin - Mature Woman update much faster and draw right again after the game's latest update.</li>
+<li>See-through sleeves and stockings no longer show a grid of dots in front of mist.</li>
+<li>Adding or updating a large mod while the game runs no longer blocks other mod changes for up to two minutes.</li>
+<li>Stockings no longer show a hard-edged patch over the toes in mods such as Rover - Bewitching Heart.</li>
+<li>Sheen and wet gloss on gloves, such as Rover - Bewitching Heart's, keep to the cloth instead of covering bare skin.</li>
+<li>With the game's keys set, Timbre no longer takes a texture quality the game's launcher left out of date for the new version's.</li>
+<li>Overtone's textures and shaders are up to date with version 4.0.8 of the game.</li>
+<li>Modded faces work on the first start after the game's 4.0 update, instead of standing still until the game is restarted.</li>
+<li>Rover - Bewitching Heart 1.2 no longer shows blocks of skin over its stockings and top</li>
+<li>The overlay's pointer moves again where the game hides its cursor, instead of going back to the middle of the screen.</li>
+<li>A modded character's face keeps blinking, speaking and wearing expressions when you see it from further away.</li>
+<li>With ray tracing on, a character without a mod keeps its face when another character's mod is on, such as Lucielle beside Lupa.</li>
+<li>On graphics cards with little memory, mods of characters off screen no longer take up video memory.</li>
+<li>Veloria Lab's full Hsin mod imports instead of loading forever, and mods with many switches import up to three times faster.</li>
+<li>Skirts, hair and other swinging pieces now move the same at 30, 60 or 144 frames a second.</li>
+<li>A mod's finishes, shaders and layers now show on a character the game draws mirrored</li>
+<li>Mods that dress two forms of a character, such as Regensburg for Hsin, are now added instead of stopping at Can't read its files.</li>
+<li>A character's face no longer jumps for a moment every few seconds.</li>
+<li>Hsin's Pizza Hut Winter no longer shows white patches in the hair</li>
+<li>With ray tracing on, Overtone leaves the game's ray tracing alone while no modded character is on screen.</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1222.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1222.0" aria-label="MCP server 26.1222.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-20">20 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1220.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1220.1" aria-label="Timbre 26.1220.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Lucielle and Anna can be dumped, posed and edited in Blender before version 4.0, and Lynae's older outfit mods keep their bone names.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Switches with no real name are now called by the part they change, such as Left arm or Skirt colour, instead of a number.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Mods with many switches and effect layers open and refresh faster.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Switches that only work with another choice, like a belt for one outfit, now get a picture too.</li>
+<li>A mod you send with Export keeps its sliders that roll stockings, gloves and sleeves down.</li>
+</ul></article><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1220.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1220.0" aria-label="Timbre 26.1220.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Play asks which texture quality to use, and opens the game's launcher if the one you pick is out of date.</strong> (#422)</p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Deleting a loadout in Timbre can now be undone, from the message it shows or with Ctrl+Z.</li>
+<li>On Linux, Settings no longer shows an AI apps page, as no AI app can be connected there yet.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1220.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1220.1" aria-label="Overtone 26.1220.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Overtone knows the new characters Lucielle and Anna, and the new weapons of version 4.0, before the update arrives.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>HD texture players are ready for version 4.0 too: Overtone knows its HD textures before the update arrives.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>WWMI mods whose buffer files end in extra bytes after the data can be made native and drawn. (#433)</li>
+<li>Renaming a piece or a part keeps the sliders, layers, finishes and effects that name it working</li>
+<li>A material you give one piece of a part now shows the textures it names, not the ones of the part around it.</li>
+<li>A mod with a slider that only moves a finish, such as oil or sweat, gets new imports again instead of staying on its old one.</li>
+<li>A shader you add to a mod shows in game after you open Timbre once, not twice.</li>
+<li>With ray tracing off, a character's stockings no longer stand beside the legs in an old pose or flicker.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1220.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1220.0" aria-label="Overtone 26.1220.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Switches with no picture now show a tile of what they turn on, and unnamed ones say where it sits, like Left arm.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Hiyuki's Scarlet Fall and Sakura Cheongsam no longer show holes in their skin in Liberation (#427)</li>
+<li>Removing an expression you made in the overlay now takes a second press, so one slip no longer loses it.</li>
+<li>In the overlay's loadouts, the button that puts one in a slot now shows its name instead of {{name}}.</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1220.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1220.1" aria-label="MCP server 26.1220.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1220.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1220.0" aria-label="MCP server 26.1220.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-19">19 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1219.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1219.0" aria-label="Timbre 26.1219.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Overtone's Blender add-on installs from disk like any other, with no Timbre, and its tab is always in the sidebar.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>First setup now shows Overtone's in-game keys and how to add mods. It no longer copies or moves a whole XXMI library.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Dumping a character now works when its mod has stockings you can pull down, or several outfits in one.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1219.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1219.0" aria-label="Overtone 26.1219.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>More mods' own menus show as picture tiles, and a tile lights up while its piece is worn, not while it is hidden.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Hsin - Pizza Hut Winter's skirt hinges as in WWMI, and a piece in Blender can now be weighted to more than 256 bones.</li>
+<li>Mods of Suoming's glasses, Lily's bottle and other things characters wear or hold show from the first frame.</li>
+<li>A mod piece drawn two-sided no longer covers the character in dark and bright patches in sunlight.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A character's skirt or other moving piece no longer flickers for a moment every few seconds.</li>
+<li>Hsin - Pizza Hut Winter's hair no longer draws white patches, and Hsin - Mature Woman's clothes have their outlines back.</li>
+<li>Switches with three or more choices no longer go missing from the page of a mod's own menu they belong to.</li>
+<li>A mod's own menu now shows in Timbre and the overlay as a grid of its pictures, its unnamed switches named by them.</li>
+<li>A model dumped twice no longer leaves two copies of one name in Timbre; the next dump folds a leftover copy back into one.</li>
+<li>Hide gourd now also hides the small gold card left on the Lahai-Roi gourd. (#418)</li>
+<li>Hsin's Pizza Hut face and clothes wear their own textures again.</li>
+<li>A dump of a character's skin is named after the outfit, and the original outfit's dump keeps the character's plain name.</li>
+<li>A weapon a character's mod replaces, such as Suoming's Unspoken Rue, draws from its first frame instead of after a moment.</li>
+<li>Chisa's Pizza Hut coat and dress no longer show bright patches from the outline.</li>
+<li>Hide outlines now hides the outlines it missed on some hair and clothes, such as Aemeath's hair and Verina's top. (#419)</li>
+<li>A mod that changes only some parts of a character, like a coat over the game's own face, now shows from the first frame.</li>
+<li>A mod that hides or replaces one part no longer acts on other things of the same shape, like menu pictures.</li>
+<li>A mod that hides part of a character no longer makes the game's menu pictures and text flicker or vanish.</li>
+<li>Hiding part of the screen no longer takes other parts of the HUD with it, and hides each icon of a shared picture.</li>
+<li>A mod that keeps part of the game's own hair or clothes now draws it whole instead of scattered shards.</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1219.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1219.0" aria-label="MCP server 26.1219.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-18">18 December</time><small>2026</small></div><div class="told"><article class="card rel small rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1218.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1218.0" aria-label="Timbre 26.1218.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1218.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1218.0" aria-label="Overtone 26.1218.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>A ZZZ outfit mod that also retextures the face or another part it leaves to the game now shows those textures in game.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Outfits for Eldreda, Lindverne, Dracaene, Remielle and Sigrid made before a game update now draw.</li>
+<li>Mods that only change a ZZZ character's face or makeup now draw their textures on the game's own face.</li>
+<li>Brush a finish onto part of a mod in Timbre's Finish mode, like glitter on the cheeks or oil on one stocking.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Shaping a body takes far less memory, in the game and on Timbre's Body page</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod that leaves a character's face or hair to the game no longer hides it after it is made native.</li>
+<li>A weapon or other piece of the game a mod hides stays hidden once you have played with it on screen.</li>
+<li>A mod that blanks a character's star pattern or glow mask after a game update no longer shows them through.</li>
+<li>A WWMI mod that leaves part of a character to the game no longer hides that part, so faces and hair show again.</li>
+<li>See-through clothing no longer blinks with frame generation on or after you alt-tab</li>
+<li>Body sliders now shape a mod that draws effects over its body, which they left as it was.</li>
+<li>See-through clothing no longer flickers for a moment after you alt-tab</li>
+<li>The game no longer crashes compiling its shaders, nor Timbre after a while, with many shaped mods</li>
+<li>A see-through piece no longer flickers into a pattern now and then</li>
+<li>See-through clothes no longer turn into a grid pattern, at the main menu or in play.</li>
+<li>A mod you split into pieces in Blender keeps its switches when Overtone reads its inis again</li>
+<li>Mods with a blank texture on the body, such as Hiyuki - Crimson Blossom Decree, no longer make the body vanish in Liberation.</li>
+<li>A mod that binds a plain colour where the game reads a texture is no longer refused as needing a newer import.</li>
+<li>Switching teams on the team screen no longer flashes the game's own outfit on a character wearing a mod. (#389)</li>
+<li>Outline width works from the game's start when no mod is drawn, without opening the overlay first.</li>
+<li>The game no longer crashes at launch when the Epic Games overlay is on. (#372)</li>
+<li>Keep characters solid up close works from the game's start, without opening the overlay first. (#379)</li>
+<li>A plain press of a key bound with Alt, Ctrl or Shift for the overlay reaches the game again, so F picks things up with Alt+F bound. (#396)</li>
+<li>Pressing a mod's key in game no longer reports that the library could not be read.</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1218.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1218.0" aria-label="MCP server 26.1218.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-17">17 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1217.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1217.0" aria-label="Timbre 26.1217.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Turn Overtone on in Blender from Timbre's Settings, and the Blender Saves list shows each save once, with Restore.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A finish's Strength goes up to 200% in Timbre, making its shine brighter without darkening the surface more.</li>
+<li>Blender can keep Overtone on without Timbre, and a mod can wait for Export, send hidden pieces or skip modifiers.</li>
+<li>Under Parts on a mod's Model page, the part you choose opens its maps right under its name.</li>
+<li>Each Blender save of a mod can be taken back: pick it under Overtone → Saves and press Go back.</li>
+<li>A mod's card in Timbre follows its layout: looks and sliders under your headings, pictured looks as tiles, and each choice's line</li>
+<li>The Model screen opens on the mod's card: point at a choice to try it on the model, click to keep it in game too</li>
+<li>Timbre's preview folds a pulled stocking like real fabric as you drag its slider; in game it still rolls into a smooth cuff.</li>
+<li>Choose a mod's switches on its page in Timbre, each a row with its choices, and see a choice's picture as you point at it</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>An image you choose in a piece's material in Blender stays when you open the mod again.</li>
+<li>A bug report no longer carries an old GPU dump from another session, and keeps a large hang dump.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1217.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1217.0" aria-label="Overtone 26.1217.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>In game, a character with two skins shows only the mods for the skin on screen, and Browse gives each skin a tab.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A shaped body keeps its volume at the hips, knees and shoulders as it moves, instead of pinching.</li>
+<li>An author's Wet slider now soaks cloth see-through as the Wet finish darkens and shines it</li>
+<li>Clear vinyl, visors and lenses keep their shine on a see-through piece with the new Glass finish</li>
+<li>Shape a character's body from the overlay's Body section in game and save it, with no Timbre open</li>
+<li>A mod whose menu is a scrolling list shows its switches as rows with their names, not as tiles of the menu's labels.</li>
+<li>Switches named in an author's code, like HXhx_skirt0, now read as words, like Skirt, in Timbre and the overlay.</li>
+<li>A choice drawn in a mod's own shader shows at once when picked, instead of the game's look for a second</li>
+<li>A mod whose own menu is a scrolling list now shows its switches in that menu's order, each choice with the menu's own label</li>
+<li>In the overlay's Outfit, hold Shift, the right mouse button or X to see the character without the choice you are trying.</li>
+<li>A see-through veil or lace that a mod draws with its own passes now shows in game instead of vanishing.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Shaping a mod imported from WWMI now bends it with the body at the hips, knees and shoulders, and leaves its hair alone.</li>
+<li>Switch names drop an author's initials, and switches named only by initials take the names of what they show.</li>
+<li>Switches and looks of mods whose names start with the author's initials read without them.</li>
+<li>A switch's toggle in the overlay and in Timbre is on while its piece is worn, not the other way round.</li>
+<li>A row in the overlay stays lit while you move across its choices instead of blinking.</li>
+<li>A switch you click while trying it in the overlay stays on, without flipping off and on again.</li>
+<li>Lace and patterned see-through cloth stay smooth far away instead of breaking into a grid</li>
+<li>A mod's effect kept on one character no longer shows for a moment on the next character drawn in its place.</li>
+<li>Mods that turn off the game's effect mask, such as Hiyuki - Scarlet Fall, no longer draw holes in Liberation (#286)</li>
+<li>The check says plainly when a switch shows, hides and wears nothing, rather than pointing at an ini the mod may not have.</li>
+</ul></article><article class="card rel rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1217.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1217.0" aria-label="MCP server 26.1217.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Tidy up shows the space Blender saves take and lets them go, and an AI app can take a mod back to one.</strong></p>
+</blockquote></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-15">15 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1215.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1215.0" aria-label="Timbre 26.1215.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Choose any part by its name in the model's Parts list to see it, even one a switch hides, and make it pullable from there.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Sharing a mod by code or picture is gone: Export saves it as one file to send, and codes you made stop working.</li>
+<li>Export saves everything a character wears as one zip to send, not just a single mod.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>The model's Parts list opens at once and stays quick under the pointer on mods with hundreds of parts.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod that copies every piece for one choice, such as a UV or tattoo switch, no longer names all its pieces after that switch.</li>
+<li>Mods that cut stockings or clothes with a black-and-white mask, such as Denia - OG &amp; Maid &amp; Bondage, now draw in their own colours</li>
+<li>Body sliders no longer leave a crease in a coat or top near the middle of the body.</li>
+<li>The cursor no longer disappears at the start of a line you just added or changed in a mod's description.</li>
+<li>A proxy password holding a #, / or ? is no longer written in part to the log.</li>
+<li>Find is gone from a mod's page. To get Update on a mod without it, edit the mod's link and paste its GameBanana page.</li>
+<li>A shared or exported mod you painted in Timbre now looks the same as yours when its own shader reads the painted texture's file.</li>
+<li>A mod download that drops partway picks up where it stopped, and one that fails says why in a banner.</li>
+<li>New version available now shows only when a mod's page has a newer file than yours, not when the page was edited.</li>
+</ul></article><article class="card rel rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1215.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1215.0" aria-label="Overtone 26.1215.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>Mod effects that pick their look from a data file, like Rover - Bewitching Heart's black fabric styles, now draw.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod whose effect reads an index map stored as 32-bit integers now draws it, such as Rover - Bewitching Heart's body.</li>
+<li>A mod effect that blends in a way Overtone had no name for, like Rover - Bewitching Heart's fabric shading, now draws.</li>
+<li>A mod that puts its skin or clothes together with its own shaders now wears them, changing with its switches.</li>
+<li>Stockings, socks, gloves and sleeves can be rolled down live: press Make it pullable on a piece in Timbre, then move its slider.</li>
+<li>See-through clothes can fade from top to bottom: solid at the waist and sheer at the hem, with one line in a mod's description.</li>
+<li>The Picker's list holds still in a crowd, and its Dump and Record buttons name who they take.</li>
+<li>Mods made for one outfit, like a character's normal and ultimate forms, can now be grouped, worn and taken off as one.</li>
+<li>A mod's banner in the overlay shows its author's own picture, and is slimmer without one.</li>
+<li>See-through clothes are now smooth and clear: no dots, and no smears or ghosts on mods like Hsin's Rouged Lips.</li>
+<li>The in-game overlay is one glass panel beside your character, and you can play while it is open.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="better">Better</h3><a id="user-content-better" class="anchor" aria-label="Permalink: Better" href="#better"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>The overlay's list of mods opens at once when nothing in your library has changed since you last opened it.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mod that paints its own body textures in game, such as Rover - Bewitching Heart, now draws them instead of the raw ones.</li>
+<li>A mod you edited takes its update again where the update turns one of its on/off switches into two choices.</li>
+<li>A mod whose pieces share one effect now draws it on each piece it is turned on for, not on the first alone.</li>
+<li>Fixed several ways the game could freeze, and Windows with it, with ray tracing on while a world loads</li>
+<li>With ray tracing on, clones wear the mod from the moment they appear, in reflections and shadows too, however many come at once.</li>
+<li>With ray tracing on, a modded character on screen many times at once, such as Qingxiao with clones, keeps its mod</li>
+<li>On Linux, the overlay shows its icons and text properly instead of question marks.</li>
+<li>A mod's effect that works from a part's texture now uses the one you painted in Timbre, not the one the mod came with.</li>
+<li>A mod you share or export keeps its finish: the pictures the finish is made with now go with it.</li>
+<li>People in a distant crowd no longer cast the shadow of a character's mod.</li>
+<li>A mod that replaces an effect's texture appears at once, with no flash of the game's own model first.</li>
+<li>Clones and doubles of a modded character no longer blink across the screen.</li>
+<li>A piece of the game a mod hides without drawing its own, such as Lily's syringes, no longer shows. (#318)</li>
+<li>Finishes you add to a mod keep showing after an update, and ones an update had stopped come back.</li>
+<li>Some mods refused over a character's bones, such as Qingxiao - Clouds and Mist, can be added again. (#328, #152)</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1215.0</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1215.0" aria-label="MCP server 26.1215.0 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section>
+<section class="day"><div class="when"><time datetime="2026-12-12">12 December</time><small>2026</small></div><div class="told"><article class="card rel rise" data-p="timbre"><div class="rel__head"><i class="dot"></i><h2>Timbre</h2><span>26.1212.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1212.1" aria-label="Timbre 26.1212.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><blockquote>
+<p><strong>A shape key you add in Blender, or bring in with a dump's face, is kept when you save, and a slider or a switch can move it.</strong></p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" data-tag="new">New</h3><a id="user-content-new" class="anchor" aria-label="Permalink: New" href="#new"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Timbre marks the line of a mod's own expression that names a shape key the character's face doesn't have.</li>
+<li>Rename a shape key in Blender and save, and the mod's sliders, switches and expressions take its new name.</li>
+</ul></article><article class="card rel small rise" data-p="runtime"><div class="rel__head"><i class="dot"></i><h2>Overtone</h2><span>26.1212.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1212.1" aria-label="Overtone 26.1212.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><div class="markdown-heading"><h3 class="heading-element" data-tag="fixed">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Playing right after an update no longer fills your video memory and slows the game down with many modded characters. (#321)</li>
+</ul></article><article class="card rel small rise" data-p="mcp"><div class="rel__head"><i class="dot"></i><h2>MCP server</h2><span>26.1212.1</span><a href="https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1212.1" aria-label="MCP server 26.1212.1 on GitHub"><span>On GitHub</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></div><p>Maintenance: nothing a player would notice changed.</p></article></div></section></section>
+  <p class="empty wrap" id="empty" hidden>No release of this one yet.</p>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint a mod's textures · Tonewright</title>
+<meta name="description" content="Paint on a character in Timbre: tattoos, freckles, recolours and repairs.">
+<meta name="theme-color" content="#07080b">
+<link rel="canonical" href="https://tonewright.dev/paint.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tonewright">
+<meta property="og:title" content="Paint a mod's textures · Tonewright">
+<meta property="og:description" content="Paint on a character in Timbre: tattoos, freckles, recolours and repairs.">
+<meta property="og:image" content="https://tonewright.dev/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=58795f5ee3">
+<link rel="stylesheet" href="guides.css?v=920c5116c6">
+<script>document.documentElement.classList.add("js");</script>
+<script src="site.js?v=163686e29c" defer></script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+  <nav class="links" aria-label="Site"><a href="guides.html" aria-current="page">Guides</a><a href="whats-new.html">What's new</a><a class="discord" href="https://discord.gg/QrD7CSGAbC" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.2-.3 13.8.1 18.3a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a><a class="support" href="https://ko-fi.com/poisedmapple" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.6C20.5 15.7 12 21 12 21z"/></svg></a></nav>
+  <a class="btn btn--gold btn--small" href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div></header>
+<main id="main">
+  <div class="doc">
+    <nav class="side" aria-label="Guides"><p class="title">Start</p><a href="getting-started.html">Getting started</a><p class="title">Play with mods</p><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><p class="title">Make mods</p><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html" aria-current="page">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><p class="title">When something's wrong</p><a href="troubleshoot.html">When a mod does not draw right</a></nav>
+    <article class="article">
+      <details class="picker"><summary><span>Guides · <b>Paint a mod's textures</b></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></summary><a href="getting-started.html">Getting started</a><a href="from-wwmi.html">Coming from WWMI</a><a href="play.html">Play with Overtone</a><a href="add-mods.html">Add your mods</a><a href="outfits.html">Mix outfits and loadouts</a><a href="faces.html">Give a character an expression</a><a href="body.html">Shape a character's body</a><a href="ai-apps.html">Use an AI app with your mods</a><a href="ai-app-tools.html">Every tool an AI app has</a><a href="mac-and-linux.html">Timbre on a Mac or Linux</a><a href="create-a-mod.html">How to create a mod</a><a href="edit-in-blender.html">Edit a mod in Blender</a><a href="move-a-piece.html">Move a piece to another character</a><a href="paint-weights.html">Paint weights in Blender</a><a href="copy-for-wwmi.html">Copy a mod for WWMI-Tools</a><a href="paint.html" aria-current="page">Paint a mod's textures</a><a href="see-through.html">Make a piece see-through</a><a href="finishes.html">Give a mod a finish</a><a href="shaders.html">Draw with your own shader</a><a href="write-a-description.html">Write a description</a><a href="lay-out-controls.html">Lay out a mod's controls</a><a href="translate-names.html">Translate a mod's names</a><a href="description.html">Description reference</a><a href="forms.html">A character's forms</a><a href="bones.html">Bone names</a><a href="skeleton.html">The character skeleton</a><a href="troubleshoot.html">When a mod does not draw right</a></details>
+      <p class="crumbs rise"><a href="guides.html">Guides</a><span>/</span><span>Make mods</span></p>
+      <h1 class="rise" style="--i:1">Paint a mod's textures</h1>
+      <p class="lead rise" style="--i:2">Paint on a character in Timbre: tattoos, freckles, recolours and repairs.</p>
+      <p class="meta rise" style="--i:3"><span class="kind">How-to</span><span>6 min read</span><span>Timbre 26.1224.0 · Overtone 26.1224.0</span></p>
+      <figure class="figure rise"><img src="shots/paint.webp" srcset="shots/paint-1120.webp 1120w, shots/paint.webp 2400w" sizes="(min-width: 860px) 720px, 100vw" alt="" width="2400" height="1250"><figcaption>Paint in Timbre, on Shorekeeper – Faerie Court by Ceeji</figcaption></figure>
+      <div class="prose"><p>Paint straight on the character, and the game shows it a moment later.</p>
+<ul>
+<li>
+<strong>Your work goes in layers.</strong> The mod's own textures are never changed.</li>
+<li>
+<strong>A stroke crosses seams.</strong> It is also the same size everywhere on the body.</li>
+<li>
+<strong>There is nothing to export.</strong> Paint saves by itself.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2><a id="user-content-before-you-start" class="anchor" aria-label="Permalink: Before you start" href="#before-you-start"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Have the mod in your library (<a href="add-mods.html">Add your mods</a>).</li>
+<li>To see your work in game as you paint, start the game with Overtone
+(<a href="play.html#see-your-changes-in-game">See your changes in game</a>).</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="your-first-stroke"><a class="anchor" href="#your-first-stroke" aria-hidden="true">#</a>Your first stroke</h2><a id="user-content-your-first-stroke" class="anchor" aria-label="Permalink: Your first stroke" href="#your-first-stroke"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>Put freckles on a character's shoulder. It takes about a minute.</p>
+<ol>
+<li>In Timbre, open a mod and press <strong>Model</strong>.</li>
+<li>Press <strong>P</strong>. Paint opens, with its tools on the left and its layers on the right.</li>
+<li>Above the layers, pick the part with bare skin. A mod with one painted part shows no menu.</li>
+<li>Press <strong>B</strong> for the brush.</li>
+<li>In the bar at the top, open the brush list, which reads <strong>Custom</strong>, and pick <strong>Freckles</strong>.</li>
+<li>Press <strong>I</strong>, then click the skin on the flat texture in the corner. The brush takes that colour.</li>
+<li>Click the colour at the foot of the tools and make it a little darker.</li>
+<li>Press <strong>B</strong> again and drag across the shoulder. A layer called <code>Brush 1</code> appears on the right.</li>
+<li>Wait for <strong>Saved</strong> at the top. The freckles are in the game.</li>
+</ol>
+<p>Press <strong>Ctrl+Z</strong> to take them back.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="pick-what-you-paint-on"><a class="anchor" href="#pick-what-you-paint-on" aria-hidden="true">#</a>Pick what you paint on</h2><a id="user-content-pick-what-you-paint-on" class="anchor" aria-label="Permalink: Pick what you paint on" href="#pick-what-you-paint-on"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The switch above the layers picks the texture:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Texture</th>
+<th align="left">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Diffuse</strong></td>
+<td align="left">The colours you see</td>
+</tr>
+<tr>
+<td align="left"><strong>Normal map</strong></td>
+<td align="left">Small bumps and creases, such as stitching</td>
+</tr>
+<tr>
+<td align="left"><strong>Light map</strong></td>
+<td align="left">How the surface takes light and shadow</td>
+</tr>
+<tr>
+<td align="left"><strong>ID map</strong></td>
+<td align="left">What each spot is made of, such as skin, cloth or metal</td>
+</tr>
+<tr>
+<td align="left"><strong>Highlight</strong></td>
+<td align="left">The shine on hair</td>
+</tr>
+</tbody>
+</table>
+<p>You can paint on the model or on the flat texture. Press <strong>Tab</strong> to swap them, or press <strong>Side by side</strong> under the
+picture to see both.</p>
+<p>Some tools work only on the flat texture: <strong>Pick a colour</strong>, <strong>Area</strong> and <strong>Lasso</strong>. On the model, dragging with them
+turns the view.</p>
+<p>Hold <strong>\</strong> to see the mod's own texture without your layers.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="add-a-tattoo-or-a-logo"><a class="anchor" href="#add-a-tattoo-or-a-logo" aria-hidden="true">#</a>Add a tattoo or a logo</h2><a id="user-content-add-a-tattoo-or-a-logo" class="anchor" aria-label="Permalink: Add a tattoo or a logo" href="#add-a-tattoo-or-a-logo"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Press <strong>V</strong>, then <strong>On the model</strong>.</li>
+<li>Choose a PNG with a transparent background. It lands on the part in view.</li>
+<li>Drag it into place. Drag a corner to resize it.</li>
+<li>Set <strong>Size</strong>, <strong>Turn</strong> and <strong>Mirror</strong> in the bar.</li>
+<li>To raise it like a scar or stitching, set <strong>Relief from</strong> to <strong>Normal map</strong> or <strong>Height</strong>.</li>
+<li>Press <strong>Done</strong> in the bar.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element" id="change-a-colour"><a class="anchor" href="#change-a-colour" aria-hidden="true">#</a>Change a colour</h2><a id="user-content-change-a-colour" class="anchor" aria-label="Permalink: Change a colour" href="#change-a-colour"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Press <strong>A</strong>, then <strong>Recolour</strong>. A new layer appears.</li>
+<li>Press the eyedropper in the bar, then click the colour to change on the flat texture.</li>
+<li>Set <strong>To</strong> to the new colour. The texture changes at once.</li>
+<li>Raise <strong>Range</strong> to catch more shades.</li>
+</ol>
+<p>If the edges look hard, double-click the layer and raise <strong>Softness</strong>.</p>
+<p><strong>A</strong> has three more choices:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Pick</th>
+<th align="left">To change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Adjust</strong></td>
+<td align="left">
+<strong>Hue</strong>, <strong>Saturation</strong> and <strong>Brightness</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Curves</strong></td>
+<td align="left">
+<strong>Shadows</strong>, <strong>Midtones</strong> and <strong>Highlights</strong>
+</td>
+</tr>
+<tr>
+<td align="left"><strong>Gradient map</strong></td>
+<td align="left">Dark and light shades into two colours you pick</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="change-only-one-area"><a class="anchor" href="#change-only-one-area" aria-hidden="true">#</a>Change only one area</h2><a id="user-content-change-only-one-area" class="anchor" aria-label="Permalink: Change only one area" href="#change-only-one-area"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Double-click a layer. Its settings open.</li>
+<li>Under <strong>Limit to</strong>, pick <strong>Area</strong> or <strong>Lasso</strong>.</li>
+<li>On the flat texture, click the area, or draw around the spot. The layer now shows only there.</li>
+</ol>
+<p>Press <strong>Add an area</strong> to add more areas.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="remove-a-mark-or-a-logo"><a class="anchor" href="#remove-a-mark-or-a-logo" aria-hidden="true">#</a>Remove a mark or a logo</h2><a id="user-content-remove-a-mark-or-a-logo" class="anchor" aria-label="Permalink: Remove a mark or a logo" href="#remove-a-mark-or-a-logo"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">To remove</th>
+<th align="left">Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">A spot or scar</td>
+<td align="left">Press <strong>J</strong>, <strong>Alt</strong>+click clean skin nearby, then paint over the mark</td>
+</tr>
+<tr>
+<td align="left">A logo or pattern</td>
+<td align="left">Press <strong>G</strong> and paint over it. It is filled from around it, on every texture.</td>
+</tr>
+<tr>
+<td align="left">Something another spot can cover</td>
+<td align="left">Press <strong>S</strong>, <strong>Alt</strong>+click the spot to copy, then paint</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Heal</strong> and <strong>Clone</strong> change only the texture you see. If a bump is left behind, switch to <strong>Normal map</strong> and go
+over the spot again.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="paint-with-the-brush"><a class="anchor" href="#paint-with-the-brush" aria-hidden="true">#</a>Paint with the brush</h2><a id="user-content-paint-with-the-brush" class="anchor" aria-label="Permalink: Paint with the brush" href="#paint-with-the-brush"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ol>
+<li>Press <strong>B</strong> and pick a brush from the list in the bar: <strong>Soft round</strong>, <strong>Hard round</strong>, <strong>Airbrush</strong>, <strong>Pencil</strong>,
+<strong>Freckles</strong> or <strong>Fine hair</strong>.</li>
+<li>Click the colour at the foot of the tools and pick yours.</li>
+<li>To paint both sides of the body at once, turn on <strong>Both sides</strong>. It works only on the model.</li>
+<li>Paint.</li>
+</ol>
+<ul>
+<li>
+<strong>Fine hair lays single hairs.</strong> They are raised on the normal map too.</li>
+<li>
+<strong>A pen can follow your pressure.</strong> Open <strong>More</strong> and turn on <strong>Pressure sizes</strong> or <strong>Pressure fades</strong>.</li>
+<li>
+<strong>You can keep your own brush.</strong> Open the brush list, press <strong>Keep this brush</strong>, type a name and press <strong>Enter</strong>.</li>
+<li>
+<strong>Some textures take values, not colours.</strong> On a <strong>Light map</strong> or an <strong>ID map</strong>, set the value at the foot of the
+tools before you paint.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="work-with-layers"><a class="anchor" href="#work-with-layers" aria-hidden="true">#</a>Work with layers</h2><a id="user-content-work-with-layers" class="anchor" aria-label="Permalink: Work with layers" href="#work-with-layers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Tools make layers for you.</strong> A stroke goes into the chosen layer if the same tool made it on this texture.
+Otherwise it starts a new layer.</li>
+<li>
+<strong>You can also add one by hand.</strong> Press <strong>Add</strong> and pick <strong>Paint layer</strong>, <strong>Image on the sheet</strong>, <strong>Decal on the
+model</strong> or <strong>Adjustment</strong>.</li>
+<li>
+<strong>The eye hides a layer.</strong> Hide them all to see the mod as it was.</li>
+<li>
+<strong>A double-click opens its settings.</strong> There you can set <strong>Opacity</strong> and <strong>Limit to</strong>, or use <strong>Rename</strong>,
+<strong>Duplicate</strong> and <strong>Delete</strong>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="know-when-it-is-saved"><a class="anchor" href="#know-when-it-is-saved" aria-hidden="true">#</a>Know when it is saved</h2><a id="user-content-know-when-it-is-saved" class="anchor" aria-label="Permalink: Know when it is saved" href="#know-when-it-is-saved"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">The top bar says</th>
+<th align="left">It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Saving</strong></td>
+<td align="left">Paint is writing your change</td>
+</tr>
+<tr>
+<td align="left"><strong>Finishing</strong></td>
+<td align="left">The game can show it already. The finer version is on its way.</td>
+</tr>
+<tr>
+<td align="left"><strong>Saved</strong></td>
+<td align="left">It is done</td>
+</tr>
+<tr>
+<td align="left"><strong>Not saved</strong></td>
+<td align="left">Something went wrong. Point at it to read why.</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element" id="tools-and-keys"><a class="anchor" href="#tools-and-keys" aria-hidden="true">#</a>Tools and keys</h2><a id="user-content-tools-and-keys" class="anchor" aria-label="Permalink: Tools and keys" href="#tools-and-keys"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">Tool</th>
+<th align="left">Key</th>
+<th align="left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Brush</strong></td>
+<td align="left"><strong>B</strong></td>
+<td align="left">Paints</td>
+</tr>
+<tr>
+<td align="left"><strong>Eraser</strong></td>
+<td align="left"><strong>E</strong></td>
+<td align="left">Rubs out the chosen layer's paint</td>
+</tr>
+<tr>
+<td align="left"><strong>Clone</strong></td>
+<td align="left"><strong>S</strong></td>
+<td align="left">Copies another spot as it is</td>
+</tr>
+<tr>
+<td align="left"><strong>Heal</strong></td>
+<td align="left"><strong>J</strong></td>
+<td align="left">Copies another spot and blends it in</td>
+</tr>
+<tr>
+<td align="left"><strong>Fill</strong></td>
+<td align="left"><strong>G</strong></td>
+<td align="left">Fills what you paint over from around it</td>
+</tr>
+<tr>
+<td align="left"><strong>Place a picture</strong></td>
+<td align="left"><strong>V</strong></td>
+<td align="left">Puts a PNG on the model or the flat texture</td>
+</tr>
+<tr>
+<td align="left"><strong>Adjust</strong></td>
+<td align="left"><strong>A</strong></td>
+<td align="left">Adds a layer that changes colours</td>
+</tr>
+<tr>
+<td align="left"><strong>Lasso</strong></td>
+<td align="left"><strong>L</strong></td>
+<td align="left">Draws an outline to limit a layer to</td>
+</tr>
+<tr>
+<td align="left"><strong>Area</strong></td>
+<td align="left"><strong>W</strong></td>
+<td align="left">Picks whole areas, such as all the skin, to limit a layer to</td>
+</tr>
+<tr>
+<td align="left"><strong>Pick a colour</strong></td>
+<td align="left"><strong>I</strong></td>
+<td align="left">Takes a colour from the texture</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th align="left">To</th>
+<th align="left">Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Open or leave Paint</td>
+<td align="left"><strong>P</strong></td>
+</tr>
+<tr>
+<td align="left">Swap the model and the flat texture</td>
+<td align="left"><strong>Tab</strong></td>
+</tr>
+<tr>
+<td align="left">Fit the flat texture to the window</td>
+<td align="left"><strong>0</strong></td>
+</tr>
+<tr>
+<td align="left">See the mod's own texture</td>
+<td align="left">Hold <strong>\</strong>
+</td>
+</tr>
+<tr>
+<td align="left">Turn the model</td>
+<td align="left">Drag with the right button</td>
+</tr>
+<tr>
+<td align="left">Move the view</td>
+<td align="left">Drag with the middle button</td>
+</tr>
+<tr>
+<td align="left">Zoom</td>
+<td align="left">Turn the wheel</td>
+</tr>
+<tr>
+<td align="left">Open the ring of brushes</td>
+<td align="left">Right-click without dragging</td>
+</tr>
+<tr>
+<td align="left">Undo</td>
+<td align="left"><strong>Ctrl+Z</strong></td>
+</tr>
+<tr>
+<td align="left">Redo</td>
+<td align="left"><strong>Ctrl+Shift+Z</strong></td>
+</tr>
+<tr>
+<td align="left">Stop a stroke</td>
+<td align="left"><strong>Esc</strong></td>
+</tr>
+</tbody>
+</table>
+<p>On a Mac, use <strong>⌘</strong> for <strong>Ctrl</strong>.</p>
+<div class="markdown-heading"><h2 class="heading-element" id="what-you-cant-do-yet"><a class="anchor" href="#what-you-cant-do-yet" aria-hidden="true">#</a>What you can't do yet</h2><a id="user-content-what-you-cant-do-yet" class="anchor" aria-label="Permalink: What you can't do yet" href="#what-you-cant-do-yet"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Paint the game's own parts.</strong> Only parts with the mod's own textures are offered.</li>
+<li>
+<strong>Undo after you close the part.</strong> Your layers stay, but the list of steps does not.</li>
+<li><strong>Match skin tone, or move makeup to another character.</strong></li>
+<li>
+<strong>Paint one arm alone where both share a spot.</strong> Press <strong>Overlaps</strong> over the flat texture to see shared spots.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="next"><a class="anchor" href="#next" aria-hidden="true">#</a>Next</h2><a id="user-content-next" class="anchor" aria-label="Permalink: Next" href="#next"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<a href="finishes.html">Put a finish on a mod</a>: oil, wet skin, chrome and more.</li>
+<li>
+<a href="edit-in-blender.html">Edit a mod in Blender</a>: change the shape instead of the look.</li>
+<li>
+<a href="troubleshoot.html">When a mod does not draw right</a>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element" id="for-bug-reports-where-things-are"><a class="anchor" href="#for-bug-reports-where-things-are" aria-hidden="true">#</a>For bug reports: where things are</h2><a id="user-content-for-bug-reports-where-things-are" class="anchor" aria-label="Permalink: For bug reports: where things are" href="#for-bug-reports-where-things-are"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<table>
+<thead>
+<tr>
+<th align="left">What</th>
+<th align="left">Where in the mod's folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Your layers</td>
+<td align="left"><code>.overtone/stacks/</code></td>
+</tr>
+<tr>
+<td align="left">What the game draws</td>
+<td align="left">
+<code>.overtone/built/baked/</code>. Paint writes it again on each save, so never edit it.</td>
+</tr>
+</tbody>
+</table></div>
+      <p class="applies">Applies to Timbre 26.1224.0 and Overtone 26.1224.0.</p>
+      <nav class="pager" aria-label="More guides"><a class="card earlier" href="copy-for-wwmi.html"><small><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Previous</small><strong>Copy a mod for WWMI-Tools</strong></a><a class="card later" href="see-through.html"><small>Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><strong>Make a piece see-through</strong></a></nav>
+    </article>
+    <nav class="toc" aria-label="On this page"><p class="title">On this page</p><a href="#before-you-start">Before you start</a><a href="#your-first-stroke">Your first stroke</a><a href="#pick-what-you-paint-on">Pick what you paint on</a><a href="#add-a-tattoo-or-a-logo">Add a tattoo or a logo</a><a href="#change-a-colour">Change a colour</a><a href="#change-only-one-area">Change only one area</a><a href="#remove-a-mark-or-a-logo">Remove a mark or a logo</a><a href="#paint-with-the-brush">Paint with the brush</a><a href="#work-with-layers">Work with layers</a><a href="#know-when-it-is-saved">Know when it is saved</a><a href="#tools-and-keys">Tools and keys</a><a href="#what-you-cant-do-yet">What you can't do yet</a><a href="#next">Next</a><a class="report" href="https://github.com/tonewright/overtone-releases/issues"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4V4zM12 8v3M12 13.5v.01"/></svg>Something wrong here? Tell us</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <a class="brand" href="index.html"><img src="mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>
+      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+    </div>
+    <nav aria-label="Get it"><p>Get it</p><a href="https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1224.0/Timbre_26.1224.0_x64-setup.exe">Download</a><a href="whats-new.html">What's new</a><a href="https://github.com/tonewright/overtone-releases/releases">All releases</a></nav>
+    <nav aria-label="Help"><p>Help</p><a href="guides.html">Guides</a><a href="https://github.com/tonewright/overtone-releases/issues">Report a problem</a><a href="https://discord.gg/QrD7CSGAbC">Discord</a><a href="https://ko-fi.com/poisedmapple">Support on Ko-fi</a></nav>
+    <nav aria-label="Legal"><p>Legal</p><a href="terms.html">Terms</a><a href="licences.html">Licences</a></nav>
+  </div>
+  <div class="wrap foot__base">
+    <span>Beta · Timbre 26.1224.0 · Overtone 26.1224.0 · MCP server 26.1224.0</span>
+    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+  </div>
+</footer>
+</body>
+</html>
