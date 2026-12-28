@@ -20,16 +20,26 @@ dispatch. Only the separate Pages job may deploy. A successful build writes the 
 old redirects and announcing the release. Redelivering an unchanged snapshot requests a rebuild.
 If a later revision supersedes a pending one, inspect both runs before retrying the latest release.
 
+## Source checks
+
+[Check Tonewright](.github/workflows/check.yml) runs a job named `Website checks` on every
+pull request to `main` and on pushes to that branch. Keep this status required on
+`refs/heads/main`. Select the GitHub Actions app as its source and require an up-to-date branch.
+The explicit ref matters while `gh-pages` is still the default. Keep the product snapshot and
+legacy publisher outside the source check rule. Verify both render modes before deployment.
+Set the Pages environment's allowed branch to `main` before enabling publication.
+
 ## First cutover
 
+The source and snapshot branches can be reviewed while the old website remains live.
 Keep release automation paused across the switch. Until explicitly approved, leave Pages on its
 existing `gh-pages` source and keep both repository variables unset.
 
 1. Save the current published branch tip and check the custom domain. Compare the seed snapshot with
    the current live output again if another release has landed. Review all seven files in the initial
-   content commit. Publish the data branch first, then the source branch. Keep `gh-pages` intact.
-2. Set the default branch to `main`. Run **Build Tonewright** manually with `PUBLISH_SITE` unset.
-   Check the test results and routes. Protect the source and content branches against forced pushes.
+   content commit. For initial setup, publish the data branch first and then the source branch. Keep `gh-pages` intact.
+2. Set the default branch to `main`. Run **Check Tonewright** manually with `PUBLISH_SITE` unset.
+   Check the test results and routes. Confirm the source and content branches reject forced pushes.
    Restrict direct content writes to the release publisher and maintainers. Permit the existing
    release publisher to append content and send repository dispatches with Contents write.
 3. Switch the Pages publishing source to GitHub Actions. Retain the verified `tonewright.dev` domain,
@@ -39,7 +49,7 @@ existing `gh-pages` source and keep both repository variables unset.
 4. Activate the coordinated producer change and run a guides-only publication. Verify a new revision
    reaches the site before resuming releases. The old producer must never write the new source branch.
 5. Leave `KNIT_STUDIO` unset until the source at [tactile.rev](tactile.rev) and the approved
-   `Knit-Studio.zip` asset on Tactile's `knit-studio-1` release are publicly accessible.
+   `Knit-Studio.zip` asset on Tactile's [v0.1.0 release](https://github.com/tonewright/tactile/releases/tag/v0.1.0) are publicly accessible.
    Confirm the archive matches [studio.sha256](studio.sha256) and check the source link, licence,
    poster and three styles. Set `KNIT_STUDIO=true` and rebuild. Verify a hard pull, cuff roll and
    release in a WebGL 2 browser. Disabling the variable restores Contour on the next build.

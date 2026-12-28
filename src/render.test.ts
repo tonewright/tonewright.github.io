@@ -21,7 +21,8 @@ test("a standalone build has a catalogue, canonical URLs and no unpublished demo
   const projects = pages.get("projects.html")!;
   for (const [, list] of groups) for (const [name] of list)
     assert.ok(projects.includes(`href="https://github.com/tonewright/${name.toLowerCase()}"`));
-  assert.doesNotMatch(projects, /tactile/i);
+  assert.match(projects, /href="https:\/\/github.com\/tonewright\/tactile"/);
+  assert.doesNotMatch(projects, /demos\/tactile/);
   assert.match(render(example, true).get("projects.html")!, /href="demos\/tactile\/index.html"/);
   assert.match(render(example, true).get("projects.html")!, /tonewright\/tactile\/tree\/[a-f0-9]{40}/);
   assert.match(pages.get("getting-started.html")!, /id="1-install"/);

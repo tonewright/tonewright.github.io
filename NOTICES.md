@@ -20,3 +20,8 @@ this repository.
 
 GitHub’s mark comes from [Octicons](https://github.com/primer/octicons), copyright 2026 GitHub Inc.,
 under the [MIT licence](assets/octicons-LICENSE.txt).
+
+The optional mobile build uses [Sharp](https://github.com/lovell/sharp) and its platform-specific
+dependencies at build time. The [tool lockfile](tools/studio/package-lock.json) records the exact
+versions. TypeScript, Node types and Playwright Core are development tools. Visitors receive only
+the static assets and the selected demo files.

@@ -4,6 +4,7 @@ import { escape, shell, support, type Stamp } from "./site.ts";
 
 export const groups = [
   ["Geometry & motion", [
+    ["Tactile", "Grab, roll and tear fitted fabric in a real-time simulation."],
     ["Contour", "Edit meshes, transfer skin weights and deform surfaces."],
     ["Legato", "Simulate cloth and spring motion on animated skeletons."],
     ["Unison", "Match skeletons and retarget animation between rigs."],

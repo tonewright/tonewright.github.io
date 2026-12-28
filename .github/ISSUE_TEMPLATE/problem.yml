@@ -1,0 +1,25 @@
+name: Report a website problem
+description: Broken links, missing pages, layout, accessibility or a demo
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Remove personal data and private paths. For sensitive reports use the [security policy](https://github.com/tonewright/tonewright.github.io/blob/main/SECURITY.md).
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      placeholder: https://tonewright.dev/guides.html
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the steps to reproduce it. A cropped screenshot can help.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and assistive technology if relevant

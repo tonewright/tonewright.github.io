@@ -3,9 +3,18 @@
   "type": "module",
   "private": true,
   "license": "GPL-3.0-or-later",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "node build.ts",
-    "test": "node --test src/*.test.ts"
+    "test": "node --test src/*.test.ts",
+    "check": "tsc --noEmit && node tools/check-source.mjs && npm test",
+    "test:browser": "node tools/check-browser.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "playwright-core": "1.58.2",
+    "typescript": "5.9.3"
   }
 }

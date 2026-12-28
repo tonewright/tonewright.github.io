@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Overtone and Timbre
+    url: https://github.com/tonewright/overtone-releases/issues
+    about: Report a product problem or request a guide correction.
+  - name: Tactile
+    url: https://github.com/tonewright/tactile/issues
+    about: Report a problem with cloth simulation or the offline lab.

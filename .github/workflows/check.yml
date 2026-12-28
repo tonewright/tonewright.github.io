@@ -1,4 +1,4 @@
-name: Build Tonewright
+name: Check Tonewright
 on:
   pull_request:
     branches: [main]
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    name: Website checks
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -32,31 +33,39 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm test
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - name: Verify the base site and navigation
+        run: |
+          npm run build
+          node check.ts dist
+          npm run test:browser -- dist
       - name: Verify the optional fitted Knit Studio release
-        if: vars.KNIT_STUDIO == 'true'
+        if: github.event_name == 'pull_request' || github.event_name == 'push' || vars.KNIT_STUDIO == 'true'
         run: |
           revision=$(cat tactile.rev)
           [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
           curl --fail --location --retry 3 --output Knit-Studio.zip \
-            "https://github.com/tonewright/tactile/releases/download/knit-studio-1/Knit-Studio.zip"
+            "https://github.com/tonewright/tactile/releases/download/v0.1.0/Knit-Studio.zip"
           sha256sum --check studio.sha256
           unzip -q Knit-Studio.zip -d .local/studio
-      - name: Render from public inputs
+          npm ci --prefix tools/studio --ignore-scripts --no-audit --no-fund
+          node build.ts content .local/with-demo .local/studio --mobile
+          node check.ts .local/with-demo
+          npm run test:browser -- .local/with-demo
+      - name: Stamp the verified Pages artifact
+        id: site
         env:
           KNIT: ${{ vars.KNIT_STUDIO }}
         run: |
-          if [ "$KNIT" = true ]; then
-            node build.ts content dist .local/studio
-          else
-            npm run build
-          fi
-          git -C content rev-parse HEAD > dist/overtone-revision.txt
-          node check.ts dist
+          directory=dist
+          if [ "$KNIT" = true ]; then directory=.local/with-demo; fi
+          git -C content rev-parse HEAD > "$directory/overtone-revision.txt"
+          echo "directory=$directory" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_SITE == 'true'
         with:
-          path: dist
+          path: ${{ steps.site.outputs.directory }}
 
   publish:
     needs: build

@@ -1,15 +1,41 @@
-# Contributing to Tonewright
+# Contributing to tonewright.dev
 
-Start with the [local build](README.md#build-locally). Keep the site useful on a phone, with a keyboard
-and over slow connections. Use the existing Lumen colours and system fonts. Keep analytics, tracking
-and third-party requests out of page loads.
+Start with the [local build](README.md#build-locally) and [architecture](docs/ARCHITECTURE.md).
+Create a topic branch from `main` and open a pull request targeting `main`. Check the target
+explicitly while the default branch still contains the legacy site.
 
-- Change templates and assets on `main`. Keep released URLs, guide heading IDs and old download links stable.
-- Suggest corrections to product content through the [product issue tracker](https://github.com/tonewright/overtone-releases/issues).
-  Release automation regenerates `overtone-content`.
-- Add a public library to the appropriate group in [projects.ts](src/projects.ts). Describe the task
-  it does and check its public link. Each demo needs a static fallback and a documented asset source.
-- Run `npm test`, `npm run build` and `node check.ts dist`. Check small and wide layouts. Include
-  screenshots with layout changes. Keep models, bundled demos and private source files out of contributions.
-- Report sensitive issues through GitHub's private reporting feature if available. Otherwise request
-  a private contact from a maintainer without disclosing details in a public issue.
+- Use the [website issue forms](https://github.com/tonewright/tonewright.github.io/issues/new/choose)
+  for navigation, layout, accessibility or demo loading problems.
+- Send product and guide corrections to the [Overtone tracker](https://github.com/tonewright/overtone-releases/issues).
+  Its release process regenerates the snapshot.
+- Report sensitive issues through the [security policy](SECURITY.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Checks
+
+With Node.js 22.18 or newer, Git, npm and Chrome installed, run the following from the source checkout
+after [getting the snapshot](README.md#build-locally).
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run build
+node check.ts dist
+npm run test:browser -- dist
+```
+
+Stage newly added files before checking the source inventory. The checks cover TypeScript, repository
+paths, local documentation links, browser scripts and tests. The browser check uses an installed
+Chrome offline. For demo changes, [build the fitted variant](README.md#interactive-previews) and run
+`npm run test:browser -- .local/with-demo` too. Check the demo over HTTP with a grab, release, roll,
+hard pull and reset. The required **Website checks** job runs on every pull request to `main`.
+
+## Review
+
+Preserve existing paths, guide heading IDs and download links. Test small screens and keyboard-only
+navigation. Include desktop and mobile renders for layout changes. Use Lumen colours and local assets.
+Keep tracking, third-party page requests and generated bundles out of contributions. New projects
+should have public source, a task description and a static fallback for any interactive demo.
+Document media permissions and upstream licences in [Notices](NOTICES.md).
+
+Published site changes are coordinated separately. Follow [Publishing](MIGRATION.md) for a cutover
+or rollback.

@@ -1,5 +1,5 @@
 import { indexPage } from "./front.ts";
-import { guidePage, guidesPage, shelve } from "./guide-pages.ts";
+import { guidePage, guidesPage } from "./guide-pages.ts";
 import { anchored, type Guide, page } from "./guides.ts";
 import { licencesPage, type Notices, termsPage } from "./legal.ts";
 import { newsPage } from "./news.ts";
@@ -25,7 +25,6 @@ export function render(data: Content, demo = false) {
   for (const g of guides) {
     if (!/^[A-Z0-9-]+$/.test(g.name) || !Array.isArray(g.steps) || !g.html?.trim()) throw Error("Invalid guide");
   }
-  shelve(guides);
   const pages = new Map([
     ["index.html", indexPage(guides, stamp)],
     [GUIDES_PAGE, guidesPage(guides, stamp)],

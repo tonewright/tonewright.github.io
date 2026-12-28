@@ -74,13 +74,13 @@ test("a guide's numbered section shows its number apart, the page's contents nam
   assert.match(page, /<span class="kind">Tutorial<\/span>/);
 });
 
-test("a guide's page lists the guides by the site's groups, in the order they are published, and steps to the one before and after it", () => {
+test("a guide's page lists the guides by the site's groups, in topic order, and steps to the one before and after it", () => {
   const guide = (name: string) => ({ name, kind: "how-to" as const, title: name.toLowerCase(), summary: "", steps: [], html: "" });
   const all = ["GETTING-STARTED", "PAINT", "PLAY", "TROUBLESHOOT", "OUTFITS"].map(guide);
   const page = guidePage(all[1], "", [], all, stamp);
-  assert.match(page, /<p class="title">Start<\/p><a href="getting-started.html">getting-started<\/a><p class="title">Make mods<\/p><a href="paint.html" aria-current="page">paint<\/a><p class="title">Play with mods<\/p><a href="play.html">play<\/a><a href="outfits.html">outfits<\/a><p class="title">When something's wrong<\/p>/);
-  assert.match(page, /<a class="card earlier" href="getting-started.html">[^]*?<a class="card later" href="play.html">/);
-  assert.match(page, /<span>Make mods<\/span><\/p>/);
+  assert.ok(page.includes('Painting &amp; materials</summary><a href="paint.html" aria-current="page">paint</a>'));
+  assert.match(page, /<details open>[^]*?Painting &amp; materials/);
+  assert.match(page, /<a class="card earlier" href="outfits.html">[^]*?<a class="card later" href="troubleshoot.html">/);
   assert.match(guidePage(all[0], "", [], [...all, guide("NEW-ONE")], stamp), /More guides[^]*href="new-one.html"/);
 });
 

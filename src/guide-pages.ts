@@ -1,12 +1,22 @@
-import { type Guide, page } from "./guides.ts";
+import { anchored, type Guide, page } from "./guides.ts";
 import { type Glyph, icon } from "./icons.ts";
 import { escape, GUIDES_PAGE, inline, issues, shell, support, type Stamp } from "./site.ts";
 
-const GROUPS: { title: string; about: string; guides: Record<string, Glyph> }[] = [
-  { title: "Start", about: "", guides: { "GETTING-STARTED": "book" } },
-  { title: "Play with mods", about: "From your first mod to a whole library", guides: { "FROM-WWMI": "star", PLAY: "play", "ADD-MODS": "plus", OUTFITS: "loadout", FACES: "chat", BODY: "loadout", "AI-APPS": "chat", "AI-APP-TOOLS": "chat", "MAC-AND-LINUX": "mac" } },
-  { title: "Make mods", about: "Dump, reshape, paint and describe", guides: { "CREATE-A-MOD": "cube", "EDIT-IN-BLENDER": "folder", "MOVE-A-PIECE": "folder", "PAINT-WEIGHTS": "folder", "COPY-FOR-WWMI": "folder", PAINT: "brush", "SEE-THROUGH": "brush", FINISHES: "brush", SHADERS: "brush", "WRITE-A-DESCRIPTION": "file", "LAY-OUT-CONTROLS": "file", "TRANSLATE-NAMES": "chat", DESCRIPTION: "file", FORMS: "loadout", BONES: "loadout", SKELETON: "loadout" } },
-  { title: "When something's wrong", about: "By what you see", guides: { TROUBLESHOOT: "wrench" } },
+const topics: [string, string, Glyph, string[]][] = [
+  ["start", "Getting started", "book", ["GETTING-STARTED", "FROM-WWMI", "MAC-AND-LINUX"]],
+  ["play", "Playing with mods", "play", ["PLAY", "ADD-MODS", "OUTFITS", "FACES", "BODY"]],
+  ["create", "Creating mods", "cube", ["CREATE-A-MOD", "EDIT-IN-BLENDER", "MOVE-A-PIECE", "PAINT-WEIGHTS", "COPY-FOR-WWMI"]],
+  ["paint", "Painting & materials", "brush", ["PAINT", "SEE-THROUGH", "FINISHES", "SHADERS"]],
+  ["controls", "Controls & descriptions", "file", ["WRITE-A-DESCRIPTION", "LAY-OUT-CONTROLS", "TRANSLATE-NAMES", "DESCRIPTION"]],
+  ["rigs", "Characters & rigs", "loadout", ["FORMS", "BONES", "SKELETON"]],
+  ["ai", "AI tools", "chat", ["AI-APPS", "AI-APP-TOOLS"]],
+  ["help", "Troubleshooting", "wrench", ["TROUBLESHOOT"]],
+];
+
+const tasks: [string, Glyph, string][] = [
+  ["ADD-MODS", "plus", "Add your mods"], ["OUTFITS", "loadout", "Mix outfits"],
+  ["EDIT-IN-BLENDER", "cube", "Edit in Blender"], ["PAINT", "brush", "Paint textures"],
+  ["BONES", "file", "Find bone names"], ["TROUBLESHOOT", "wrench", "Fix a mod"],
 ];
 
 const FIGURES: Record<string, [string, string]> = {
@@ -15,88 +25,72 @@ const FIGURES: Record<string, [string, string]> = {
 };
 
 const NUMBER = String.raw`(\d+)\.\s+`;
+const kind = (g: Guide) => escape(g.kind.charAt(0).toUpperCase() + g.kind.slice(1));
 
-interface Shelved {
-  guide: Guide;
-  glyph: Glyph;
-}
-
-interface Shelf {
-  title: string;
-  about: string;
-  guides: Shelved[];
-}
-
-/** New guides stay reachable while editors choose their permanent section. */
-export function shelve(guides: Guide[]): Shelf[] {
-  const other: (typeof GROUPS)[number] = { title: "More guides", about: "", guides: {} };
-  const shelves: Shelf[] = [];
-  for (const guide of guides) {
-    const group = GROUPS.find((s) => Object.hasOwn(s.guides, guide.name)) ?? other;
-    let shelf = shelves.find((s) => s.title === group.title);
-    if (!shelf) shelves.push((shelf = { title: group.title, about: group.about, guides: [] }));
-    shelf.guides.push({ guide, glyph: group.guides[guide.name] ?? "book" });
-  }
+/** Keep navigation stable across exports and include new guides before they have a topic. */
+export function shelve(guides: Guide[]) {
+  const remaining = new Map(guides.map(g => [g.name, g]));
+  const shelves = topics.map(([id, title, glyph, names]) => ({
+    id, title, glyph,
+    guides: names.flatMap(name => {
+      const guide = remaining.get(name);
+      remaining.delete(name);
+      return guide ? [guide] : [];
+    }),
+  })).filter(group => group.guides.length);
+  if (remaining.size) shelves.push({ id: "more", title: "More guides", glyph: "book", guides: [...remaining.values()] });
   return shelves;
 }
 
-const kind = (g: Guide) => g.kind.charAt(0).toUpperCase() + g.kind.slice(1);
-const searched = (g: Guide) => escape(`${g.title} ${g.summary}`.toLowerCase());
-const span = (n: number, i: number) => {
-  if (n === 4) return 3;
-  const left = n % 3;
-  const last = i >= n - left;
-  return !last ? 2 : left === 1 ? 6 : 3;
-};
+function search(article = false) {
+  return `<form role="search" class="q" action="${GUIDES_PAGE}">
+    ${icon("search")}<input type="search" name="q" id="query" aria-label="Search guides" placeholder="${article ? "Search all guides" : "Search guides, tasks and topics"}">
+    <kbd aria-hidden="true">/</kbd></form>`;
+}
 
-/** The guides' index: a search, the first guide to start from with its numbered sections, then each group's guides as
- * cards, and where to ask when none answers. */
 export function guidesPage(guides: Guide[], s: Stamp): string {
-  const [first, ...rest] = shelve(guides);
-  const start = first?.guides[0]?.guide;
-  const groups = first && first.guides.length > 1 ? [{ ...first, guides: first.guides.slice(1) }, ...rest] : rest;
-  const steps = start ? start.steps.map((step) => `<li>${inline(step)}</li>`).join("") : "";
-  const startCard = start
-    ? `<a class="card start rise" href="${page(start.name)}" data-text="${searched(start)}">
-      <div class="start__words">
-        <p class="eyebrow eyebrow--gold">Start here</p>
-        <h2>${escape(start.title)}</h2>
-        <p>${inline(start.summary)}</p>
-        ${steps ? `<ol>${steps}</ol>` : ""}
-        <span class="go">Read the guide${icon("arrow")}</span>
-      </div>
-      <div class="start__pic"><img src="shots/library.webp" srcset="shots/library-1120.webp 1120w, shots/library.webp 2400w" sizes="(min-width: 860px) 960px, 150vw" alt="" fetchpriority="high"></div>
-    </a>`
-    : `<p class="quiet">No guides published yet.</p>`;
-  const cards = (all: Shelved[]) => all.map(({ guide: g, glyph }, i) => `<a class="card guide rise" style="--i:${i};--span:${span(all.length, i)}" href="${page(g.name)}" data-text="${searched(g)}">${icon(glyph)}<h3>${escape(g.title)}</h3><p>${inline(g.summary)}</p><span class="kind">${kind(g)}</span></a>`).join("");
-  const shelves = groups.map((g) => `<div class="group"><div class="group__head rise"><h2>${g.title}</h2><p>${g.about}</p></div><div class="grid">${cards(g.guides)}</div></div>`).join("\n    ");
-  const main = `  <section class="page-head wrap">
-    <p class="eyebrow eyebrow--gold rise">Guides</p>
-    <h1 class="rise" style="--i:1">Learn Timbre and Overtone.</h1>
-    <p class="rise" style="--i:2">One task each, written for players who have read nothing else.</p>
-    <label class="field rise" style="--i:3">${icon("search")}<input id="q" type="search" placeholder="Search the guides" aria-label="Search the guides" autocomplete="off"><kbd>/</kbd></label>
-  </section>
-  <section class="wrap">
-    ${startCard}
-    ${shelves}
-    <p class="none" id="none" hidden>No guide matches that. Try fewer words, or <a class="link" href="${escape(s.discord)}">ask on Discord</a>.</p>
-    <div class="card help rise">
-      <div><h2>Still stuck?</h2><p>Ask other players on Discord, or tell us what went wrong.</p></div>
-      <div class="row"><a class="btn" href="${escape(s.discord)}">${icon("chat")}Ask on Discord</a><a class="btn btn--quiet" href="${issues(s)}">Report a problem${icon("external")}</a></div>
+  const groups = shelve(guides);
+  const known = new Set(guides.map(g => g.name));
+  const buttons = groups.map(({id, glyph, title, guides}) =>
+    `<button data-group="${id}" data-title="${escape(title)}">${icon(glyph)}${escape(title)}<span>${guides.length}</span></button>`).join("");
+  const shortcuts = tasks.filter(([name]) => known.has(name)).map(([name, glyph, title]) =>
+    `<a href="${page(name)}">${icon(glyph)}${title}${icon("arrow")}</a>`).join("");
+  const starter = known.has("GETTING-STARTED") ? `<a href="getting-started.html" class="starter">
+    <div><p class="kicker">New to Timbre?</p><h2>Start here</h2><p>Install Timbre, add your first mod and see it in game.</p>
+    <span>Getting started ${icon("arrow")}</span></div><img src="shots/library-1120.webp" width="1120" height="583" alt="The mod library"></a>` : "";
+  const entries = groups.map(group => group.guides.map(g => {
+    const href = page(g.name);
+    const sections = anchored(g.html).contents.filter(c => c.id).map(c =>
+      `<a hidden class="deep" href="${href}#${c.id}">${c.text.replaceAll("<", "&lt;")}</a>`).join("");
+    return `<article data-topic="${group.id}"><a class="res" href="${href}"><b>${escape(g.title)}</b><span>${escape(group.title)}</span></a>
+      <p>${inline(g.summary)}</p>${sections}</article>`;
+  }).join("")).join("\n");
+  const main = `<div class="library">
+    <nav class="navtopics" aria-label="Guide topics"><div class="kicker">Browse guides</div>
+      <button data-group="" data-title="All guides" aria-current="true">${icon("book")}All guides<span>${guides.length}</span></button>
+      ${buttons}<p class="kicker">More from Tonewright</p><a href="projects.html">${icon("external")}Open source projects</a>
+    </nav>
+    <div class="shelf"><div class="libraryTitle"><h1>Guides</h1>${search()}</div>
+      <div class="overview">${starter}${shortcuts ? `<h2>Common tasks</h2><div class="tasks">${shortcuts}</div>` : ""}</div>
+      <section class="results"><h2 aria-live="polite" aria-atomic="true"><span>All guides</span> <small>${guides.length}</small></h2>
+      <p id="none" hidden>No matches. Try fewer words or <button type="button" class="link">clear filters</button>.</p>
+      ${entries}</section>
+      <p class="help">Still stuck? <a class="link" href="${escape(s.discord)}">Ask on Discord</a> or <a class="link" href="${issues(s)}">report a problem</a>.</p>
     </div>
-  </section>`;
-  return shell({ body: "guides", styles: ["guides.css"], file: GUIDES_PAGE, title: "Guides · Tonewright", description: "Guides to Overtone and Timbre, one task each.", at: "guides" }, s, main);
+  </div>`;
+  return shell({ body: "guides", styles: ["guides.css"], scripts: ["guides.js"], file: GUIDES_PAGE, title: "Guides · Tonewright", description: "Guides to Overtone and Timbre, one task each.", at: "guides" }, s, main);
 }
 
 /** One guide's page: the guides beside it by group, its rendered body with each numbered section's number set apart,
  * its picture where it has one, and its own contents. */
 export function guidePage(g: Guide, html: string, contents: { id: string; text: string }[], guides: Guide[], s: Stamp): string {
   const shelves = shelve(guides);
-  const order = shelves.flatMap((x) => x.guides.map((y) => y.guide));
+  const order = shelves.flatMap(x => x.guides);
   const at = order.findIndex((x) => x.name === g.name);
-  const group = shelves.find((x) => x.guides.some((y) => y.guide.name === g.name))!.title;
+  const group = shelves.find((x) => x.guides.some((y) => y.name === g.name))!.title;
   const link = (x: Guide) => `<a href="${page(x.name)}"${x.name === g.name ? ' aria-current="page"' : ""}>${escape(x.title)}</a>`;
-  const side = shelves.map((x) => `<p class="title">${x.title}</p>${x.guides.map((y) => link(y.guide)).join("")}`).join("");
+  const side = shelves.map(x => `<details${x.title === group ? " open" : ""}>
+    <summary>${icon(x.glyph)}${escape(x.title)}</summary>${x.guides.map(link).join("")}</details>`).join("");
   const toc = contents.filter((c) => !c.text.startsWith("For ")).map((c) => `<a href="#${c.id}">${escape(c.text.replace(new RegExp(`^${NUMBER}`), ""))}</a>`).join("");
   const before = at > 0 ? `<a class="card earlier" href="${page(order[at - 1].name)}"><small>${icon("arrow")}Previous</small><strong>${escape(order[at - 1].title)}</strong></a>` : "<span></span>";
   const after = at < order.length - 1 ? `<a class="card later" href="${page(order[at + 1].name)}"><small>Next${icon("arrow")}</small><strong>${escape(order[at + 1].title)}</strong></a>` : "";
@@ -107,10 +101,12 @@ export function guidePage(g: Guide, html: string, contents: { id: string; text: 
     .replace(new RegExp(`(<h2[^>]*>(?:<a class="anchor"[^>]*>#</a>)?)${NUMBER}`, "g"), '$1<span class="n">$2</span>')
     .replace(/<ol start="(\d+)"/g, (ol, start: string) => `${ol} style="counter-reset: step ${+start - 1}"`);
   const main = `  <div class="doc">
-    <nav class="side" aria-label="Guides">${side}</nav>
+    <nav class="librarynav" aria-label="Guides">
+      ${search(true)}<a class="return" href="${GUIDES_PAGE}">← &nbsp; All guides</a>${side}
+    </nav>
     <article class="article">
-      <details class="picker"><summary><span>Guides · <b>${escape(g.title)}</b></span>${icon("arrow")}</summary>${order.map(link).join("")}</details>
-      <p class="crumbs rise"><a href="${GUIDES_PAGE}">Guides</a><span>/</span><span>${group}</span></p>
+      <details class="picker"><summary><span>Guides · <b>${escape(g.title)}</b></span>${icon("arrow")}</summary><a class="link" href="${GUIDES_PAGE}">Search all guides</a>${order.map(link).join("")}</details>
+      <p class="crumbs rise"><a href="${GUIDES_PAGE}">Guides</a><span>/</span><span>${escape(group)}</span></p>
       <h1 class="rise" style="--i:1">${escape(g.title)}</h1>
       ${g.summary ? `<p class="lead rise" style="--i:2">${inline(g.summary)}</p>` : ""}
       <p class="meta rise" style="--i:3"><span class="kind">${kind(g)}</span><span>${minutes} min read</span>${versions.some(Boolean) ? `<span>${escape(versions.filter(Boolean).join(" · "))}</span>` : ""}</p>
@@ -122,5 +118,5 @@ export function guidePage(g: Guide, html: string, contents: { id: string; text: 
     </article>
     <nav class="toc" aria-label="On this page"><p class="title">On this page</p>${toc}<a class="report" href="${issues(s)}">${icon("chat")}Something wrong here? Tell us</a></nav>
   </div>`;
-  return shell({ body: "reading", styles: ["guides.css"], file: page(g.name), title: `${g.title} · Tonewright`, description: g.summary, at: "guides" }, s, main);
+  return shell({ body: "reading", styles: ["guides.css"], scripts: ["guides.js"], file: page(g.name), title: `${g.title} · Tonewright`, description: g.summary, at: "guides" }, s, main);
 }

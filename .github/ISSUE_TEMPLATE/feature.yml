@@ -1,0 +1,14 @@
+name: Suggest a website improvement
+description: Suggest a navigation change, a project page or a new demo
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What would you like to do on the site?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Link to the relevant page or public project.

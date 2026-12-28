@@ -1,0 +1,16 @@
+name: Ask for a private contact
+description: Reach an owner without sharing details here
+title: Request for a private contact
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can see this issue and your GitHub name. Do not say what it is about. If the request itself could
+        identify you, report to GitHub instead, as the code of conduct says.
+  - type: checkboxes
+    id: sure
+    attributes:
+      label: Request
+      options:
+        - label: Please give me a private way to reach an owner.
+          required: true

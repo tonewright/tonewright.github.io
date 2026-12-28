@@ -13,27 +13,6 @@
   addEventListener("scroll", scrolled, { passive: true });
   scrolled();
 
-  const q = document.getElementById("q");
-  if (q) {
-    const none = document.getElementById("none");
-    q.addEventListener("input", () => {
-      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-      let shown = 0;
-      document.querySelectorAll("[data-text]").forEach((c) => {
-        c.hidden = !words.every((w) => c.dataset.text.includes(w));
-        shown += !c.hidden;
-      });
-      document.querySelectorAll(".group").forEach((g) => (g.hidden = !g.querySelector("[data-text]:not([hidden])")));
-      none.hidden = shown > 0;
-    });
-    addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== q) {
-        e.preventDefault();
-        q.focus();
-      }
-    });
-  }
-
   const chips = document.getElementById("chips");
   if (chips) {
     chips.addEventListener("click", (e) => {

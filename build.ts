@@ -1,9 +1,11 @@
 import { copyFile, cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { render, type Content } from "./src/render.ts";
+import { finishAnkles } from "./tools/studio/trim.mjs";
 import { SITE, sitemap } from "./src/site.ts";
 
 const [input = "content", destination = "dist", tactile] = process.argv.slice(2);
+const mobile = process.argv[5] === "--mobile";
 const out = resolve(destination);
 const data: Content = JSON.parse(await readFile(join(input, "content.json"), "utf8"));
 const pages = render(data, Boolean(tactile));
@@ -13,6 +15,29 @@ if (domain !== data.stamp.domain) throw Error("CNAME mismatch");
 async function regular(path: string) {
   if (!(await lstat(path)).isFile()) throw Error("Expected a regular file at " + path);
   return path;
+}
+
+// Keep the distributed lab unchanged outside the site. Its header gets a return link here.
+function studioPage(html: string) {
+  if (!html.includes("<header>") || !html.includes("</style>")) throw Error("Unexpected studio template");
+  if (mobile) {
+    // Bind only after the specimen script has initialized and before material loading.
+    const marker = "<script>const binary=";
+    if (!html.includes(marker)) throw Error("Missing studio entry point");
+    html = html.replace(marker, `<script>
+      if ((matchMedia("(pointer: coarse) and (max-width: 1024px)").matches || navigator.connection?.saveData)
+          && new URLSearchParams(location.search).get("quality") !== "full") {
+        bundle.fabrics[0].maps = ["yarn-small.webp", "knit-small.webp"];
+      }
+    </script>` + marker);
+  }
+  return finishAnkles(html).replace("<header>", '<header><a class="back" href="../../projects.html" aria-label="Back to projects">← Projects</a>')
+    .replace("</style>", `
+    header .back { color:var(--lm-fg-muted); text-decoration:none; font-size:14px; padding-block:12px }
+    header .back:hover, header .back:focus-visible { color:var(--lm-accent) }
+    @media(max-width:540px){header{gap:12px;padding:0 12px}header b{font-size:21px;gap:4px}header b svg{width:24px}header .back, #state{font-size:12px}}
+    @media(max-width:360px){header b svg{display:none}}
+    </style>`);
 }
 
 const files = new Map<string, string>();
@@ -38,7 +63,12 @@ for (const entry of await readdir(SITE)) await cp(join(SITE, entry), join(out, e
 for (const [file, path] of files) {
   const target = join(out, file);
   await mkdir(join(target, ".."), { recursive: true });
-  await copyFile(path, target);
+  if (file === "demos/tactile/index.html") await writeFile(target, studioPage(await readFile(path, "utf8")));
+  else await copyFile(path, target);
+}
+if (tactile && mobile) {
+  const { compact } = await import("./tools/studio/compact.mjs");
+  await compact(tactile, join(out, "demos/tactile"));
 }
 for (const [file, html] of pages) await writeFile(join(out, file), html);
 await writeFile(join(out, "sitemap.xml"), sitemap([...pages.keys()], data.stamp));
