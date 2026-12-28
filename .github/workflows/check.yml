@@ -48,6 +48,7 @@ jobs:
           curl --fail --location --retry 3 --output Knit-Studio.zip \
             "https://github.com/tonewright/tactile/releases/download/v0.1.0/Knit-Studio.zip"
           sha256sum --check studio.sha256
+          mkdir -p .local/studio
           unzip -q Knit-Studio.zip -d .local/studio
           npm ci --prefix tools/studio --ignore-scripts --no-audit --no-fund
           node build.ts content .local/with-demo .local/studio --mobile
