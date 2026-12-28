@@ -107,6 +107,7 @@ test("release notes stay marked as English under a day in the reader's language"
 
 test("the scroll's text is cut into words with or without spaces, punctuation kept with its word", () => {
   assert.equal(spoken("Drop it on *it.* Now", "en"), '<span>Drop </span><span>it </span><span>on </span><span class="gold">it. </span><span>Now</span>');
-  assert.equal(spoken("拖入一个模组。", "zh-Hans").replace(/<[^>]+>/g, ""), "拖入一个模组。");
-  assert.ok(spoken("拖入一个模组。", "zh-Hans").split("<span>").length > 3);
+  const cut = [...spoken("拖入一个模组。", "zh-Hans").matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.equal(cut.join(""), "拖入一个模组。");
+  assert.ok(cut.length > 2);
 });

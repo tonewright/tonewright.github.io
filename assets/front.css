@@ -56,7 +56,7 @@
 .turn__fig::before { content: ""; position: absolute; left: 50%; top: 42%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -1; background: radial-gradient(closest-side, rgba(126, 112, 230, 0.26), rgba(126, 112, 230, 0.08) 55%, transparent); pointer-events: none; }
 .turn__fig::after { content: ""; position: absolute; left: 50%; bottom: 7%; width: 70%; height: 6%; transform: translateX(-50%); z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(180, 170, 255, 0.16), transparent); pointer-events: none; }
 .turn canvas, .turn img { position: relative; display: block; height: min(calc(100vh - 90px), 880px); width: auto; aspect-ratio: 606 / 1160; }
-.turn__words { display: grid; align-content: start; min-height: 170px; }
+.turn__words { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 170px; }
 .turn__line { grid-area: 1 / 1; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.6s var(--ease-move); }
 .turn__line.on { opacity: 1; transform: none; }
 .turn__steps { display: flex; gap: 6px; margin-top: 8px; }
@@ -146,6 +146,6 @@ html:not(:lang(en)) .more > h2 span { display: inline-block; }
   .lib__shot img { border-radius: 8px; }
 }
 @media (max-width: 400px) {
-  html:not(:lang(en)) .front .btn--big { padding-inline: 18px; white-space: normal; }
+  html:not(:lang(en)) .front .btn--big { padding-inline: 18px; }
   html:not(:lang(en)) .front .nav .btn { padding-inline: 14px; }
 }
