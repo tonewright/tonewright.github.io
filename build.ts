@@ -1,5 +1,7 @@
 import { copyFile, cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { LANGUAGES } from "./src/languages.ts";
+import { termsTranslated } from "./src/legal.ts";
 import { render, type Content } from "./src/render.ts";
 import { finishAnkles } from "./tools/studio/trim.mjs";
 import { SITE, sitemap } from "./src/site.ts";
@@ -70,7 +72,10 @@ if (tactile && mobile) {
   const { compact } = await import("./tools/studio/compact.mjs");
   await compact(tactile, join(out, "demos/tactile"));
 }
+for (const l of LANGUAGES) await mkdir(join(out, l.folder), { recursive: true });
 for (const [file, html] of pages) await writeFile(join(out, file), html);
+if (!termsTranslated(data.terms))
+  console.log("::warning::The terms changed after they were translated. Every language shows them in English until src/words has the new ones.");
 await writeFile(join(out, "sitemap.xml"), sitemap([...pages.keys()], data.stamp));
 await writeFile(join(out, "CNAME"), domain + "\n");
 await writeFile(join(out, ".nojekyll"), "");

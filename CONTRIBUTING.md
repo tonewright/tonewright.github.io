@@ -29,6 +29,17 @@ Chrome offline. For demo changes, [build the fitted variant](README.md#interacti
 `npm run test:browser -- .local/with-demo` too. Check the demo over HTTP with a grab, release, roll,
 hard pull and reset. The required **Website checks** job runs on every pull request to `main`.
 
+## Translations
+
+Machine translation drafted every language but English, and no native speaker has reviewed them.
+Corrections are welcome. Edit the language's file in [src/words](src/words) and keep Timbre's own
+words for its screens and controls. Write no pronoun for a character and no game's name.
+
+- **Change a text.** Change it in [en.ts](src/words/en.ts) and in every other language in the same pull request.
+- **Change the terms.** Translate the new paragraphs at the end of each language's file, then set
+  `TERMS_TRANSLATED` in [languages.ts](src/languages.ts) to `termsDigest` of the snapshot's terms.
+- **Add a language.** Copy a file of `src/words`, translate it and add its row to `LANGUAGES`.
+
 ## Review
 
 Preserve existing paths, guide heading IDs and download links. Test small screens and keyboard-only

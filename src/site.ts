@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DISCORD, GITHUB, HEART, icon } from "./icons.ts";
+import { ENGLISH, type Language, LANGUAGES } from "./languages.ts";
 
 /** The folder the site's stylesheets, scripts, fonts and pictures are kept in. */
 export const SITE = join(import.meta.dirname, "../assets");
@@ -41,6 +42,9 @@ export interface Released {
 /** The guides' index page. */
 export const GUIDES_PAGE = "guides.html";
 
+/** The projects' page. */
+export const PROJECTS_PAGE = "projects.html";
+
 /** What's new's page. */
 export const NEWS_PAGE = "whats-new.html";
 
@@ -52,6 +56,9 @@ export const TERMS_PAGE = "terms.html";
 
 /** The page the third-party licences are on. */
 export const LICENCES_PAGE = "licences.html";
+
+/** The pages in every language; any other is only in English. */
+export const EVERYWHERE = ["index.html", PROJECTS_PAGE, NEWS_PAGE, TERMS_PAGE, LICENCES_PAGE];
 
 /** The picture a link to the site previews with. */
 export const PREVIEW = "preview.jpg";
@@ -78,8 +85,17 @@ export function siteAddress(at: Served): string {
   return name === `${owner}.github.io` ? `https://${name}/` : `https://${owner}.github.io/${at.site.split("/")[1]}/`;
 }
 
+/** The way from a page in `l` to the site's root, where the files every language shares are. */
+export const root = (l: Language): string => (l.folder ? "../" : "");
+
+/** The mark of a link in `l`'s pages to a page there is only in English: its attribute and what follows its text. */
+export const english = (l: Language) => (l === ENGLISH ? { attr: "", mark: "" } : { attr: ' hreflang="en"', mark: ` <small class="en" title="${escape(l.words.site.english)}">EN</small>` });
+
+/** A page's address on the site, `file` its path from the root: a folder's front page by the folder. */
+const address = (base: string, file: string): string => base + file.replace(/(^|\/)index\.html$/, "$1");
+
 /** One page of the site: its file, its title and description, the class its body is styled by, the stylesheets and
- * scripts it adds to the site's own, and the bar's link it is under. */
+ * scripts it adds to the site's own, the bar's link it is under, and its language where it is not English. */
 export interface Sheet {
   file: string;
   title: string;
@@ -88,34 +104,52 @@ export interface Sheet {
   styles?: string[];
   scripts?: string[];
   at?: "guides" | "news" | "projects";
+  language?: Language;
+}
+
+/** The menu of languages: each to this page in it, or to its front page where the page is only in English. */
+function languages(p: Sheet, l: Language, to: string): string {
+  const w = l.words.site;
+  const links = LANGUAGES.map((x) => {
+    const file = EVERYWHERE.includes(p.file) ? p.file : x === ENGLISH && p.file !== NOT_FOUND ? p.file : "index.html";
+    return `<a href="${to}${x.folder}${file}" lang="${x.tag}" hreflang="${x.tag}"${x === l ? ' aria-current="true"' : ""}>${x.name}</a>`;
+  }).join("");
+  return `<details class="langs"><summary aria-label="${w.language}: ${l.name}" title="${w.language}">${icon("globe")}</summary><nav aria-label="${w.language}">${links}</nav></details>`;
 }
 
 /** `content` as the main of a whole page: the head, the bar, and the footer stamped with the newest releases. */
 export function shell(p: Sheet, s: Stamp, content: string): string {
+  const l = p.language ?? ENGLISH;
+  const w = l.words.site;
   const releases = `https://github.com/${s.repo}/releases`;
   const base = siteAddress(s);
-  const r = p.file === NOT_FOUND ? base : "";
+  const missing = p.file === NOT_FOUND;
+  const r = missing ? base : root(l);
+  const home = missing ? base : "";
+  const en = english(l);
   const current = (here: Sheet["at"]) => (here && here === p.at ? ' aria-current="page"' : "");
-  const versions = [s.timbre && `Timbre ${s.timbre}`, s.runtime && `Overtone ${s.runtime}`, s.mcp && `MCP server ${s.mcp}`].filter(Boolean).join(" · ");
-  const brand = `<a class="brand" href="${r}index.html"><img src="${r}mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>`;
+  const versions = [s.timbre && `Timbre ${s.timbre}`, s.runtime && `Overtone ${s.runtime}`, s.mcp && `${l.words.news.mcp} ${s.mcp}`].filter(Boolean).join(" · ");
+  const brand = `<a class="brand" href="${home}index.html"><img src="${r}mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>`;
   const styles = ["lumen.css", "style.css", ...(p.styles ?? [])].map((f) => `<link rel="stylesheet" href="${r}${stamped(f)}">`).join("\n");
   const scripts = ["site.js", ...(p.scripts ?? [])].map((f) => `<script src="${r}${stamped(f)}" defer></script>`).join("\n");
+  const canonical = missing ? "" : `<link rel="canonical" href="${address(base, l.folder + p.file)}">\n`;
+  const alternates = EVERYWHERE.includes(p.file) ? [...LANGUAGES.map((x) => [x.tag, x.folder]), ["x-default", ""]].map(([tag, folder]) => `<link rel="alternate" hreflang="${tag}" href="${address(base, folder + p.file)}">\n`).join("") : "";
   return `<!doctype html>
-<html lang="en">
+<html lang="${l.tag}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(p.title)}</title>
 <meta name="description" content="${escape(p.description)}">
 <meta name="theme-color" content="${theme}">
-${p.file === NOT_FOUND ? "" : `<link rel="canonical" href="${base}${p.file === "index.html" ? "" : p.file}">\n`}<meta property="og:type" content="website">
+${canonical}${alternates}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Tonewright">
 <meta property="og:title" content="${escape(p.title)}">
 <meta property="og:description" content="${escape(p.description)}">
 <meta property="og:image" content="${base}${PREVIEW}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Timbre showing a mod on its character under the words: Every mod you own, on the right character.">
+<meta property="og:image:alt" content="${escape(w.preview)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${r}mark.svg" type="image/svg+xml">
 ${styles}
@@ -123,11 +157,12 @@ ${styles}
 ${scripts}
 </head>
 <body class="${p.body}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">${w.skip}</a>
 <header class="nav"><div class="wrap">
   ${brand}
-  <nav class="links" aria-label="Site"><a href="${r}${GUIDES_PAGE}"${current("guides")}>Guides</a><a href="${r}${NEWS_PAGE}"${current("news")}>What's new</a><a href="${r}projects.html"${current("projects")}>Projects</a><a class="github" href="https://github.com/tonewright" aria-label="Tonewright on GitHub" title="GitHub">${GITHUB}</a><a class="discord" href="${escape(s.discord)}" aria-label="Discord" title="Discord">${DISCORD}</a><a class="support" href="${escape(s.kofi)}" aria-label="Support on Ko-fi" title="Support on Ko-fi"><img src="${r}ko-fi.png" alt="" width="24" height="19"><span>Ko-fi</span></a></nav>
-  <a class="btn btn--gold btn--small" href="${download(s)}">${icon("download")}Download</a>
+  <nav class="links" aria-label="${w.nav}"><a href="${r}${GUIDES_PAGE}"${en.attr}${current("guides")}>${w.guides}${en.mark}</a><a href="${home}${NEWS_PAGE}"${current("news")}>${w.news}</a><a href="${home}${PROJECTS_PAGE}"${current("projects")}>${w.projects}</a><a class="github" href="https://github.com/tonewright" aria-label="${w.onGitHub}" title="GitHub">${GITHUB}</a><a class="discord" href="${escape(s.discord)}" aria-label="Discord" title="Discord">${DISCORD}</a><a class="support" href="${escape(s.kofi)}" aria-label="${w.support}" title="${w.support}"><img src="${r}ko-fi.png" alt="" width="24" height="19"><span>Ko-fi</span></a></nav>
+  ${languages(p, l, r)}
+  <a class="btn btn--gold btn--small" href="${download(s)}">${icon("download")}${w.download}</a>
 </div></header>
 <main id="main">
 ${content}
@@ -136,15 +171,15 @@ ${content}
   <div class="wrap foot__top">
     <div class="foot__brand">
       ${brand}
-      <p>Overtone draws your mods in the game. Timbre keeps them on your desktop.</p>
+      <p>${w.says}</p>
     </div>
-    <nav aria-label="Get it"><p>Get it</p><a href="${download(s)}">Download</a><a href="${r}${NEWS_PAGE}">What's new</a><a href="${releases}">All releases</a><a href="${r}projects.html">Open source</a><a href="https://github.com/tonewright">GitHub</a></nav>
-    <nav aria-label="Help"><p>Help</p><a href="${r}${GUIDES_PAGE}">Guides</a><a href="${issues(s)}">Report a problem</a><a href="${escape(s.discord)}">Discord</a><a href="${escape(s.kofi)}">Support on Ko-fi</a></nav>
-    <nav aria-label="Legal"><p>Legal</p><a href="${r}${TERMS_PAGE}">Terms</a><a href="${r}${LICENCES_PAGE}">Licences</a></nav>
+    <nav aria-label="${w.getIt}"><p>${w.getIt}</p><a href="${download(s)}">${w.download}</a><a href="${home}${NEWS_PAGE}">${w.news}</a><a href="${releases}">${w.releases}</a><a href="${home}${PROJECTS_PAGE}">${w.openSource}</a><a href="https://github.com/tonewright">GitHub</a></nav>
+    <nav aria-label="${w.help}"><p>${w.help}</p><a href="${r}${GUIDES_PAGE}"${en.attr}>${w.guides}${en.mark}</a><a href="${issues(s)}">${w.report}</a><a href="${escape(s.discord)}">Discord</a><a href="${escape(s.kofi)}">${w.support}</a></nav>
+    <nav aria-label="${w.legal}"><p>${w.legal}</p><a href="${home}${TERMS_PAGE}">${w.terms}</a><a href="${home}${LICENCES_PAGE}">${w.licences}</a></nav>
   </div>
   <div class="wrap foot__base">
-    <span>Beta${versions ? ` · ${escape(versions)}` : ""}</span>
-    <span>No cookies, no tracking. Not affiliated with or endorsed by any game's developer or publisher. Game names, characters and art belong to their owners; mods to their authors.</span>
+    <span>${w.beta}${versions ? ` · ${escape(versions)}` : ""}</span>
+    <span>${w.disclaimer}</span>
   </div>
 </footer>
 </body>
@@ -159,28 +194,29 @@ export const heading = (eyebrow: string, title: string, says: string): string =>
     <p>${says}</p>
   </section>`;
 
-/** The page an address the site does not hold is answered with, its links good from any depth. */
+/** The page an address the site does not hold is answered with, its links good from any depth. The site answers with one
+ * file whatever the language of the address, so it says so in each. */
 export function notFoundPage(s: Stamp): string {
   const site = siteAddress(s);
-  const main = heading("404", "Not here", `This page doesn't exist, or it moved. The <a class="link" href="${site}${GUIDES_PAGE}">guides</a> and the <a class="link" href="${site}">front page</a> are.`);
-  return shell({ body: "legal", file: NOT_FOUND, title: "Not here · Tonewright", description: "This page doesn't exist." }, s, main);
+  const w = ENGLISH.words.missing;
+  const others = LANGUAGES.filter((l) => l !== ENGLISH).map((l) => `<li lang="${l.tag}">${l.words.missing.description} <a class="link" href="${site}${l.folder}">${l.words.missing.front}</a></li>`).join("");
+  const main = `${heading("404", w.title, w.says(site + GUIDES_PAGE, site))}
+  <ul class="elsewhere wrap">${others}</ul>`;
+  return shell({ body: "legal", file: NOT_FOUND, title: `${w.title} · Tonewright`, description: w.description }, s, main);
 }
 
 /** The site's pages for search engines, as `sitemap.xml`: every page but the not-found one, at the site's address. */
 export function sitemap(files: string[], at: Served): string {
   const base = siteAddress(at);
-  const urls = files.filter((f) => f.endsWith(".html") && f !== NOT_FOUND).map((f) => `  <url><loc>${base}${f === "index.html" ? "" : f}</loc></url>`);
+  const urls = files.filter((f) => f.endsWith(".html") && f !== NOT_FOUND).map((f) => `  <url><loc>${address(base, f)}</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
-
 /** A single quiet invitation after the task, with no widget or third-party requests. */
-export function support(s: Stamp, context: "guide" | "projects") {
-  const title = context === "guide" ? "Was this guide useful?" : "Support open source at Tonewright";
-  const detail = context === "guide" ? "Help us keep the guides up to date." : "Help us maintain these libraries and build more interactive demos.";
-  return `<aside class="patron" aria-label="Support Tonewright">
+export function support(s: Stamp, label: string, title: string, detail: string, button: string) {
+  return `<aside class="patron" aria-label="${label}">
     <span class="patron__heart">${HEART}</span>
     <div><strong>${title}</strong><p>${detail}</p></div>
-    <a class="btn btn--small" href="${escape(s.kofi)}">Support on Ko-fi ${icon("external")}</a>
+    <a class="btn btn--small" href="${escape(s.kofi)}">${button} ${icon("external")}</a>
   </aside>`;
 }

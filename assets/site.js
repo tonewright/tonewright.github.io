@@ -13,6 +13,15 @@
   addEventListener("scroll", scrolled, { passive: true });
   scrolled();
 
+  const langs = document.querySelector(".langs");
+  document.addEventListener("click", (e) => { if (!langs.contains(e.target)) langs.open = false; });
+  langs.addEventListener("focusout", (e) => { if (e.relatedTarget && !langs.contains(e.relatedTarget)) langs.open = false; });
+  langs.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !langs.open) return;
+    langs.open = false;
+    langs.querySelector("summary").focus();
+  });
+
   const chips = document.getElementById("chips");
   if (chips) {
     chips.addEventListener("click", (e) => {
