@@ -44,6 +44,10 @@ test("every language says everything English does, list for list, and names no g
   }
 });
 
+test("the English text gives no character a gender", () => {
+  for (const [at, text] of texts(ENGLISH.words)) assert.doesNotMatch(text, /\b(?:she|hers?|herself|he|him|his|himself)\b/i, at);
+});
+
 test("every page but the guides is in every language, naming its own address and each of the others", () => {
   const pages = render(content, true);
   assert.equal(pages.size, LANGUAGES.length * EVERYWHERE.length + 3);
@@ -102,7 +106,7 @@ test("release notes stay marked as English under a day in the reader's language"
 });
 
 test("the scroll's text is cut into words with or without spaces, punctuation kept with its word", () => {
-  assert.equal(spoken("Drop it on *her.* Now", "en"), '<span>Drop </span><span>it </span><span>on </span><span class="gold">her. </span><span>Now</span>');
+  assert.equal(spoken("Drop it on *it.* Now", "en"), '<span>Drop </span><span>it </span><span>on </span><span class="gold">it. </span><span>Now</span>');
   assert.equal(spoken("拖入一个模组。", "zh-Hans").replace(/<[^>]+>/g, ""), "拖入一个模组。");
   assert.ok(spoken("拖入一个模组。", "zh-Hans").split("<span>").length > 3);
 });
