@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; }
 .github, .discord, .support { display: grid; place-items: center; color: var(--muted); transition: color 0.16s; }
 .github:hover, .discord:hover, .support:hover { color: #fff; }
 .nav .support { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.nav .support img { width: auto; height: 19px; }
+.nav .support img { flex: none; width: auto; height: 19px; }
 .github svg, .discord svg { width: 19px; height: 19px; fill: currentColor; }
 
 .langs { position: relative; color: var(--muted); font-size: 14px; }
@@ -210,7 +210,7 @@ html:not(:lang(en)) .legal .nav { --w: 1120px; }
   .nav .brand span { position: absolute; clip-path: inset(50%); }
 }
 @media (max-width: 480px) {
-  html:not(:lang(en)) .nav .links .github, .nav .en { display: none; }
+  .nav .links .github, .nav .en { display: none; }
 }
 @media (max-width: 390px) {
   .nav .links { gap: 10px; font-size: 13px; }
@@ -219,7 +219,8 @@ html:not(:lang(en)) .legal .nav { --w: 1120px; }
   .nav .wrap, .nav .links { gap: 7px; }
   .nav .wrap { padding-inline: 10px; }
   .nav .links { font-size: 12px; }
-  .nav .discord svg, .nav .github svg { width: 17px; }
+  .nav .discord svg { width: 17px; }
+  html:not(:lang(en)) .nav .links .discord { display: none; }
 }
 .patron { display: flex; align-items: center; gap: 18px; margin-top: 40px; padding: 22px 24px; border-radius: 12px; border: 1px solid var(--lm-line); background: linear-gradient(105deg, var(--lm-accent-soft), transparent 87%), var(--lm-bg); }
 .patron strong { display: block; font-size: 17px; font-weight: 500; color: var(--lm-fg); }

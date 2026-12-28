@@ -26,7 +26,8 @@ try {
         await own.setViewportSize({ width, height: 900 });
         const wide = await own.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => {
           const bar = [...document.querySelectorAll("header .brand, header .links a, header summary, header .wrap > .btn")].map(a => a.getBoundingClientRect()).filter(r => r.width);
-          done(document.documentElement.scrollWidth > innerWidth + 1 || bar.at(-1).right > innerWidth + 1 || bar.some((r, i) => i && r.left < bar[i - 1].right - 1));
+          const cup = document.querySelector("header .support img");
+          done(cup.checkVisibility() && cup.getBoundingClientRect().width < 15 || document.documentElement.scrollWidth > innerWidth + 1 || bar.at(-1).right > innerWidth + 1 || bar.some((r, i) => i && r.left < bar[i - 1].right - 1));
         }))));
         assert.ok(!wide, `${file} overflows at ${width}px`);
       }
