@@ -20,6 +20,9 @@ jobs:
     name: Website checks
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      # GitHub renders the guides, more of them an hour for a request that has a token.
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

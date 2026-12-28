@@ -2,6 +2,8 @@ import { copyFile, cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "no
 import { join, resolve } from "node:path";
 import { LANGUAGES } from "./src/languages.ts";
 import { termsTranslated } from "./src/legal.ts";
+import { file as written, GUIDES, outdated, rendered, sources } from "./src/library.ts";
+import { github } from "./src/markdown.ts";
 import { render, type Content } from "./src/render.ts";
 import { finishAnkles } from "./tools/studio/trim.mjs";
 import { SITE, sitemap } from "./src/site.ts";
@@ -10,10 +12,12 @@ const [input = "content", destination = "dist", tactile] = process.argv.slice(2)
 const mobile = process.argv[5] === "--mobile";
 const out = resolve(destination);
 const data: Content = JSON.parse(await readFile(join(input, "content.json"), "utf8"));
+const { guides, pictures, wrong } = await sources();
+if (wrong.length) throw Error(wrong.map(w => `${w.file} ${w.says}`).join("\n"));
 // The site owns its address: a snapshot exported before the domain moved still names the old one.
 const domain = (await readFile(new URL("./CNAME", import.meta.url), "utf8")).trim();
 data.stamp.domain = domain;
-const pages = render(data, Boolean(tactile));
+const pages = render(data, await rendered(guides, github), Boolean(tactile));
 
 async function regular(path: string) {
   if (!(await lstat(path)).isFile()) throw Error("Expected a regular file at " + path);
@@ -44,7 +48,7 @@ function studioPage(html: string) {
 }
 
 const files = new Map<string, string>();
-for (const name of data.images) files.set("images/" + name, await regular(join(input, "images", name)));
+for (const name of pictures) files.set("images/" + name, await regular(join(GUIDES, "images", name)));
 if (tactile) {
   const lab = await regular(join(tactile, "index.html"));
   const body = await readFile(lab, "utf8");
@@ -77,6 +81,8 @@ for (const l of LANGUAGES) await mkdir(join(out, l.folder), { recursive: true })
 for (const [file, html] of pages) await writeFile(join(out, file), html);
 if (!termsTranslated(data.terms))
   console.log("::warning::The terms changed after they were translated. Every language shows them in English until src/words has the new ones.");
+for (const { guide, digest } of outdated(guides))
+  console.log(`::warning file=${written(guide)}::${written(guide)} translates an English guide that has changed since. Once it says the same again, put \`from: ${digest}\` at its head.`);
 await writeFile(join(out, "sitemap.xml"), sitemap([...pages.keys()], data.stamp));
 await writeFile(join(out, "CNAME"), domain + "\n");
 await writeFile(join(out, ".nojekyll"), "");

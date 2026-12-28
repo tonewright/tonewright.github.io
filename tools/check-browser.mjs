@@ -1,10 +1,10 @@
 // Use an installed Chrome. The guide and catalogue must work without third-party requests.
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
+import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "playwright-core";
 import { LANGUAGES } from "../src/languages.ts";
-import { EVERYWHERE } from "../src/site.ts";
 
 const root = resolve(process.argv[2] ?? "dist");
 const url = file => pathToFileURL(resolve(root, file)).href;
@@ -19,7 +19,7 @@ try {
     const own = await browser.newPage({ offline: true });
     own.on("pageerror", e => errors.push(e.message));
     own.on("request", r => { if (/^https?:/.test(r.url())) errors.push(r.url()); });
-    for (const name of EVERYWHERE) {
+    for (const name of readdirSync(resolve(root, l.folder)).filter(name => name.endsWith(".html"))) {
       const file = l.folder + name;
       await own.goto(url(file));
       for (const width of [320, 375, 481, 761, 861, 1392]) {

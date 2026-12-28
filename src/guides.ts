@@ -1,12 +1,18 @@
-/** One public guide, read for the site: its file's name, its kind, its title, the one line the index shows, and its
- * body. */
+import type { Language } from "./languages.ts";
+
+/** One guide in one language, read for the site: its file's name, its kind, its title, the one line the index shows,
+ * whether the English changed since it was translated, how long the English takes to read, its body with an id on each
+ * heading, and its second-level headings. */
 export interface Guide {
   name: string;
+  language: Language;
   kind: string;
   title: string;
   summary: string;
-  steps: string[];
+  outdated: boolean;
+  minutes: number;
   html: string;
+  contents: { id: string; text: string }[];
 }
 
 /** A guide's page on the site. */
@@ -17,18 +23,35 @@ export function slug(heading: string): string {
   return heading.replace(/<[^>]+>|&(?:[a-z]+|#\d+);/g, "").trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 }
 
-/** Rendered HTML with an id on every second- and third-level heading, and the second-level ones listed for the page's
- * own contents. */
-export function anchored(html: string): { html: string; contents: { id: string; text: string }[] } {
-  const contents: { id: string; text: string }[] = [];
+const HEADING = /<h([23])([^>]*)>(.*?)<\/h\1>/gs;
+
+function ids(html: string): { level: string; id: string }[] {
   const seen = new Map<string, number>();
-  const out = html.replace(/<h([23])([^>]*)>(.*?)<\/h\1>/gs, (_, level: string, attrs: string, inner: string) => {
+  return [...html.matchAll(HEADING)].map(([, level, , inner]) => {
     const base = slug(inner);
     const n = seen.get(base) ?? 0;
     seen.set(base, n + 1);
-    const id = n ? `${base}-${n}` : base;
-    if (level === "2") contents.push({ id, text: inner.replace(/<[^>]+>/g, "").trim() });
-    return `<h${level}${attrs} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${inner}</h${level}>`;
+    return { level, id: n ? `${base}-${n}` : base };
   });
+}
+
+/** The minutes a rendered guide takes to read. */
+export const minutes = (html: string): number => Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220));
+
+/** Rendered HTML with an id on every second- and third-level heading, and the second-level ones listed for the page's
+ * own contents. A translation's headings take the ids of the `english` ones, so a link to a section reaches it in every
+ * language; one that no longer has the same headings names its own. */
+export function anchored(html: string, english = html): Pick<Guide, "html" | "contents"> {
+  const [own, theirs] = [ids(html), ids(english)];
+  const same = own.length === theirs.length && own.every((h, i) => h.level === theirs[i].level);
+  const contents: Guide["contents"] = [];
+  let at = 0;
+  const out = html
+    .replace(/<a id="user-content-[^"]*" class="anchor"[^>]*>.*?<\/a>/gs, "")
+    .replace(HEADING, (_, level: string, attrs: string, inner: string) => {
+      const { id } = (same ? theirs : own)[at++];
+      if (level === "2") contents.push({ id, text: inner.replace(/<[^>]+>/g, "").trim() });
+      return `<h${level}${attrs} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${inner}</h${level}>`;
+    });
   return { html: out, contents };
 }

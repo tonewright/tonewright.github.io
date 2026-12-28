@@ -129,7 +129,6 @@ img { display: block; max-width: 100%; }
 .prose { color: #d9dce3; font-size: 16.5px; line-height: 1.72; }
 .prose p, .prose ul, .prose ol, .prose table, .prose pre, .prose blockquote, .prose details { margin: 16px 0 0; }
 .prose .markdown-heading { position: relative; }
-.prose .markdown-heading > a.anchor { display: none; }
 .prose h2 { margin: 64px 0 0; color: var(--fg); font: 600 28px/1.25 var(--display); letter-spacing: -0.025em; }
 .prose h3 { margin: 40px 0 0; color: var(--fg); font: 600 20px/1.35 var(--display); letter-spacing: -0.015em; }
 .prose h2 .anchor, .prose h3 .anchor { position: absolute; left: -26px; color: var(--faint); opacity: 0; font-weight: 400; transition: opacity 0.15s; }

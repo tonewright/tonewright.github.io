@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node build.ts",
     "test": "node --test src/*.test.ts",
-    "check": "tsc --noEmit && node tools/check-source.mjs && npm test",
+    "check": "tsc --noEmit && node tools/check-source.mjs && node tools/check-guides.ts && npm test",
     "test:browser": "node tools/check-browser.mjs"
   },
   "devDependencies": {

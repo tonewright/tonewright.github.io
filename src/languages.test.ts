@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { guide } from "./examples.ts";
 import { spoken } from "./front.ts";
 import { ENGLISH, LANGUAGES, TERMS_TRANSLATED } from "./languages.ts";
 import { termsDigest, termsPage } from "./legal.ts";
@@ -10,19 +11,16 @@ import { unsaid } from "./unsaid.ts";
 
 const stamp = { repo: "tonewright/overtone-releases", site: "tonewright/tonewright.github.io", domain: "overtone.tools", discord: "https://discord.gg/d", kofi: "https://ko-fi.com/k", timbre: null, runtime: null, mcp: null, setup: null };
 const content: Content = {
-  schema: 1, stamp, images: [], news: [], terms: "Terms", licences: [],
-  guides: [{ name: "FROM-WWMI", title: "From WWMI", kind: "how-to", summary: "", steps: [], html: "<h2>One</h2>" }],
+  schema: 1, stamp, news: [], terms: "Terms", licences: [],
 };
+const guides = [guide("FROM-WWMI")];
 const others = LANGUAGES.filter((l) => l !== ENGLISH);
-
-/** The names no text says, as the other languages write them. */
-const ELSEWHERE = /鸣潮|鳴潮|(?<!\p{L})명조|绝区零|ゼンレスゾーンゼロ|젠레스|原神|(?<!\p{L})원신|Геншин|Вутерінг|崩坏[：:3]|崩壊[：:3]|붕괴\s?[:3]|Хонкай|库洛|クロゲームズ|쿠로\s?게임즈|米哈游|미호요|호요버스|反作弊|アンチチート|안티\s?치트|античіт|antitrampas/iu;
 
 /** A language's text as its texts by their place, each function's with what it was given in it. */
 const texts = (x: unknown, at = ""): [string, string][] => {
   if (typeof x === "string") return [[at, x]];
   if (typeof x === "function") {
-    const link = /translated$/.test(at);
+    const link = /(?:translated|outdated|nothing)$/.test(at);
     const given = link ? [(t: string) => `[${t}]`] : /includes$/.test(at) ? ["{one}", 7] : Array.from({ length: x.length }, (_, i) => `{${i}}`);
     const told: string = x(...given);
     for (const g of given) assert.ok(link ? /\[.+\]/.test(told) : told.includes(String(g)), `${at} drops ${g}`);
@@ -38,7 +36,7 @@ test("every language says everything English does, list for list, and names no g
     assert.deepEqual(said.map(([at]) => at), places, l.tag);
     for (const [at, text] of [...said, ...Object.entries(l.terms)]) {
       assert.ok(text.trim(), l.tag + at);
-      assert.equal(unsaid(text) ?? ELSEWHERE.exec(text)?.[0], undefined, l.tag + at);
+      assert.equal(unsaid(text), null, l.tag + at);
     }
     assert.equal(l.words.front.say.split("*").length, 5, l.tag);
   }
@@ -49,7 +47,7 @@ test("the English text gives no character a gender", () => {
 });
 
 test("every page but the guides is in every language, naming its own address and each of the others", () => {
-  const pages = render(content, true);
+  const pages = render(content, guides, true);
   assert.equal(pages.size, LANGUAGES.length * EVERYWHERE.length + 3);
   const alternates = (html: string) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`);
   for (const file of EVERYWHERE) {
@@ -67,7 +65,7 @@ test("every page but the guides is in every language, naming its own address and
 });
 
 test("the menu keeps the page where it is translated and leads a guide to the other languages' front pages", () => {
-  const pages = render(content);
+  const pages = render(content, guides);
   const menu = (file: string) => [...pages.get(file)!.match(/<details class="langs">[^]*?<\/details>/)![0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(menu("de/terms.html").slice(0, 2), ["../terms.html", "../zh/terms.html"]);
   assert.deepEqual(menu("from-wwmi.html").slice(0, 2), ["from-wwmi.html", "zh/index.html"]);
@@ -75,7 +73,7 @@ test("the menu keeps the page where it is translated and leads a guide to the ot
 });
 
 test("a link to a guide says it is in English on every page that is not", () => {
-  for (const [file, html] of render(content)) {
+  for (const [file, html] of render(content, guides)) {
     const translated = others.some((l) => file.startsWith(l.folder));
     for (const [link] of html.matchAll(/<a [^>]*href="[^"]*(?:guides|from-wwmi)\.html"[^>]*>/g)) {
       if (translated) assert.match(link, /hreflang="en"/, file);
