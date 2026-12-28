@@ -182,11 +182,11 @@ other tools go back where they were. Your mods stay in your library.
 
 Mods that Timbre made native don't work in XXMI ([What native means](ADD-MODS.md#what-native-means)).
 
-The next **Play** installs Overtone again.
+The next **Play** installs Overtone again unless the game uses a managed installation. That needs a separate install review.
 
 ## Uninstall Timbre
 
-Your library stays as it is, wherever it is. Everything else goes: Overtone in every game's folder, Timbre, settings,
+Your library and any recovery records stay. Setup removes Overtone from your games, Timbre, settings,
 caches and logs, Overtone's add-on in Blender, and the connection to each AI app.
 
 1. Close the game and Blender.
@@ -196,9 +196,10 @@ caches and logs, Overtone's add-on in Blender, and the connection to each AI app
 
 | You see | What to do |
 | :--- | :--- |
-| `A game is running with Overtone in it.` | Close the game, then press **Retry**. |
+| `Timbre could not confirm that all games using Overtone are closed.` | Close the game and its launcher, then press **Retry**. |
 | `Blender is open, and Overtone's add-on is installed in it.` | Save your work, close Blender, then press **Retry**. |
-| `Timbre is uninstalled, but these could not be removed. Delete them yourself:` | Delete each one listed. A game in Program Files is one: Windows asks for an administrator. |
+| Setup stops for review or cannot confirm what it removed. | Keep the files in place. Check the game installation and finish any pending recovery before you try again. |
+| `Timbre is uninstalled, but these could not be removed. Review these items:` | Check the list. Keep any files another tool or game still uses. |
 
 Your screenshots stay in `Pictures\Overtone`.
 

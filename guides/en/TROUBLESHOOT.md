@@ -180,7 +180,8 @@ there, [report it](#reporting-a-problem).
 3. If the overlay is open, click on the game. Until then the overlay takes some keys itself.
 4. Are two characters on screen, with mods that use the same key? The press goes to the one you see most of, or to
    neither.
-5. Use the overlay's **Outfit** page. Every switch is there, with no key needed.
+5. Use the overlay's **Outfit** page. Every switch that works is there, with no key needed.
+6. Is the switch missing there? Open the mod's **Inside** tab in Timbre and look for an underlined line.
 
 To give the mod another key, open the mod in Timbre, press **Keys** beside **Variants**, then click the key. Timbre
 says **The game uses this** if the game needs that key.
@@ -239,7 +240,7 @@ Timbre underlines a problem in the mod's **Inside** tab, with one of these notes
 | Note | Means |
 | :--- | :--- |
 | **Doesn't read.** | Not valid TOML. Refused. |
-| **Doesn't match its export.** | A value Overtone cannot read, such as a `default` that is no choice. Refused. |
+| **Doesn't match its export.** | A value Overtone cannot read, such as a mistake in a piece's `when`. Refused. |
 | **Made by a newer Overtone.** | Update Timbre. |
 | **Not moved to this version.** | Close other Overtone tools, then try again. |
 | **Not read.** | A key Overtone does not know. Skipped. |
@@ -249,7 +250,7 @@ Timbre underlines a problem in the mod's **Inside** tab, with one of these notes
 | **Unknown condition.** | A name that no switch and no `[when]` has. What it controls does not draw. |
 | **Missing texture.**, **Missing file.**, **Missing mesh file.** | The file is not in the mod's folder. |
 | **Wrong size.** | A mesh file has the wrong size. That mesh is not drawn. |
-| **Not drawn.** | It cannot draw as written, such as a piece the model lacks. |
+| **Not drawn.** | It cannot draw or work as written, such as a piece the model lacks or a switch whose choices do not read. Skipped. |
 | **Check this.** | It draws as written, but is probably not what you meant. |
 
 ## For mod authors: the report and the log

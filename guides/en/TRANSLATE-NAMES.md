@@ -91,7 +91,7 @@ Timbre marks the line and says why:
 | `… gives no text, and is read as not there` | Write a text, or delete the entry |
 | `… are one language, and … is shown` | Two codes mean the same language, such as `zh` and `cn`. Keep one. |
 | `names calls … already, which is this choice, and is shown` | Two entries name the same choice. Keep one. |
-| `names calls …, which is no choice of …` | Spell the choice as in `choices` |
+| `… has no choice called …` | Spell the choice as in `choices` |
 | `… takes one text, and a text a language is not read` | This one cannot be translated. Write one text. |
 
 ## What you can't do yet
