@@ -15,8 +15,11 @@ try {
   for (const file of ["projects.html", "guides.html"]) {
     await page.goto(url(file));
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 360, 393, 516, 581, 768, 851, 1101, 1392]) {
+    for (const width of [320, 355, 356, 375, 393, 516, 581, 760, 761, 851, 861, 951, 1101, 1392]) {
       await page.setViewportSize({ width, height: 900 });
+      const support = page.getByRole("link", { name: "Support on Ko-fi" }).and(page.locator("header .support"));
+      assert.ok(await support.locator("img").isVisible());
+      assert.equal(await support.locator("span").isVisible(), width > 760);
       const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth,
         ...[...document.querySelectorAll("header.nav a, .tasks a")].map(a => a.getBoundingClientRect().right)) - innerWidth);
       assert.ok(overflow <= 1, `${file} overflows at ${width}px`);

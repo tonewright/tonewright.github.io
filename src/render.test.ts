@@ -40,6 +40,7 @@ test("the header links the community and support follows reading or browsing", (
     assert.ok(html.includes('class="github" href="https://github.com/tonewright"'));
     assert.ok(html.includes(`class="discord" href="${example.stamp.discord}"`));
     assert.ok(html.includes(`class="support" href="${example.stamp.kofi}"`));
+    assert.match(html, /aria-label="Support on Ko-fi"[^>]*><img src="[^"]*ko-fi.png" alt=""[^>]*><span>Ko-fi<\/span>/);
     const show = file === "getting-started.html" || file === "projects.html";
     assert.equal(html.split('<aside class="patron"').length - 1, Number(show), file);
     if (show) assert.ok(html.split('<aside class="patron"')[1].split('</aside>')[0]

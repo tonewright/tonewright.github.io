@@ -22,7 +22,7 @@ test("a page names its address on the site and previews with the site's picture,
 test("every page links the Discord server and Ko-fi by their marks in the bar and by name in the footer, and the releases and their issues in the footer", () => {
   const page = termsPage("Terms\n\nText.", stamp);
   assert.match(page, /<a class="discord" href="https:\/\/discord.gg\/d" aria-label="Discord" title="Discord"><svg/);
-  assert.match(page, /<a class="support" href="https:\/\/ko-fi.com\/k" aria-label="Support on Ko-fi" title="Support on Ko-fi"><svg/);
+  assert.match(page, /<a class="support" href="https:\/\/ko-fi.com\/k" aria-label="Support on Ko-fi" title="Support on Ko-fi"><img src="ko-fi\.png"/);
   assert.match(page, /<nav aria-label="Help"><p>Help<\/p><a href="guides.html">Guides<\/a><a href="https:\/\/github.com\/o\/r\/issues">Report a problem<\/a><a href="https:\/\/discord.gg\/d">Discord<\/a><a href="https:\/\/ko-fi.com\/k">Support on Ko-fi<\/a><\/nav>/);
   assert.match(page, /<a href="https:\/\/github.com\/o\/r\/releases">All releases<\/a>/);
 });

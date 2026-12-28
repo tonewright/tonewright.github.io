@@ -18,6 +18,9 @@ material maps and a screenshot approved for distribution in the web demo. The Pr
 to the corresponding Tactile source and code licence. Keep the original authoring files outside
 this repository.
 
+The [cup mark](assets/ko-fi.png) is [Ko-fi’s official image](https://storage.ko-fi.com/cdn/cup-border.png)
+used to [promote Tonewright’s Ko-fi page](https://help.ko-fi.com/hc/en-us/articles/360007169493-Can-I-use-the-Ko-fi-logo-to-promote-my-page).
+
 GitHub’s mark comes from [Octicons](https://github.com/primer/octicons), copyright 2026 GitHub Inc.,
 under the [MIT licence](assets/octicons-LICENSE.txt).
 
