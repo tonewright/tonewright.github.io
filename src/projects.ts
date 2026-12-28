@@ -44,7 +44,7 @@ export function projectsPage(stamp: Stamp, demo: boolean, l: Language = ENGLISH)
     <div>${projects.map((project) => `<a href="${github}/${project.toLowerCase()}">
       <h3>${project} ${icon("external")}</h3><p>${escape(w.summaries[project])}</p></a>`).join("")}</div></section>`).join("");
   const index = groups.map(([group], i) => `<a href="#group-${i}">${escape(w.groups[group])}</a>`).join("");
-  return shell({ file: PROJECTS_PAGE, body: "projects", title: `${w.title} · Tonewright`, description: w.description, at: "projects", styles: ["projects.css"], language: l }, stamp,
+  return shell({ file: PROJECTS_PAGE, body: "projects", title: `${w.title} · Overtone`, description: w.description, at: "projects", styles: ["projects.css"], language: l }, stamp,
     `<div class="wrap"><header class="intro"><h1>${w.title}</h1><p>${w.description}</p></header>
     ${feature(demo, l)}
     <div class="collection"><nav aria-label="${w.categories}"><p class="eyebrow">${w.browse}</p>${index}

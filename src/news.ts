@@ -51,5 +51,5 @@ export function newsPage(news: Released[], s: Stamp, l = ENGLISH): string {
   </section>
   <section class="feed wrap" id="feed">${days.length ? feed : `<p class="quiet">${w.none}</p>`}</section>
   <p class="empty wrap" id="empty" hidden>${w.noneOfThis}</p>`;
-  return shell({ body: "news", styles: ["news.css"], file: NEWS_PAGE, title: `${l.words.site.news} · Tonewright`, description: w.description, at: "news", language: l }, s, main);
+  return shell({ body: "news", styles: ["news.css"], file: NEWS_PAGE, title: `${l.words.site.news} · Overtone`, description: w.description, at: "news", language: l }, s, main);
 }

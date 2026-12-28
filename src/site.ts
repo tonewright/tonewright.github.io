@@ -129,7 +129,7 @@ export function shell(p: Sheet, s: Stamp, content: string): string {
   const en = english(l);
   const current = (here: Sheet["at"]) => (here && here === p.at ? ' aria-current="page"' : "");
   const versions = [s.timbre && `Timbre ${s.timbre}`, s.runtime && `Overtone ${s.runtime}`, s.mcp && `${l.words.news.mcp} ${s.mcp}`].filter(Boolean).join(" · ");
-  const brand = `<a class="brand" href="${home}index.html"><img src="${r}mark.svg" alt="" width="28" height="28"><span>Tonewright</span></a>`;
+  const brand = `<a class="brand" href="${home}index.html"><img src="${r}mark.svg" alt="" width="28" height="28"><span>Overtone</span></a>`;
   const styles = ["lumen.css", "style.css", ...(p.styles ?? [])].map((f) => `<link rel="stylesheet" href="${r}${stamped(f)}">`).join("\n");
   const scripts = ["site.js", ...(p.scripts ?? [])].map((f) => `<script src="${r}${stamped(f)}" defer></script>`).join("\n");
   const canonical = missing ? "" : `<link rel="canonical" href="${address(base, l.folder + p.file)}">\n`;
@@ -143,7 +143,7 @@ export function shell(p: Sheet, s: Stamp, content: string): string {
 <meta name="description" content="${escape(p.description)}">
 <meta name="theme-color" content="${theme}">
 ${canonical}${alternates}<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tonewright">
+<meta property="og:site_name" content="Overtone">
 <meta property="og:title" content="${escape(p.title)}">
 <meta property="og:description" content="${escape(p.description)}">
 <meta property="og:image" content="${base}${PREVIEW}">
@@ -202,7 +202,7 @@ export function notFoundPage(s: Stamp): string {
   const others = LANGUAGES.filter((l) => l !== ENGLISH).map((l) => `<li lang="${l.tag}">${l.words.missing.description} <a class="link" href="${site}${l.folder}">${l.words.missing.front}</a></li>`).join("");
   const main = `${heading("404", w.title, w.says(site + GUIDES_PAGE, site))}
   <ul class="elsewhere wrap">${others}</ul>`;
-  return shell({ body: "legal", file: NOT_FOUND, title: `${w.title} · Tonewright`, description: w.description }, s, main);
+  return shell({ body: "legal", file: NOT_FOUND, title: `${w.title} · Overtone`, description: w.description }, s, main);
 }
 
 /** The site's pages for search engines, as `sitemap.xml`: every page but the not-found one, at the site's address. */
