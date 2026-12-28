@@ -10,7 +10,7 @@ export const en = {
     language: "Language",
     /** Said of a link to a page there is only in English, on the other languages' pages. */
     english: "In English",
-    onGitHub: "Tonewright on GitHub",
+    onGitHub: "Overtone on GitHub",
     support: "Support on Ko-fi",
     download: "Download",
     says: "Overtone draws your mods in the game. Timbre keeps them on your desktop.",
@@ -33,7 +33,7 @@ export const en = {
     front: "Front page",
   },
   front: {
-    title: "Tonewright: Overtone & Timbre",
+    title: "Overtone & Timbre",
     description: "Timbre sorts, previews and switches your mods; Overtone draws them in the game.",
     hero: ["Every mod you own,", "on the right character."],
     lead: "Timbre sorts, previews and switches your mods. Overtone draws them in the game.",
@@ -111,11 +111,11 @@ export const en = {
     },
     featured: {
       eyebrow: "Featured",
-      says: "Move a surface, reshape a mesh or transfer skin weights between models. Explore the geometry behind Tonewright’s tools.",
+      says: "Move a surface, reshape a mesh or transfer skin weights between models. Explore the geometry behind Overtone’s tools.",
       open: "Explore Contour",
     },
-    support: ["Support open source at Tonewright", "Help us maintain these libraries and build more interactive demos."],
-    supportLabel: "Support Tonewright",
+    support: ["Support Overtone’s open source", "Help us maintain these libraries and build more interactive demos."],
+    supportLabel: "Support Overtone",
     groups: { geometry: "Geometry & motion", rendering: "Rendering & tools", files: "Files & formats", runtime: "Runtime & development" },
     summaries: {
       Tactile: "Grab, roll and tear fitted fabric in a real-time simulation.",
@@ -126,7 +126,7 @@ export const en = {
       Scena: "Draw textured models with WebGL 2 and custom shaders.",
       Tessitura: "Read DDS textures, generate mipmaps and encode BC formats.",
       Baton: "Connect Blender extensions to Rust through typed mesh buffers.",
-      Lumen: "Build interfaces with Tonewright’s theme and React controls.",
+      Lumen: "Build interfaces with Overtone’s theme and React controls.",
       Urtext: "Read Unreal Engine packages and assets directly from Rust.",
       Clef: "Trace the draws, key bindings and conditions of an XXMI mod.",
       Stave: "Read, edit and validate Overtone mod files.",

@@ -33,7 +33,7 @@ export function termsPage(text: string, s: Stamp, l: Language = ENGLISH, current
   <article class="prose wrap">
     ${note}${body}
   </article>`;
-  return shell({ body: "legal", file: TERMS_PAGE, title: `${w.site.terms} · Tonewright`, description: w.legal.termsDescription, language: l }, s, main);
+  return shell({ body: "legal", file: TERMS_PAGE, title: `${w.site.terms} · Overtone`, description: w.legal.termsDescription, language: l }, s, main);
 }
 
 /** The third-party licences: per product, how many components it ships and under which licences, each a count, with
@@ -47,5 +47,5 @@ export function licencesPage(notices: Notices[], s: Stamp, l: Language = ENGLISH
   });
   const main = `${heading(l.words.site.legal, l.words.site.licences, w.licencesSays)}
   <div class="wrap">${products.length ? products.join("\n  ") : `<p class="quiet">${w.none}</p>`}</div>`;
-  return shell({ body: "legal", file: LICENCES_PAGE, title: `${l.words.site.licences} · Tonewright`, description: w.licencesDescription, language: l }, s, main);
+  return shell({ body: "legal", file: LICENCES_PAGE, title: `${l.words.site.licences} · Overtone`, description: w.licencesDescription, language: l }, s, main);
 }

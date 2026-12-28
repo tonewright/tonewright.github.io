@@ -68,7 +68,7 @@ export function guidesPage(guides: Guide[], s: Stamp): string {
   const main = `<div class="library">
     <nav class="navtopics" aria-label="Guide topics"><div class="kicker">Browse guides</div>
       <button data-group="" data-title="All guides" aria-current="true">${icon("book")}All guides<span>${guides.length}</span></button>
-      ${buttons}<p class="kicker">More from Tonewright</p><a href="${PROJECTS_PAGE}">${icon("external")}Open source projects</a>
+      ${buttons}<p class="kicker">More from Overtone</p><a href="${PROJECTS_PAGE}">${icon("external")}Open source projects</a>
     </nav>
     <div class="shelf"><div class="libraryTitle"><h1>Guides</h1>${search()}</div>
       <div class="overview">${starter}${shortcuts ? `<h2>Common tasks</h2><div class="tasks">${shortcuts}</div>` : ""}</div>
@@ -78,7 +78,7 @@ export function guidesPage(guides: Guide[], s: Stamp): string {
       <p class="help">Still stuck? <a class="link" href="${escape(s.discord)}">Ask on Discord</a> or <a class="link" href="${issues(s)}">report a problem</a>.</p>
     </div>
   </div>`;
-  return shell({ body: "guides", styles: ["guides.css"], scripts: ["guides.js"], file: GUIDES_PAGE, title: "Guides · Tonewright", description: "Guides to Overtone and Timbre, one task each.", at: "guides" }, s, main);
+  return shell({ body: "guides", styles: ["guides.css"], scripts: ["guides.js"], file: GUIDES_PAGE, title: "Guides · Overtone", description: "Guides to Overtone and Timbre, one task each.", at: "guides" }, s, main);
 }
 
 /** One guide's page: the guides beside it by group, its rendered body with each numbered section's number set apart,
@@ -114,9 +114,9 @@ export function guidePage(g: Guide, html: string, contents: { id: string; text: 
       <div class="prose">${numbered}</div>
       ${versions.some(Boolean) ? `<p class="applies">Applies to ${escape(versions.filter(Boolean).join(" and "))}.</p>` : ""}
       <nav class="pager" aria-label="More guides">${before}${after}</nav>
-      ${support(s, "Support Tonewright", "Was this guide useful?", "Help us keep the guides up to date.", "Support on Ko-fi")}
+      ${support(s, "Support Overtone", "Was this guide useful?", "Help us keep the guides up to date.", "Support on Ko-fi")}
     </article>
     <nav class="toc" aria-label="On this page"><p class="title">On this page</p>${toc}<a class="report" href="${issues(s)}">${icon("chat")}Something wrong here? Tell us</a></nav>
   </div>`;
-  return shell({ body: "reading", styles: ["guides.css"], scripts: ["guides.js"], file: page(g.name), title: `${g.title} · Tonewright`, description: g.summary, at: "guides" }, s, main);
+  return shell({ body: "reading", styles: ["guides.css"], scripts: ["guides.js"], file: page(g.name), title: `${g.title} · Overtone`, description: g.summary, at: "guides" }, s, main);
 }
