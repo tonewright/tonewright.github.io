@@ -10,14 +10,15 @@ for (const path of files) {
 }
 const errors = [];
 for (const doc of ["README.md", "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
-  "LICENSE", "NOTICES.md", "SECURITY.md", "CHANGELOG.md", "MIGRATION.md", ".github/CODEOWNERS"]) {
+  "LICENSE", "NOTICES.md", "SECURITY.md", "CHANGELOG.md", "MIGRATION.md", "guides/README.md", ".github/CODEOWNERS"]) {
   if (!files.has(doc)) errors.push("Missing " + doc);
 }
 for (const file of files) {
   if (/(^|\/)(content|dist|\.local|node_modules)\//.test(file) ||
       /\.(wasm|zip|bin|surface|html)$/i.test(file)) errors.push("Generated input or output in Git: " + file);
   if (/\.(js|mjs)$/.test(file)) execFileSync(process.execPath, ["--check", file]);
-  if (!file.endsWith(".md")) continue;
+  // A translated guide links what the English does, which the guides' own rules hold it to (src/library.ts).
+  if (!file.endsWith(".md") || /^guides\/(?!en\/)[a-z]+\//.test(file)) continue;
   const text = readFileSync(file, "utf8");
   for (const [, href] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
     const target = href.split("#")[0];

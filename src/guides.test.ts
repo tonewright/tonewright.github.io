@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { guide } from "./examples.ts";
 import { guidesPage } from "./guide-pages.ts";
 import { anchored, slug } from "./guides.ts";
 
@@ -13,9 +14,9 @@ test("headings get GitHub's anchors, a repeated one numbered, and the second-lev
 });
 
 test("the index groups by slug, preserves code spans and links to matching sections", () => {
-  const guide = (name: string, summary = "") => ({ name, kind: "how-to", title: name.toLowerCase(), summary, steps: [], html: "<h2>First steps</h2>" });
+  const contents = [{ id: "first-steps", text: "First steps" }];
   const s = { repo: "o/r", site: "o/s", domain: null, discord: "https://discord.gg/d", kofi: "https://ko-fi.com/k", timbre: null, runtime: null, mcp: null, setup: null };
-  const html = guidesPage([guide("PLAY"), guide("ADD-MODS", "Edit `overtone.mod.toml` <b>here</b>."), guide("NEW")], s);
+  const html = guidesPage([guide("PLAY", { contents }), guide("ADD-MODS", { summary: "Edit `overtone.mod.toml` <b>here</b>." }), guide("NEW")], s);
   assert.ok(html.includes('data-title="Playing with mods"'));
   assert.ok(html.includes('href="play.html#first-steps"'));
   assert.ok(html.includes('Edit <code>overtone.mod.toml</code> &lt;b&gt;here&lt;/b&gt;.'));

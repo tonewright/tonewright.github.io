@@ -16,10 +16,11 @@
   <a href="MIGRATION.md">Publishing</a>
 </p>
 
-This repository builds a static site from the public product snapshot. The guide index groups
-articles by topic and lets visitors search section headings. The project directory features
-interactive demos that load when a visitor opens them. Every page but the guides is also in
-Chinese, Japanese, Korean, German, Spanish and Ukrainian.
+This repository holds the [guides](guides/README.md) and builds a static site from them and the public
+product snapshot. The guide index groups articles by topic and lets visitors search section headings.
+The project directory features interactive demos that load when a visitor opens them. Every page but
+the guides is also in Chinese, Japanese, Korean, German, Spanish and Ukrainian, and
+[anyone can translate a guide](CONTRIBUTING.md#translate-a-guide).
 
 ## Build locally
 
@@ -36,11 +37,17 @@ node check.ts dist
 Open `dist/index.html` or `dist/projects.html`. The generated `dist/` folder is disposable.
 Update the product snapshot with `git -C content pull --ff-only`. The tests also run without a snapshot.
 
+GitHub renders the guides during the build, which keeps the result in `.local/` and asks again only for
+what changed. It takes 60 requests an hour without a token. If that runs out, set `GITHUB_TOKEN`, such as
+from `gh auth token`.
+
 ## Where things live
 
 | Path | Purpose |
 | --- | --- |
-| [src/render.ts](src/render.ts) | Assemble the pages from versioned product data. |
+| [guides](guides/README.md) | The guides, a folder a language, and the rules for writing one. |
+| [src/library.ts](src/library.ts) | Read the guides, hold them to their rules and render them. |
+| [src/render.ts](src/render.ts) | Assemble the pages from the guides and versioned product data. |
 | [src/site.ts](src/site.ts) | Navigation, metadata, footer, canonical URLs and sitemap. |
 | [src/languages.ts](src/languages.ts) | The languages the site is in, and the terms their translations were made from. |
 | [src/words](src/words) | The site's own text, a file per language. |
@@ -48,7 +55,7 @@ Update the product snapshot with `git -C content pull --ff-only`. The tests also
 | [src/projects.ts](src/projects.ts) | Curated project directory and featured demo. |
 | [assets](assets) | Lumen tokens, site CSS, browser scripts, fonts and product imagery. |
 | [build.ts](build.ts) | Assemble static files for Pages or local use. |
-| [check.ts](check.ts) | Check required routes, public wording and local links. |
+| [check.ts](check.ts) | Check required routes, public wording, local links and the sections they name. |
 
 ## Interactive previews
 

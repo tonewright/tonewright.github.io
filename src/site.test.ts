@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { guide } from "./examples.ts";
 import { guidePage } from "./guide-pages.ts";
 import { newsPage, releaseDay } from "./news.ts";
 import { termsPage } from "./legal.ts";
@@ -65,9 +66,10 @@ test("a release's sections carry what they tell, a release with no highlight and
 });
 
 test("a guide's numbered section shows its number apart, the page's contents name it without it and leave out what is for authors, and a step list continued after a picture keeps counting", () => {
-  const g = { name: "GETTING-STARTED", kind: "tutorial" as const, title: "Getting started", summary: "", steps: [], html: "" };
   const html = '<h2 dir="auto" id="1-install"><a class="anchor" href="#1-install" aria-hidden="true">#</a>1. Install</h2><ol><li>a</li></ol><p><img src="a.png"></p><ol start="3"><li>c</li></ol><h2 id="next">Next</h2>';
-  const page = guidePage(g, html, [{ id: "1-install", text: "1. Install" }, { id: "next", text: "Next" }, { id: "for-authors", text: "For authors: more" }], [g], stamp);
+  const contents = [{ id: "1-install", text: "1. Install" }, { id: "next", text: "Next" }, { id: "for-authors", text: "For authors: more" }];
+  const g = guide("GETTING-STARTED", { kind: "tutorial", html, contents });
+  const page = guidePage(g, [g], stamp);
   assert.match(page, /<a class="anchor" href="#1-install" aria-hidden="true">#<\/a><span class="n">1<\/span>Install<\/h2>/);
   assert.match(page, /<p class="title">On this page<\/p><a href="#1-install">Install<\/a><a href="#next">Next<\/a><a class="report"/);
   assert.match(page, /<ol start="3" style="counter-reset: step 2">/);
@@ -75,13 +77,12 @@ test("a guide's numbered section shows its number apart, the page's contents nam
 });
 
 test("a guide's page lists the guides by the site's groups, in topic order, and steps to the one before and after it", () => {
-  const guide = (name: string) => ({ name, kind: "how-to" as const, title: name.toLowerCase(), summary: "", steps: [], html: "" });
-  const all = ["GETTING-STARTED", "PAINT", "PLAY", "TROUBLESHOOT", "OUTFITS"].map(guide);
-  const page = guidePage(all[1], "", [], all, stamp);
+  const all = ["GETTING-STARTED", "PAINT", "PLAY", "TROUBLESHOOT", "OUTFITS"].map((name) => guide(name));
+  const page = guidePage(all[1], all, stamp);
   assert.ok(page.includes('Painting &amp; materials</summary><a href="paint.html" aria-current="page">paint</a>'));
   assert.match(page, /<details open>[^]*?Painting &amp; materials/);
   assert.match(page, /<a class="card earlier" href="outfits.html">[^]*?<a class="card later" href="troubleshoot.html">/);
-  assert.match(guidePage(all[0], "", [], [...all, guide("NEW-ONE")], stamp), /More guides[^]*href="new-one.html"/);
+  assert.match(guidePage(all[0], [...all, guide("NEW-ONE")], stamp), /More guides[^]*href="new-one.html"/);
 });
 
 test("a release's day is read from its version, its month unpadded, and a version naming no day has none", () => {

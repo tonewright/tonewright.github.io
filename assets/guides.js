@@ -36,7 +36,7 @@
       for (const item of links) item.link.hidden = !words.length || !words.every(w => item.text.includes(w));
     }
     empty.hidden = count > 0;
-    list.querySelector("h2 span").textContent = words.length ? "Search results" : group.dataset.title;
+    list.querySelector("h2 span").textContent = words.length ? list.dataset.found : group.dataset.title;
     list.querySelector("small").textContent = count;
     if (save && location.protocol !== "file:") {
       const url = new URL(location.href);

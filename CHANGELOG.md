@@ -13,3 +13,4 @@ This log covers changes to the site itself. Product updates are listed in
 - Name the site Overtone in its header, footer, page titles and link previews.
 - Move the site to overtone.tools. Every page on tonewright.dev forwards to its new address.
 - Read every page but the guides in Chinese, Japanese, Korean, German, Spanish or Ukrainian.
+- Correct a guide or translate it by pull request, from a link on its page.

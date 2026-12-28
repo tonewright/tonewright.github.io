@@ -1,9 +1,9 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { type Guide, page } from "./guides.ts";
+import { page } from "./guides.ts";
 import { icon } from "./icons.ts";
 import { ENGLISH, type Language } from "./languages.ts";
-import { download, english, escape, GUIDES_PAGE, root, shell, SITE, type Stamp } from "./site.ts";
+import { download, escape, GUIDES_PAGE, root, shell, SITE, type Stamp, toGuides } from "./site.ts";
 
 const SHOWN = [
   { file: "shots/win-shorekeeper.webp", name: "Shorekeeper – Faerie Court", tint: "121, 134, 219" },
@@ -33,21 +33,21 @@ export function spoken(text: string, tag: string): string {
 
 /** The site's front page: the download, Timbre showing mods, the Library, a mod in the game, a character the scroll
  * turns, what else Timbre does and each product's claims. */
-export function indexPage(guides: Guide[], s: Stamp, l: Language = ENGLISH): string {
+export function indexPage(s: Stamp, l: Language = ENGLISH): string {
   const w = l.words.front;
   const site = l.words.site;
   const r = root(l);
-  const en = english(l);
+  const guides = toGuides(GUIDES_PAGE, l, s);
+  const wwmi = toGuides(page("FROM-WWMI"), l, s);
   const frames = readdirSync(join(SITE, TURN)).filter((f) => /^t\d{2}\.webp$/.test(f)).length;
   const releases = `https://github.com/${s.repo}/releases`;
-  const wwmi = guides.some((g) => g.name === "FROM-WWMI") ? page("FROM-WWMI") : GUIDES_PAGE;
   const small = (file: string) => r + file.replace(".webp", "-1120.webp");
   const picture = (file: string, width: number) => `src="${r}${file}" srcset="${small(file)} 1120w, ${r}${file} ${width}w" sizes="${SIZES}"`;
   const bars = SHOWN.map((x, i) => `<button type="button" aria-label="${x.name}" data-src="${r}${x.file}" data-srcset="${small(x.file)} 1120w, ${r}${x.file} 2240w" data-tint="${x.tint}" data-alt="${w.shotAlt(x.name)}" data-credit="${escape(w.shotCredit(bold(x.name)))}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("");
   const main = `  <section class="hero wrap">
     <h1 class="rise">${w.hero.join("<br>")}</h1>
     <p class="lead rise" style="--i:1">${w.lead}</p>
-    <div class="go rise" style="--i:2"><a class="btn btn--gold btn--big" href="${download(s)}">${icon("download")}${w.download}</a><a class="btn btn--quiet" href="${r}${GUIDES_PAGE}"${en.attr}>${w.guides}${en.mark}${icon("arrow")}</a></div>
+    <div class="go rise" style="--i:2"><a class="btn btn--gold btn--big" href="${download(s)}">${icon("download")}${w.download}</a><a class="btn btn--quiet" href="${guides.href}"${guides.attr}>${w.guides}${guides.mark}${icon("arrow")}</a></div>
     <small class="rise" style="--i:3">${w.small}</small>
     <div class="shot rise" style="--i:4" id="shot">
       <div class="tilt"><div class="window" id="window"><img ${picture(SHOWN[0].file, 2240)} alt="${w.shotAlt(SHOWN[0].name)}" width="2240" height="1400" fetchpriority="high"></div></div>
@@ -103,7 +103,7 @@ export function indexPage(guides: Guide[], s: Stamp, l: Language = ENGLISH): str
       </div>
       <div class="tile tile--third rise"><h3>${w.more.loadouts[0]}</h3><p>${w.more.loadouts[1]}</p><div class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div></div>
       <div class="tile tile--third rise" style="--i:1"><h3>DirectX 12</h3><p>${w.more.directx}</p><div class="keys"><span class="big">12</span></div></div>
-      <div class="tile tile--third rise" style="--i:2"><h3>${w.more.wwmi[0]}</h3><p>${w.more.wwmi[1]}</p><div class="keys"><a class="btn btn--small" href="${r}${wwmi}"${en.attr}>${w.more.wwmiLink}${en.mark}${icon("arrow")}</a></div></div>
+      <div class="tile tile--third rise" style="--i:2"><h3>${w.more.wwmi[0]}</h3><p>${w.more.wwmi[1]}</p><div class="keys"><a class="btn btn--small" href="${wwmi.href}"${wwmi.attr}>${w.more.wwmiLink}${wwmi.mark}${icon("arrow")}</a></div></div>
     </div>
   </section>
 

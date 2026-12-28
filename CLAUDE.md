@@ -4,7 +4,8 @@ Read [README](README.md), [Contributing](CONTRIBUTING.md) and [Publishing](MIGRA
 Preserve other local changes. Base contributions on `main` and submit a pull request. Treat the product snapshot as generated input.
 Use Node for the renderer. Keep runtime dependencies out of browser pages. Preserve old URLs, guide headings, navigation, keyboard
 access, source credits and notices. Exercise the project catalogue both with and without a demo when
-changing it. Check `git status` and the staged paths. Keep generated output and local previews untracked.
+changing it. Read [the guides' rules](guides/README.md) before writing or changing a guide, and hold one about something
+unreleased in an open pull request. Check `git status` and the staged paths. Keep generated output and local previews untracked.
 
 Publishing and changes to Pages, release settings or domain configuration require explicit approval.
 

@@ -3,15 +3,14 @@
 ## Ownership
 
 The organization Pages repository owns the website source on `main`. The separate `overtone-content`
-branch holds an approved product snapshot. Each release exports the guides, terms, current downloads,
-licence totals and annotated news, commits just the data and referenced images and sends the
+branch holds an approved product snapshot. The guides are on `main`, so merging one publishes it. Each
+release exports the terms, current downloads, licence totals and annotated news, commits just the data and sends the
 `overtone-content` repository dispatch. The website always checks out its own code and the data branch.
 It ignores event payloads. Contributors can build a copy without access to the release system.
 
-Content format 1 consists of `content.json` and `images/`. The shape is defined by
-[Content](src/render.ts). Guide names are stable uppercase slugs. Keep old paths, heading IDs and
-canonical URLs. An ungrouped guide appears in More guides until assigned to a topic. The producer
-renders trusted guide Markdown and release notes before export. Only trusted publishers may update
+Content format 1 is `content.json`. The shape is defined by [Content](src/render.ts). Guide names are stable
+uppercase slugs. Keep old paths, heading IDs and canonical URLs. An ungrouped guide appears in More guides
+until assigned to a topic. The producer renders release notes before export. Only trusted publishers may update
 this branch. Never treat arbitrary uploaded HTML as a snapshot.
 
 Build jobs have read access and run on pull requests, pushes to main, manual runs and repository
@@ -46,7 +45,7 @@ existing `gh-pages` source and keep both repository variables unset.
    HTTPS and DNS. Limit the `github-pages` environment to `main`. Set `PUBLISH_SITE=true` and run the
    workflow manually. Verify the served domain, revision marker, homepage, downloads, guides, project
    directory, news, terms, licences, sitemap, old redirects and a missing route.
-4. Activate the coordinated producer change and run a guides-only publication. Verify a new revision
+4. Activate the coordinated producer change and publish the site alone. Verify a new revision
    reaches the site before resuming releases. The old producer must never write the new source branch.
 5. Leave `KNIT_STUDIO` unset until the source at [tactile.rev](tactile.rev) and the approved
    `Knit-Studio.zip` asset on Tactile's [v0.1.0 release](https://github.com/tonewright/tactile/releases/tag/v0.1.0) are publicly accessible.

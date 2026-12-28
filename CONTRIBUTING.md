@@ -6,8 +6,8 @@ explicitly while the default branch still contains the legacy site.
 
 - Use the [website issue forms](https://github.com/tonewright/tonewright.github.io/issues/new/choose)
   for navigation, layout, accessibility or demo loading problems.
-- Send product and guide corrections to the [Overtone tracker](https://github.com/tonewright/overtone-releases/issues).
-  Its release process regenerates the snapshot.
+- Correct a guide in [guides/en](guides/en) by [its rules](guides/README.md), or open an issue about it.
+- Send product problems to the [Overtone tracker](https://github.com/tonewright/overtone-releases/issues).
 - Report sensitive issues through the [security policy](SECURITY.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Checks
@@ -29,7 +29,30 @@ Chrome offline. For demo changes, [build the fitted variant](README.md#interacti
 `npm run test:browser -- .local/with-demo` too. Check the demo over HTTP with a grab, release, roll,
 hard pull and reset. The required **Website checks** job runs on every pull request to `main`.
 
-## Translations
+## Translate a guide
+
+You need only a browser and a GitHub account.
+
+1. Open the guide in [guides/en](guides/en) and press **Copy raw file** above its text. A short one that rarely changes is a good first one:
+   [Getting started](guides/en/GETTING-STARTED.md), [Coming from WWMI](guides/en/FROM-WWMI.md) or
+   [Add your mods](guides/en/ADD-MODS.md).
+2. Create a file with the same name in your language's folder: `guides/de/`, `es/`, `ja/`, `ko/`, `uk/` or `zh/`. In
+   GitHub, use **Add file → Create new file** and type the path.
+3. Paste the text. Keep the lines between the two `---` at the top, and translate the `summary:` one, the title and the
+   rest.
+4. Keep every heading in its place, and every link, picture address, command and file name as it is. Links to sections work
+   in your language too. Use the words Timbre shows in your language for its buttons, or its English ones if it does not
+   have your language.
+5. Propose the change as a pull request. If it is your first one, the check starts once a maintainer lets it.
+6. The check then fails with a line to add, `from:` and a code, which says which English text you translated. Read it on
+   the pull request's **Files changed** tab. Edit your file there and put the line on its own under the first `---`.
+
+Once it is merged, the guide is on the site in your language. When the English changes later, your translation stays
+up with a note, and the check's log says so. Translate what changed, then put the new code after `from:`.
+
+To add a language the site does not have, see [below](#translate-the-site).
+
+## Translate the site
 
 Machine translation drafted every language but English, and no native speaker has reviewed them.
 Corrections are welcome. Edit the language's file in [src/words](src/words) and keep Timbre's own

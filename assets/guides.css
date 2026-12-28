@@ -18,6 +18,7 @@
 .article .prose { margin-top: 8px; }
 .article .prose > :first-child { margin-top: 28px; }
 
+.outdated { margin-top: 24px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; color: var(--muted); font-size: 15px; }
 .applies { margin-top: 56px; color: var(--faint); font-size: 13px; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
 .pager a { padding: 20px 22px; }
@@ -79,20 +80,21 @@
 .tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tasks a{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:10px;padding:18px;font:500 15px var(--lm-font-ui);background:var(--lm-surface)}
 .tasks .icon:first-child{color:var(--accent);width:20px;height:20px}.tasks .icon:last-child{margin-left:auto;color:var(--lm-fg-muted)}
-.results small{font:14px var(--lm-font-mono);color:var(--muted);vertical-align:middle;margin-left:8px}
+.results h2 small{font:14px var(--lm-font-mono);color:var(--muted);vertical-align:middle;margin-left:8px}
 .results article{padding:18px 0;border-top:1px solid var(--line)}
 .results article p{color:var(--muted);font-size:14px;margin-top:4px}
-.res{display:flex;justify-content:space-between;align-items:center;gap:15px}.res span{font-size:13px;color:var(--muted)}
+.res{display:flex;justify-content:space-between;align-items:center;gap:15px}.res>span{font-size:13px;color:var(--muted)}
 .res b{font-weight:500;font-size:17px}.deep:not([hidden]){display:block;color:var(--accent);margin-top:8px;font-size:14px}
 .res:hover,.deep:hover{color:var(--accent-hover)}.toc .title{color:var(--muted)}.toc a{color:var(--muted)}.toc a.on{color:var(--accent)}
 .doc .article h1{font:400 clamp(36px,4vw,47px)/1.1 var(--word);letter-spacing:-.04em}
 .doc .article .lead{font-size:18px}
 @media(max-width:1100px){.doc{grid-template-columns:235px minmax(0,1fr)}.doc .toc{display:none}.library{gap:26px}.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.starter img{top:26%}.starter div{padding:24px 12px 24px 28px}}
 @media(max-width:850px){.library,.doc{display:flex;flex-direction:column;gap:12px;padding:26px 18px 68px}.navtopics{position:static;display:flex;max-width:100%;gap:8px;overflow-x:auto;scrollbar-width:none;order:0;padding:0 0 12px}.navtopics .kicker,.navtopics a{display:none}.navtopics button{width:auto;white-space:nowrap;border:1px solid var(--line);font-size:13px;padding:8px 11px}.navtopics button span{margin-left:2px}.librarynav{display:none}.starter img{top:15%}.shelf{width:100%}.libraryTitle{margin-bottom:22px}.libraryTitle h1{font-size:38px}.tasks a{padding:14px;font-size:14px}.tasks .icon:last-child{display:none}}
-@media(max-width:540px){.libraryTitle{display:grid;gap:14px;grid-template-columns:1fr}.q{width:100%}.starter{display:block}.starter div{padding:24px;width:100%}.starter img{display:block;position:relative;left:8%;width:92%;margin-bottom:-33px;max-height:168px;object-fit:cover;object-position:top}.starter span{margin-top:16px}.tasks{gap:8px}.tasks a{padding:14px 10px;gap:8px}.starter h2{font-size:30px;margin:9px 0}.starter p:not(.kicker){font-size:15px}.overview>h2,.results>h2{margin-top:26px}.res span{display:none}.doc .article{width:100%;min-width:0}}
+@media(max-width:540px){.libraryTitle{display:grid;gap:14px;grid-template-columns:1fr}.q{width:100%}.starter{display:block}.starter div{padding:24px;width:100%}.starter img{display:block;position:relative;left:8%;width:92%;margin-bottom:-33px;max-height:168px;object-fit:cover;object-position:top}.starter span{margin-top:16px}.tasks{gap:8px}.tasks a{padding:14px 10px;gap:8px}.starter h2{font-size:30px;margin:9px 0}.starter p:not(.kicker){font-size:15px}.overview>h2,.results>h2{margin-top:26px}.res>span{display:none}.doc .article{width:100%;min-width:0}}
 
 .deep::before { content: "↳ "; }
 .library .help { margin-top: 40px; color: var(--muted); }
+.library .help--more { margin-top: 10px; }
 #none button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 html:not(.js) :is(.navtopics, .q) { display: none; }
 html:not(.js) .library { display: block; }
