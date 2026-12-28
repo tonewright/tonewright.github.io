@@ -23,6 +23,9 @@ export function slug(heading: string): string {
   return heading.replace(/<[^>]+>|&(?:[a-z]+|#\d+);/g, "").trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 }
 
+/** Rendered HTML without its tags, its characters still escaped: no `<` is left, whatever it held. */
+const untagged = (html: string): string => html.split("<").map((part, i) => (i ? part.slice(part.indexOf(">") + 1) : part)).join("");
+
 const HEADING = /<h([23])([^>]*)>(.*?)<\/h\1>/gs;
 
 function ids(html: string): { level: string; id: string }[] {
@@ -50,7 +53,7 @@ export function anchored(html: string, english = html): Pick<Guide, "html" | "co
     .replace(/<a id="user-content-[^"]*" class="anchor"[^>]*>.*?<\/a>/gs, "")
     .replace(HEADING, (_, level: string, attrs: string, inner: string) => {
       const { id } = (same ? theirs : own)[at++];
-      if (level === "2") contents.push({ id, text: inner.replace(/<[^>]+>/g, "").trim() });
+      if (level === "2") contents.push({ id, text: untagged(inner).trim() });
       return `<h${level}${attrs} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${inner}</h${level}>`;
     });
   return { html: out, contents };

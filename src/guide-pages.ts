@@ -78,7 +78,7 @@ export function guidesPage(guides: Guide[], s: Stamp, l: Language = ENGLISH): st
     const { href, attr } = to(g, l);
     const lang = g.language === l ? "" : ` lang="${g.language.tag}"`;
     const sections = g.contents.filter(c => c.id).map(c =>
-      `<a hidden class="deep" href="${href}#${c.id}"${attr}${lang}>${c.text.replaceAll("<", "&lt;")}</a>`).join("");
+      `<a hidden class="deep" href="${href}#${c.id}"${attr}${lang}>${c.text}</a>`).join("");
     return `<article data-topic="${group.id}"><a class="res" href="${href}"${attr}><b>${titled(g, l)}</b><span>${escape(group.title)}</span></a>
       <p${lang}>${inline(g.summary)}</p>${sections}</article>`;
   }).join("")).join("\n");
