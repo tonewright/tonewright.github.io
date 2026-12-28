@@ -1,4 +1,4 @@
-# Publishing tonewright.dev
+# Publishing overtone.tools
 
 ## Ownership
 
@@ -42,7 +42,7 @@ existing `gh-pages` source and keep both repository variables unset.
    Check the test results and routes. Confirm the source and content branches reject forced pushes.
    Restrict direct content writes to the release publisher and maintainers. Permit the existing
    release publisher to append content and send repository dispatches with Contents write.
-3. Switch the Pages publishing source to GitHub Actions. Retain the verified `tonewright.dev` domain,
+3. Switch the Pages publishing source to GitHub Actions. Retain the verified custom domain,
    HTTPS and DNS. Limit the `github-pages` environment to `main`. Set `PUBLISH_SITE=true` and run the
    workflow manually. Verify the served domain, revision marker, homepage, downloads, guides, project
    directory, news, terms, licences, sitemap, old redirects and a missing route.
@@ -54,6 +54,30 @@ existing `gh-pages` source and keep both repository variables unset.
    poster and three styles. Set `KNIT_STUDIO=true` and rebuild. Verify a hard pull, cuff roll and
    release in a WebGL 2 browser. Disabling the variable restores Contour on the next build.
    For an update, change the release tag in the workflow, source revision and archive digest together.
+
+## Moving the domain
+
+[CNAME](CNAME) names the site's address, whatever domain the snapshot was exported with. With Actions as
+the publishing source, GitHub serves the domain set in the Pages settings and ignores the file, so change both.
+
+1. Verify the new domain in the organization's Pages settings. Keep the old one verified.
+2. In the new domain's DNS, point the root's A and AAAA records at
+   [GitHub Pages' addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+   and `www` at `tonewright.github.io`, all DNS only, so GitHub can issue the certificate. Wait until they resolve.
+3. Prepare the redirect in Cloudflare, turned off: the old domain's root and `www`, just those two hosts, to the
+   same path on the new domain with a 302, keeping the query string. The release publisher waits for
+   `overtone-revision.txt` with a query. Leave `dl.tonewright.dev` alone: released copies of Timbre download from it.
+4. Pause releases. The old domain serves nothing between the next two steps, and a release would fail waiting for it.
+5. Merge the change of `CNAME`, wait for its deployment, then set the new domain in the Pages settings straight away.
+   Turn on Enforce HTTPS once the certificate is issued. Pages may show certificate errors until then.
+6. Proxy the old domain's root and `www` through Cloudflare and turn on the redirect.
+7. Check the homepage, a guide, a translated page, a missing route, the sitemap and the revision marker on the
+   new domain, and the same paths through the old one. Then make the redirect a 301, land the change of `domain` in
+   Overtone's `release.toml` and resume releases.
+
+Keep the old domain registered. To go back, pause releases, set the old domain in the Pages settings, turn off the
+redirect, make its records DNS only and revert the changes of `CNAME` and of `domain` in `release.toml`. Browsers
+remember a 301, which is why it comes last.
 
 ## Rollback
 

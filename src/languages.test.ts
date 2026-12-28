@@ -8,7 +8,7 @@ import { type Content, render } from "./render.ts";
 import { EVERYWHERE, sitemap } from "./site.ts";
 import { unsaid } from "./unsaid.ts";
 
-const stamp = { repo: "tonewright/overtone-releases", site: "tonewright/tonewright.github.io", domain: "tonewright.dev", discord: "https://discord.gg/d", kofi: "https://ko-fi.com/k", timbre: null, runtime: null, mcp: null, setup: null };
+const stamp = { repo: "tonewright/overtone-releases", site: "tonewright/tonewright.github.io", domain: "overtone.tools", discord: "https://discord.gg/d", kofi: "https://ko-fi.com/k", timbre: null, runtime: null, mcp: null, setup: null };
 const content: Content = {
   schema: 1, stamp, images: [], news: [], terms: "Terms", licences: [],
   guides: [{ name: "FROM-WWMI", title: "From WWMI", kind: "how-to", summary: "", steps: [], html: "<h2>One</h2>" }],
@@ -54,16 +54,16 @@ test("every page but the guides is in every language, naming its own address and
   const alternates = (html: string) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]} ${m[2]}`);
   for (const file of EVERYWHERE) {
     const path = file === "index.html" ? "" : file;
-    const all = [...LANGUAGES.map((l) => `${l.tag} https://tonewright.dev/${l.folder}${path}`), `x-default https://tonewright.dev/${path}`];
+    const all = [...LANGUAGES.map((l) => `${l.tag} https://overtone.tools/${l.folder}${path}`), `x-default https://overtone.tools/${path}`];
     for (const l of LANGUAGES) {
       const html = pages.get(l.folder + file)!;
       assert.match(html, new RegExp(`<html lang="${l.tag}">`));
-      assert.ok(html.includes(`<link rel="canonical" href="https://tonewright.dev/${l.folder}${path}">`), l.folder + file);
+      assert.ok(html.includes(`<link rel="canonical" href="https://overtone.tools/${l.folder}${path}">`), l.folder + file);
       assert.deepEqual(alternates(html), all, l.folder + file);
     }
   }
   assert.deepEqual(alternates(pages.get("from-wwmi.html")!), []);
-  assert.match(sitemap(["index.html", "de/index.html", "de/terms.html"], stamp), /dev\/<\/loc>[^]*dev\/de\/<\/loc>[^]*dev\/de\/terms.html<\/loc>/);
+  assert.match(sitemap(["index.html", "de/index.html", "de/terms.html"], stamp), /tools\/<\/loc>[^]*tools\/de\/<\/loc>[^]*tools\/de\/terms.html<\/loc>/);
 });
 
 test("the menu keeps the page where it is translated and leads a guide to the other languages' front pages", () => {
@@ -71,7 +71,7 @@ test("the menu keeps the page where it is translated and leads a guide to the ot
   const menu = (file: string) => [...pages.get(file)!.match(/<details class="langs">[^]*?<\/details>/)![0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(menu("de/terms.html").slice(0, 2), ["../terms.html", "../zh/terms.html"]);
   assert.deepEqual(menu("from-wwmi.html").slice(0, 2), ["from-wwmi.html", "zh/index.html"]);
-  assert.deepEqual(menu("404.html").slice(0, 2), ["https://tonewright.dev/index.html", "https://tonewright.dev/zh/index.html"]);
+  assert.deepEqual(menu("404.html").slice(0, 2), ["https://overtone.tools/index.html", "https://overtone.tools/zh/index.html"]);
 });
 
 test("a link to a guide says it is in English on every page that is not", () => {

@@ -20,8 +20,7 @@ export interface Content {
 export function render(data: Content, demo = false) {
   if (data.schema !== 1 || !data.guides?.length || !data.terms?.trim()) throw Error("Expected product content v1");
   const { guides, stamp } = data;
-  if (stamp.domain !== "tonewright.dev" || stamp.site.toLowerCase() !== "tonewright/tonewright.github.io")
-    throw Error("Unexpected destination");
+  if (stamp.site.toLowerCase() !== "tonewright/tonewright.github.io") throw Error("Unexpected destination");
   if (data.images.some(name => !/^[\w-]+\.(webp|png|jpe?g)$/.test(name))) throw Error("Invalid guide image");
   for (const g of guides) {
     if (!/^[A-Z0-9-]+$/.test(g.name) || !Array.isArray(g.steps) || !g.html?.trim()) throw Error("Invalid guide");

@@ -10,9 +10,10 @@ const [input = "content", destination = "dist", tactile] = process.argv.slice(2)
 const mobile = process.argv[5] === "--mobile";
 const out = resolve(destination);
 const data: Content = JSON.parse(await readFile(join(input, "content.json"), "utf8"));
-const pages = render(data, Boolean(tactile));
+// The site owns its address: a snapshot exported before the domain moved still names the old one.
 const domain = (await readFile(new URL("./CNAME", import.meta.url), "utf8")).trim();
-if (domain !== data.stamp.domain) throw Error("CNAME mismatch");
+data.stamp.domain = domain;
+const pages = render(data, Boolean(tactile));
 
 async function regular(path: string) {
   if (!(await lstat(path)).isFile()) throw Error("Expected a regular file at " + path);

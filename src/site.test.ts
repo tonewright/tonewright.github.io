@@ -16,7 +16,7 @@ test("a page names its address on the site and previews with the site's picture,
   assert.match(missing, /<link rel="stylesheet" href="https:\/\/tonewright.github.io\/site\/style.css\?v=[0-9a-f]{10}">/);
   assert.match(missing, /<a class="skip" href="#main">/);
   assert.match(termsPage("Terms\n\nText.", { ...stamp, site: "Tonewright/tonewright.github.io" }), /<link rel="canonical" href="https:\/\/tonewright.github.io\/terms.html">/);
-  assert.match(termsPage("Terms\n\nText.", { ...stamp, domain: "tonewright.dev" }), /<link rel="canonical" href="https:\/\/tonewright.dev\/terms.html">/);
+  assert.match(termsPage("Terms\n\nText.", { ...stamp, domain: "overtone.tools" }), /<link rel="canonical" href="https:\/\/overtone.tools\/terms.html">/);
 });
 
 test("every page links the Discord server and Ko-fi by their marks in the bar and by name in the footer, and the releases and their issues in the footer", () => {

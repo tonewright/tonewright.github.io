@@ -9,7 +9,7 @@ body:
     id: page
     attributes:
       label: Page address
-      placeholder: https://tonewright.dev/guides.html
+      placeholder: https://overtone.tools/guides.html
     validations:
       required: true
   - type: textarea

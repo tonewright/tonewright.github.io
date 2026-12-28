@@ -6,7 +6,7 @@ import { groups } from "./projects.ts";
 const example: Content = {
   schema: 1,
   stamp: {
-    repo: "tonewright/overtone-releases", site: "tonewright/tonewright.github.io", domain: "tonewright.dev",
+    repo: "tonewright/overtone-releases", site: "tonewright/tonewright.github.io", domain: "overtone.tools",
     discord: "https://discord.gg/example", kofi: "https://ko-fi.com/example", timbre: null, runtime: null,
     mcp: null, setup: null,
   },
@@ -17,7 +17,7 @@ const example: Content = {
 
 test("a standalone build has a catalogue, canonical URLs and no unpublished demo links", () => {
   const pages = render(example);
-  for (const html of pages.values()) assert.match(html, /href="(?:https:\/\/tonewright.dev\/)?projects.html"/);
+  for (const html of pages.values()) assert.match(html, /href="(?:https:\/\/overtone.tools\/)?projects.html"/);
   const projects = pages.get("projects.html")!;
   for (const [, list] of groups) for (const name of list)
     assert.ok(projects.includes(`href="https://github.com/tonewright/${name.toLowerCase()}"`));
@@ -32,7 +32,7 @@ test("reject malformed inputs before writing pages", () => {
   assert.throws(() => render({ ...example, schema: 0 as 1 }));
   assert.throws(() => render({ ...example, images: ["../other.png"] }));
   assert.throws(() => render({ ...example, guides: [...example.guides, ...example.guides] }));
-  assert.throws(() => render({ ...example, stamp: { ...example.stamp, domain: "example.com" } }));
+  assert.throws(() => render({ ...example, stamp: { ...example.stamp, site: "example/site" } }));
 });
 
 test("the header links the community and support follows reading or browsing", () => {
