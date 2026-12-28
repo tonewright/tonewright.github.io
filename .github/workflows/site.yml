@@ -1,0 +1,74 @@
+name: Build Tonewright
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [overtone-content]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: overtone-content
+          path: content
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm test
+      - name: Verify the optional fitted Knit Studio release
+        if: vars.KNIT_STUDIO == 'true'
+        run: |
+          revision=$(cat tactile.rev)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          curl --fail --location --retry 3 --output Knit-Studio.zip \
+            "https://github.com/tonewright/tactile/releases/download/knit-studio-1/Knit-Studio.zip"
+          sha256sum --check studio.sha256
+          unzip -q Knit-Studio.zip -d .local/studio
+      - name: Render from public inputs
+        env:
+          KNIT: ${{ vars.KNIT_STUDIO }}
+        run: |
+          if [ "$KNIT" = true ]; then
+            node build.ts content dist .local/studio
+          else
+            npm run build
+          fi
+          git -C content rev-parse HEAD > dist/overtone-revision.txt
+          node check.ts dist
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_SITE == 'true'
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_SITE == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

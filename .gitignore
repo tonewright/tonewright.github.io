@@ -1,0 +1,5 @@
+/dist/
+/content/
+/.local/
+/node_modules/
+*.log

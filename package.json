@@ -1,0 +1,11 @@
+{
+  "name": "tonewright-site",
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node build.ts",
+    "test": "node --test src/*.test.ts"
+  }
+}

@@ -1,0 +1,151 @@
+/* SPDX-FileCopyrightText: 2026 stringwright
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Every value of the look, by what it is for. The one file a colour is written in: `tools/export.ts` hands these to
+ * what runs no CSS, so a colour here is a hex, an `rgba()`, a `var()`, a mix towards transparent or a relative `oklch()`. */
+
+:root {
+  color-scheme: dark;
+
+  /* grounds */
+  --lm-bg: #0a0b0f;
+  --lm-bg-sunken: #08090c;
+  --lm-surface: #15171e;
+  --lm-surface-raised: #1b1e26;
+  --lm-surface-overlay: #22252e;
+
+  /* states, laid over any ground */
+  --lm-state-hover: rgba(255, 255, 255, 0.06);
+  --lm-state-active: rgba(255, 255, 255, 0.12);
+
+  /* text and glyphs */
+  --lm-fg: #eceef2;
+  --lm-fg-muted: #a8aebd;
+  --lm-fg-faint: #7d8494;
+  --lm-fg-on-accent: #17140c;
+
+  /* hairlines, for two planes that touch */
+  --lm-line-subtle: rgba(255, 255, 255, 0.06);
+  --lm-line: rgba(255, 255, 255, 0.12);
+  --lm-line-strong: rgba(255, 255, 255, 0.24);
+
+  /* the one accent: focus, what is chosen, and a surface's primary action */
+  --lm-accent: #d9c08a;
+  --lm-accent-hover: oklch(from var(--lm-accent) calc(l + 0.07) c h);
+  --lm-accent-soft: color-mix(in oklab, var(--lm-accent) 16%, transparent);
+  --lm-accent-ring: color-mix(in oklab, var(--lm-accent) 45%, transparent);
+
+  /* hues that mean something: running, look here, cannot be undone */
+  --lm-live: #3ecf8e;
+  --lm-warn: #e2a132;
+  --lm-danger: #f4778c;
+  --lm-danger-soft: color-mix(in oklab, var(--lm-danger) 15%, transparent);
+
+  /* six hues telling things of one kind apart, taken in order */
+  --lm-series-1: #8fb9c9;
+  --lm-series-2: #a98c5c;
+  --lm-series-3: #7fb894;
+  --lm-series-4: #8168a0;
+  --lm-series-5: #b394c4;
+  --lm-series-6: #a3b4d8;
+
+  /* on a picture, whose colours nobody chose */
+  --lm-media-fg: #ffffff;
+  --lm-media-fg-dim: rgba(255, 255, 255, 0.72);
+  --lm-media-fg-faint: rgba(255, 255, 255, 0.55);
+  --lm-media-hover: rgba(255, 255, 255, 0.16);
+  --lm-media-active: rgba(255, 255, 255, 0.24);
+  --lm-media-line: rgba(255, 255, 255, 0.22);
+  --lm-media-ring: rgba(255, 255, 255, 0.75);
+  --lm-media-badge: rgba(0, 0, 0, 0.5);
+  --lm-media-rim: rgba(0, 0, 0, 0.42);
+  --lm-media-stage: #08080a;
+
+  /* a Mac's window controls, in the hues people know them by */
+  --lm-traffic-close: #ff5f57;
+  --lm-traffic-min: #febc2e;
+  --lm-traffic-zoom: #28c840;
+  --lm-traffic-line: rgba(0, 0, 0, 0.16);
+  --lm-traffic-glyph: rgba(0, 0, 0, 0.55);
+
+  /* the capsule's plate */
+  --lm-plate: rgba(255, 255, 255, 0.16);
+
+  /* glass: what floats over a page is made of it */
+  --lm-float-tint: color-mix(in oklab, var(--lm-surface) 76%, transparent);
+  --lm-float-solid: var(--lm-surface-overlay);
+  --lm-float-line: var(--lm-line);
+  --lm-float-blur: 30px;
+  --lm-float-filter: blur(var(--lm-float-blur)) saturate(1.5);
+
+  /* shadows */
+  --lm-shade-strong: rgba(0, 0, 0, 0.64);
+  --lm-shade: rgba(0, 0, 0, 0.48);
+  --lm-shadow-sm: 0 1px 2px var(--lm-shade);
+  --lm-shadow-md: 0 4px 14px var(--lm-shade);
+  --lm-shadow-lg: 0 16px 48px var(--lm-shade-strong);
+
+  /* the cut: what is pressed leans by the slant onto one corner, its label kept clear of the leaning ends */
+  --lm-cut-slant: 6deg;
+  --lm-radius-cut: 3px;
+  --lm-lit-w: 3px;
+  --lm-bed-skew: calc(-1 * var(--lm-cut-slant));
+  --lm-bed-clear: calc(tan(var(--lm-cut-slant)) * var(--lm-control-h));
+  --lm-bed-clear-sm: calc(tan(var(--lm-cut-slant)) * var(--lm-control-h-sm));
+
+  /* upright corners */
+  --lm-radius-xs: 4px;
+  --lm-radius-control: 8px;
+  --lm-radius-full: 999px;
+
+  /* sizes */
+  --lm-control-h: 34px;
+  --lm-control-h-sm: 26px;
+  --lm-setting-h: 88px;
+  --lm-gutter: 16px;
+
+  --lm-sp-1: 4px;
+  --lm-sp-2: 8px;
+  --lm-sp-3: 12px;
+  --lm-sp-4: 16px;
+  --lm-sp-5: 20px;
+  --lm-sp-6: 24px;
+  --lm-sp-12: 48px;
+
+  /* type */
+  --lm-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* The cut Windows draws for 12px and under, sturdier than the text one. */
+  --lm-font-ui-small: "Segoe UI Variable Small", var(--lm-font-ui);
+  --lm-font-mono: "Cascadia Code", "SF Mono", ui-monospace, "Consolas", monospace;
+
+  --lm-text-xs: 11px;
+  --lm-text-sm: 12px;
+  --lm-text-base: 13px;
+  --lm-text-md: 15px;
+
+  --lm-weight-normal: 400;
+  --lm-weight-medium: 500;
+  --lm-weight-semibold: 600;
+
+  --lm-leading-snug: 1.25;
+  --lm-leading-normal: 1.5;
+
+  --lm-icon-stroke: 1.5;
+
+  /* motion */
+  --lm-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --lm-ease-spring: cubic-bezier(0.2, 0.85, 0.25, 1.08);
+  --lm-dur-fast: 100ms;
+  --lm-dur-base: 160ms;
+  --lm-dur-slow: 260ms;
+
+  /* layers: pinned to content, and floating over a page */
+  --lm-z-sticky: 10;
+  --lm-z-float: 40;
+}
+
+:root[data-reduce-transparency="on"] {
+  --lm-float-tint: var(--lm-float-solid);
+  --lm-float-blur: 0px;
+  --lm-float-filter: none;
+}
