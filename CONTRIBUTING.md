@@ -1,4 +1,4 @@
-# Contributing to tonewright.dev
+# Contributing to overtone.tools
 
 Start with the [local build](README.md#build-locally) and [architecture](docs/ARCHITECTURE.md).
 Create a topic branch from `main` and open a pull request targeting `main`. Check the target

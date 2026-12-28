@@ -8,6 +8,7 @@ const out = resolve(process.argv[2] ?? "dist");
 const files = await readdir(out, { recursive: true });
 const html = files.filter(path => path.endsWith(".html"));
 const errors = new Set<string>();
+const site = `https://${(await readFile(join(import.meta.dirname, "CNAME"), "utf8")).trim()}/`;
 for (const required of ["guides.html", "404.html", "CNAME", "sitemap.xml", ...LANGUAGES.flatMap(l => EVERYWHERE.map(file => l.folder + file))]) {
   if (!files.some(file => file.replaceAll("\\", "/") === required)) errors.add("Missing " + required);
 }
@@ -19,7 +20,9 @@ for (const file of html) {
   if (word && !file.endsWith("licences.html")) errors.add(file + " contains " + word);
   if (text.includes("const fitted=") && file.split(sep).join("/") !== "demos/tactile/index.html")
     errors.add("Unexpected fitted demo in " + file);
-  const address = new URL(file.replaceAll("\\", "/"), "https://tonewright.dev/");
+  const address = new URL(file.replaceAll("\\", "/"), site);
+  const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical && !canonical.startsWith(site)) errors.add(file + " names another address " + canonical);
   const targets = [
     ...[...visible.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)].map(m => m[1]),
     ...[...visible.matchAll(/\s(?:data-)?srcset="([^"]+)"/g)].flatMap(m => m[1].split(",").map(one => one.trim().split(/\s+/)[0])),

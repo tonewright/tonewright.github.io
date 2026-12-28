@@ -1,6 +1,6 @@
 <h1 align="center">Tonewright</h1>
 
-<p align="center">Source for the guides, downloads and open source projects on <a href="https://tonewright.dev">tonewright.dev</a>.</p>
+<p align="center">Source for the guides, downloads and open source projects on <a href="https://overtone.tools">overtone.tools</a>.</p>
 
 <p align="center">
   <a href="https://github.com/tonewright/tonewright.github.io/actions/workflows/check.yml?query=branch%3Amain"><img src="https://github.com/tonewright/tonewright.github.io/actions/workflows/check.yml/badge.svg?branch=main&amp;event=push" alt="Check Tonewright"></a>

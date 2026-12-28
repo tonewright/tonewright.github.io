@@ -1,6 +1,6 @@
 # Security policy
 
-Report problems involving tonewright.dev, its downloads, embedded demos or publishing workflow
+Report problems involving overtone.tools, its downloads, embedded demos or publishing workflow
 privately. The maintained version is the current source on `main` and its published output.
 
 Use GitHub’s **Security** tab and **Report a vulnerability** if available. Otherwise
