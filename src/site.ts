@@ -126,7 +126,7 @@ ${scripts}
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
   ${brand}
-  <nav class="links" aria-label="Site"><a href="${r}${GUIDES_PAGE}"${current("guides")}>Guides</a><a href="${r}${NEWS_PAGE}"${current("news")}>What's new</a><a href="${r}projects.html"${current("projects")}>Projects</a><a class="github" href="https://github.com/tonewright" aria-label="Tonewright on GitHub" title="GitHub">${GITHUB}</a><a class="discord" href="${escape(s.discord)}" aria-label="Discord" title="Discord">${DISCORD}</a><a class="support" href="${escape(s.kofi)}" aria-label="Support on Ko-fi" title="Support on Ko-fi">${HEART}</a></nav>
+  <nav class="links" aria-label="Site"><a href="${r}${GUIDES_PAGE}"${current("guides")}>Guides</a><a href="${r}${NEWS_PAGE}"${current("news")}>What's new</a><a href="${r}projects.html"${current("projects")}>Projects</a><a class="github" href="https://github.com/tonewright" aria-label="Tonewright on GitHub" title="GitHub">${GITHUB}</a><a class="discord" href="${escape(s.discord)}" aria-label="Discord" title="Discord">${DISCORD}</a><a class="support" href="${escape(s.kofi)}" aria-label="Support on Ko-fi" title="Support on Ko-fi"><img src="${r}ko-fi.png" alt="" width="24" height="19"><span>Ko-fi</span></a></nav>
   <a class="btn btn--gold btn--small" href="${download(s)}">${icon("download")}Download</a>
 </div></header>
 <main id="main">
