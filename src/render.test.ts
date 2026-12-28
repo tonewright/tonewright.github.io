@@ -19,7 +19,7 @@ test("a standalone build has a catalogue, canonical URLs and no unpublished demo
   const pages = render(example);
   for (const html of pages.values()) assert.match(html, /href="(?:https:\/\/tonewright.dev\/)?projects.html"/);
   const projects = pages.get("projects.html")!;
-  for (const [, list] of groups) for (const [name] of list)
+  for (const [, list] of groups) for (const name of list)
     assert.ok(projects.includes(`href="https://github.com/tonewright/${name.toLowerCase()}"`));
   assert.match(projects, /href="https:\/\/github.com\/tonewright\/tactile"/);
   assert.doesNotMatch(projects, /demos\/tactile/);
@@ -40,8 +40,8 @@ test("the header links the community and support follows reading or browsing", (
     assert.ok(html.includes('class="github" href="https://github.com/tonewright"'));
     assert.ok(html.includes(`class="discord" href="${example.stamp.discord}"`));
     assert.ok(html.includes(`class="support" href="${example.stamp.kofi}"`));
-    assert.match(html, /aria-label="Support on Ko-fi"[^>]*><img src="[^"]*ko-fi.png" alt=""[^>]*><span>Ko-fi<\/span>/);
-    const show = file === "getting-started.html" || file === "projects.html";
+    assert.match(html, /class="support"[^>]*aria-label="[^"]*Ko-fi[^"]*"[^>]*><img src="[^"]*ko-fi.png" alt=""[^>]*><span>Ko-fi<\/span>/);
+    const show = file === "getting-started.html" || file.endsWith("projects.html");
     assert.equal(html.split('<aside class="patron"').length - 1, Number(show), file);
     if (show) assert.ok(html.split('<aside class="patron"')[1].split('</aside>')[0]
       .includes(`href="${example.stamp.kofi}"`));

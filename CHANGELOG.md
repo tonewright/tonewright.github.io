@@ -10,3 +10,4 @@ This log covers changes to the site itself. Product updates are listed in
 - Find guides by topic, task or section heading. Use `/` to start a search.
 - Link to GitHub, Discord and Ko-fi from the site and offer support after guides and projects.
 - Check the site with and without the demo before publication.
+- Read every page but the guides in Chinese, Japanese, Korean, German, Spanish or Ukrainian.

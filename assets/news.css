@@ -22,7 +22,7 @@
 .rel__head a { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--faint); font-size: 13px; }
 .rel__head a:hover { color: var(--fg); }
 .rel__head a .icon { width: 14px; height: 14px; }
-.rel > p { margin-top: 14px; color: var(--muted); font-size: 15px; }
+.rel > p, .rel__told > p { margin-top: 14px; color: var(--muted); font-size: 15px; }
 .rel blockquote { margin: 18px 0 0; padding: 0; border: 0; }
 .rel blockquote p { margin: 0; font: 600 clamp(20px, 2.3vw, 25px)/1.28 var(--display); letter-spacing: -0.02em; color: var(--fg); }
 .rel blockquote strong { font-weight: inherit; }

@@ -1,6 +1,6 @@
 import { anchored, type Guide, page } from "./guides.ts";
 import { type Glyph, icon } from "./icons.ts";
-import { escape, GUIDES_PAGE, inline, issues, shell, support, type Stamp } from "./site.ts";
+import { escape, GUIDES_PAGE, inline, issues, PROJECTS_PAGE, shell, support, type Stamp } from "./site.ts";
 
 const topics: [string, string, Glyph, string[]][] = [
   ["start", "Getting started", "book", ["GETTING-STARTED", "FROM-WWMI", "MAC-AND-LINUX"]],
@@ -68,7 +68,7 @@ export function guidesPage(guides: Guide[], s: Stamp): string {
   const main = `<div class="library">
     <nav class="navtopics" aria-label="Guide topics"><div class="kicker">Browse guides</div>
       <button data-group="" data-title="All guides" aria-current="true">${icon("book")}All guides<span>${guides.length}</span></button>
-      ${buttons}<p class="kicker">More from Tonewright</p><a href="projects.html">${icon("external")}Open source projects</a>
+      ${buttons}<p class="kicker">More from Tonewright</p><a href="${PROJECTS_PAGE}">${icon("external")}Open source projects</a>
     </nav>
     <div class="shelf"><div class="libraryTitle"><h1>Guides</h1>${search()}</div>
       <div class="overview">${starter}${shortcuts ? `<h2>Common tasks</h2><div class="tasks">${shortcuts}</div>` : ""}</div>
@@ -114,7 +114,7 @@ export function guidePage(g: Guide, html: string, contents: { id: string; text: 
       <div class="prose">${numbered}</div>
       ${versions.some(Boolean) ? `<p class="applies">Applies to ${escape(versions.filter(Boolean).join(" and "))}.</p>` : ""}
       <nav class="pager" aria-label="More guides">${before}${after}</nav>
-      ${support(s, "guide")}
+      ${support(s, "Support Tonewright", "Was this guide useful?", "Help us keep the guides up to date.", "Support on Ko-fi")}
     </article>
     <nav class="toc" aria-label="On this page"><p class="title">On this page</p>${toc}<a class="report" href="${issues(s)}">${icon("chat")}Something wrong here? Tell us</a></nav>
   </div>`;

@@ -1,24 +1,31 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
+import { LANGUAGES } from "./src/languages.ts";
+import { EVERYWHERE } from "./src/site.ts";
 import { unsaid } from "./src/unsaid.ts";
 
 const out = resolve(process.argv[2] ?? "dist");
 const files = await readdir(out, { recursive: true });
 const html = files.filter(path => path.endsWith(".html"));
 const errors = new Set<string>();
-for (const required of ["index.html", "guides.html", "404.html", "projects.html", "whats-new.html", "terms.html", "licences.html", "CNAME", "sitemap.xml"]) {
-  if (!files.includes(required)) errors.add("Missing " + required);
+for (const required of ["guides.html", "404.html", "CNAME", "sitemap.xml", ...LANGUAGES.flatMap(l => EVERYWHERE.map(file => l.folder + file))]) {
+  if (!files.some(file => file.replaceAll("\\", "/") === required)) errors.add("Missing " + required);
 }
 for (const file of html) {
   const text = await readFile(join(out, file), "utf8");
   const visible = text.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ");
   const shown = visible.replace(/<[^>]*?\balt="([^"]*)"[^>]*>/g, " $1 ").replace(/<[^>]*>/g, " ");
   const word = unsaid(shown);
-  if (word && file !== "licences.html") errors.add(file + " contains " + word);
+  if (word && !file.endsWith("licences.html")) errors.add(file + " contains " + word);
   if (text.includes("const fitted=") && file.split(sep).join("/") !== "demos/tactile/index.html")
     errors.add("Unexpected fitted demo in " + file);
   const address = new URL(file.replaceAll("\\", "/"), "https://tonewright.dev/");
-  for (const [, target] of visible.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  const targets = [
+    ...[...visible.matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)].map(m => m[1]),
+    ...[...visible.matchAll(/\s(?:data-)?srcset="([^"]+)"/g)].flatMap(m => m[1].split(",").map(one => one.trim().split(/\s+/)[0])),
+    ...[...visible.matchAll(/\sdata-path="([^"]+)"/g)].map(m => m[1] + "00.webp"),
+  ];
+  for (const target of targets) {
     const url = new URL(target, address);
     if (url.origin !== address.origin) continue;
     const path = resolve(out, "." + decodeURIComponent(url.pathname));

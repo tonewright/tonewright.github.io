@@ -1,10 +1,11 @@
+import { LANGUAGES } from "./languages.ts";
 import { indexPage } from "./front.ts";
 import { guidePage, guidesPage } from "./guide-pages.ts";
 import { anchored, type Guide, page } from "./guides.ts";
 import { licencesPage, type Notices, termsPage } from "./legal.ts";
 import { newsPage } from "./news.ts";
 import { projectsPage } from "./projects.ts";
-import { GUIDES_PAGE, LICENCES_PAGE, NEWS_PAGE, NOT_FOUND, notFoundPage, type Released, type Stamp, TERMS_PAGE } from "./site.ts";
+import { GUIDES_PAGE, LICENCES_PAGE, NEWS_PAGE, NOT_FOUND, notFoundPage, PROJECTS_PAGE, type Released, type Stamp, TERMS_PAGE } from "./site.ts";
 
 export interface Content {
   schema: 1;
@@ -26,14 +27,16 @@ export function render(data: Content, demo = false) {
     if (!/^[A-Z0-9-]+$/.test(g.name) || !Array.isArray(g.steps) || !g.html?.trim()) throw Error("Invalid guide");
   }
   const pages = new Map([
-    ["index.html", indexPage(guides, stamp)],
     [GUIDES_PAGE, guidesPage(guides, stamp)],
-    [NEWS_PAGE, newsPage(data.news, stamp)],
-    [TERMS_PAGE, termsPage(data.terms, stamp)],
-    [LICENCES_PAGE, licencesPage(data.licences, stamp)],
     [NOT_FOUND, notFoundPage(stamp)],
-    ["projects.html", projectsPage(stamp, demo)],
   ]);
+  for (const l of LANGUAGES) {
+    pages.set(l.folder + "index.html", indexPage(guides, stamp, l));
+    pages.set(l.folder + NEWS_PAGE, newsPage(data.news, stamp, l));
+    pages.set(l.folder + TERMS_PAGE, termsPage(data.terms, stamp, l));
+    pages.set(l.folder + LICENCES_PAGE, licencesPage(data.licences, stamp, l));
+    pages.set(l.folder + PROJECTS_PAGE, projectsPage(stamp, demo, l));
+  }
   for (const g of guides) {
     const { html, contents } = anchored(g.html);
     const file = page(g.name);

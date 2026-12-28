@@ -18,7 +18,8 @@
 
 This repository builds a static site from the public product snapshot. The guide index groups
 articles by topic and lets visitors search section headings. The project directory features
-interactive demos that load when a visitor opens them.
+interactive demos that load when a visitor opens them. Every page but the guides is also in
+Chinese, Japanese, Korean, German, Spanish and Ukrainian.
 
 ## Build locally
 
@@ -41,6 +42,8 @@ Update the product snapshot with `git -C content pull --ff-only`. The tests also
 | --- | --- |
 | [src/render.ts](src/render.ts) | Assemble the pages from versioned product data. |
 | [src/site.ts](src/site.ts) | Navigation, metadata, footer, canonical URLs and sitemap. |
+| [src/languages.ts](src/languages.ts) | The languages the site is in, and the terms their translations were made from. |
+| [src/words](src/words) | The site's own text, a file per language. |
 | [src/guide-pages.ts](src/guide-pages.ts) | Guide grouping, topic navigation and article layout. |
 | [src/projects.ts](src/projects.ts) | Curated project directory and featured demo. |
 | [assets](assets) | Lumen tokens, site CSS, browser scripts, fonts and product imagery. |
