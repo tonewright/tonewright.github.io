@@ -65,6 +65,9 @@ words for its screens and controls. Write no pronoun for a character and no game
 
 ## Review
 
+In the pull request, name the visitor task and list the affected URLs. Describe any checks you could
+not run.
+
 Preserve existing paths, guide heading IDs and download links. Test small screens and keyboard-only
 navigation. Include desktop and mobile renders for layout changes. Use Lumen colours and local assets.
 Keep tracking, third-party page requests and generated bundles out of contributions. New projects
