@@ -8,7 +8,7 @@ explicitly while the default branch still contains the legacy site.
   for navigation, layout, accessibility or demo loading problems.
 - Correct a guide in [guides/en](guides/en) by [its rules](guides/README.md), or open an issue about it.
 - Send product problems to the [Overtone tracker](https://github.com/tonewright/overtone-releases/issues).
-- Report sensitive issues through the [security policy](SECURITY.md). Follow the [code of conduct](CODE_OF_CONDUCT.md).
+- Report sensitive issues through the [security policy](SECURITY.md). Follow the [code of conduct](https://github.com/tonewright/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Checks
 
