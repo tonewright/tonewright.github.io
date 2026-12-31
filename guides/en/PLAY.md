@@ -157,12 +157,12 @@ A name you typed yourself always stays as you typed it.
 
 ## ReShade and other tools
 
-ReShade and OptiScaler work with Overtone. Both can install as `dxgi.dll`, a name Overtone needs, so you give the tool
-another one. Timbre never moves or renames a tool's file.
+ReShade and OptiScaler work with Overtone. Both can install as `dxgi.dll`, which stops **Play**, so you give the tool
+another name. Timbre never moves or renames a tool's file.
 
 | Tool | Its file is named |
 | :--- | :--- |
-| ReShade | `dxgi.reshade.dll` |
+| ReShade | `d3d12.reshade.dll` |
 | OptiScaler | `winmm.dll` |
 
 1. Close the game.
@@ -172,11 +172,11 @@ another one. Timbre never moves or renames a tool's file.
 4. Rename the tool's `dxgi.dll` as in the table. Leave its other files where they are.
 5. Press **Play** in Timbre. Overtone is installed again, and the game starts with both.
 
-The tool is now in **Settings → Play** under **Add-ons**, where you can turn it off. A tool that an older Timbre moved
-is there too, and still works.
+The tool is now in **Settings → Play** under **Add-ons**, where you can turn it off.
 
 | Problem | What to do |
 | :--- | :--- |
+| ReShade stopped loading after an update of Overtone | Close the game and rename `dxgi.reshade.dll` to `d3d12.reshade.dll`. Versions before 26.1231.0 used the old name. |
 | Play says `Not started:` and names `dxgi.dll` or `d3d12.dll` | Rename the file as in the table. If it is of a tool not listed here, remove it. |
 | Play says `Not started:` and names `d3d11.dll` | Remove that ReShade and install it again for DirectX 12. Its file is then `dxgi.dll`, which you rename. |
 | You updated OptiScaler, and **Play** stops at `dxgi.dll` | Delete the old `winmm.dll`, then rename the new `dxgi.dll` to `winmm.dll` |
