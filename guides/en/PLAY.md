@@ -54,18 +54,13 @@ You still need Timbre to add mods and to update Overtone.
 
 ## Play a game installed in Program Files
 
-Windows lets only an administrator change that folder. **Play** then says `Not started:`, and **Settings → Play** says
-**Your game is in a folder only an administrator can change**.
+Windows lets only an administrator change that folder, so Timbre can't put Overtone in it. **Play** then says
+`Not started:`, and **Settings → Play** says **Your game is in a folder only an administrator can change**.
 
-The best fix is to move the game to another folder in its launcher. You do that once.
-
-If you can't move it, install Overtone as administrator. You repeat this each time Overtone has an update.
-
-1. Open **Settings → Play** and press **Install as administrator**. A dialog names the program Windows will ask about.
-2. Press **Continue**. Windows asks about an app from an unknown publisher, because Overtone is not signed yet.
-3. Press **Show more details**. Windows shows the program's path.
-4. Press **Yes** only if it is the program Timbre named. **Settings → Play** then says **Overtone is installed**.
-5. Press **Play**.
+1. Close the game.
+2. In the game's launcher, move the game to a folder outside Program Files. You do that once.
+3. In Timbre, open **Settings → Folders**. If **Game** still shows the old folder, choose the new one.
+4. Press **Play**. The game starts with your mods.
 
 ## See your changes in game
 
@@ -162,44 +157,59 @@ A name you typed yourself always stays as you typed it.
 
 ## ReShade and other tools
 
-ReShade, Special K, DXVK and OptiScaler work with Overtone.
+ReShade and OptiScaler work with Overtone. Both can install as `dxgi.dll`, a name Overtone needs, so you give the tool
+another one. Timbre never moves or renames a tool's file.
 
-1. Install the tool in the game's folder as `dxgi.dll` or `d3d12.dll`.
-2. Press **Play** in Timbre. Timbre moves or renames the tool's file so that both load.
+| Tool | Its file is named |
+| :--- | :--- |
+| ReShade | `dxgi.reshade.dll` |
+| OptiScaler | `winmm.dll` |
 
-The tool is now in **Settings → Play** under **Add-ons**, where you can turn it off. To update OptiScaler, install the
-new one as `dxgi.dll` and press **Play** again.
+1. Close the game.
+2. If Overtone is installed, open **Settings → Play** in Timbre and press **Remove**. ReShade's setup refuses to install
+   over it.
+3. Install the tool in the folder of the game's `Client-Win64-Shipping.exe`.
+4. Rename the tool's `dxgi.dll` as in the table. Leave its other files where they are.
+5. Press **Play** in Timbre. Overtone is installed again, and the game starts with both.
+
+The tool is now in **Settings → Play** under **Add-ons**, where you can turn it off. A tool that an older Timbre moved
+is there too, and still works.
 
 | Problem | What to do |
 | :--- | :--- |
-| Play says `Not started:` and names ReShade as `d3d11.dll` | Reinstall ReShade as `dxgi.dll` |
-| You have two tools and neither loads | Install one as `dxgi.dll` and the other as `d3d12.dll`, or turn one off |
+| Play says `Not started:` and names `dxgi.dll` or `d3d12.dll` | Rename the file as in the table. If it is of a tool not listed here, remove it. |
+| Play says `Not started:` and names `d3d11.dll` | Remove that ReShade and install it again for DirectX 12. Its file is then `dxgi.dll`, which you rename. |
+| You updated OptiScaler, and **Play** stops at `dxgi.dll` | Delete the old `winmm.dll`, then rename the new `dxgi.dll` to `winmm.dll` |
 
 ## Remove Overtone
 
-Close the game, open **Settings → Play** in Timbre and press **Remove**. Overtone leaves the game's folder, and your
-other tools go back where they were. Your mods stay in your library.
+Close the game, open **Settings → Play** in Timbre and press **Remove**. Overtone leaves the game's folder. Your other
+tools stay where they are, and your mods stay in your library.
 
 Mods that Timbre made native don't work in XXMI ([What native means](ADD-MODS.md#what-native-means)).
 
-The next **Play** installs Overtone again unless the game uses a managed installation. That needs a separate install review.
+The next **Play** installs Overtone again.
 
 ## Uninstall Timbre
 
-Your library and any recovery records stay. Setup removes Overtone from your games, Timbre, settings,
-caches and logs, Overtone's add-on in Blender, and the connection to each AI app.
+Your library stays as it is, wherever it is. Everything else goes: Overtone in every game's folder, Timbre, settings,
+caches and logs, Overtone's add-on in Blender, and the connection to each AI app. If you install Timbre again, you set
+it up again.
 
 1. Close the game and Blender.
 2. In Windows, open **Settings → Apps → Installed apps**, find Timbre and choose **Uninstall**.
-3. Leave the box about settings, caches and logs ticked, and press **Uninstall**. Untick it to keep them for the next
-   time you install Timbre.
+3. Press **Uninstall** again when Windows asks. Timbre closes if it is open, and leaves the list.
+
+Timbre says nothing more unless something is in the way:
 
 | You see | What to do |
 | :--- | :--- |
-| `Timbre could not confirm that all games using Overtone are closed.` | Close the game and its launcher, then press **Retry**. |
-| `Blender is open, and Overtone's add-on is installed in it.` | Save your work, close Blender, then press **Retry**. |
-| Setup stops for review or cannot confirm what it removed. | Keep the files in place. Check the game installation and finish any pending recovery before you try again. |
-| `Timbre is uninstalled, but these could not be removed. Review these items:` | Check the list. Keep any files another tool or game still uses. |
+| `A game with Overtone is running. Close it, then remove Timbre again.` | Close the game, then uninstall again. |
+| `Blender is open with Overtone's add-on. Close it, then remove Timbre again.` | Save your work, close Blender, then uninstall again. |
+| `Timbre is still open. Close it, then remove it again.` | Close Timbre, then uninstall again. |
+| `Timbre could not tell which games have Overtone, so nothing was removed.` | Open Timbre once, then uninstall again. |
+| `Overtone could not be taken out of a game, so Timbre stays.` | Open Timbre to see why, then uninstall again. |
+| `Timbre is removed. These could not be:` | Check each one listed, and delete it if nothing else uses it. |
 
 Your screenshots stay in `Pictures\Overtone`.
 

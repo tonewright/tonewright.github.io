@@ -47,7 +47,7 @@ of these programs:
 
 | Program | Where it is |
 | :--- | :--- |
-| `timbre.exe` | The folder you installed Timbre in |
+| `timbre.exe` | `%LOCALAPPDATA%\tonewright.Timbre\current` |
 | The game's own `.exe` | The game's folder |
 | `Client-Win64-Shipping.exe` | `Client\Binaries\Win64` in the game's folder |
 | Any other launcher you use | Its own folder |
@@ -79,7 +79,7 @@ launcher.
 | :--- | :--- |
 | `the game was started on DirectX 11` | Set the launcher you use to DirectX 12, or start the game with **Play**. |
 | `a device that is not DirectX 12` | The same: start the game with **Play**, not from its launcher. |
-| `no DirectX 12 device had been made` | Close Timbre. Start the game once from its own launcher. After that, **Play** works again. |
+| `the game has made no DirectX 12 device` | Close Timbre. Start the game once from its own launcher. After that, **Play** works again. |
 | `mods cannot draw` and `stopped a run on this machine` or `could not be read` | The game may have crashed before with mods on. Install any waiting Windows update, delete `%LOCALAPPDATA%\Overtone\dxgi-runs.txt`, and play again. |
 | Neither of those, but `the game was handed` | Another program got in first, and the line names it. Close that program, or clear the [compatibility settings](#the-game-says-your-graphics-card-is-not-supported). |
 | `mods cannot draw` and anything else | Press **Play** in Timbre. |
@@ -249,7 +249,6 @@ Timbre underlines a problem in the mod's **Inside** tab, with one of these notes
 | **Unknown switch.** | A condition or a look names a switch the mod does not have. |
 | **Unknown condition.** | A name that no switch and no `[when]` has. What it controls does not draw. |
 | **Missing texture.**, **Missing file.**, **Missing mesh file.** | The file is not in the mod's folder. |
-| **Wrong size.** | A mesh file has the wrong size. That mesh is not drawn. |
 | **Not drawn.** | It cannot draw or work as written, such as a piece the model lacks or a switch whose choices do not read. Skipped. |
 | **Check this.** | It draws as written, but is probably not what you meant. |
 

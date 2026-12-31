@@ -14,7 +14,6 @@ shader draws it.
 ## Before you start
 
 - Use Timbre on Windows. On Linux or a Mac, it can't prepare shaders.
-- Open **Settings → Play → Add-ons**. **Shader compiler** should say **Ready**. If it doesn't, press **Download**.
 - Have the mod in your library and see that it draws in game ([Add your mods](ADD-MODS.md)).
 
 ## Turn on a mod's effect
@@ -33,7 +32,7 @@ If that does not help, search the log for the shader's file name ([Where to look
 
 | What you see | What to do |
 | :--- | :--- |
-| `is not compiled yet` | Check that **Shader compiler** says **Ready**, then open Timbre again with the game closed |
+| `is not compiled yet` | Close the game, then close Timbre and open it again |
 | `did not compile:` and an error | Send the error to the mod's author |
 | `of its draws are left out, as they draw on bones a pass of its own builds` | Nothing. Overtone can't follow how this mod moves those pieces yet. |
 | In Timbre's **Model**, `Not drawn here: its shader is made for another of the game's shaders` | Tell the mod's author |
