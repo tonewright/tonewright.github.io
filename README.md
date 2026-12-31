@@ -90,7 +90,7 @@ New articles stay available under More guides until assigned to a topic.
 ## Project
 
 [Documentation](DECISIONS.md) · [Changelog](CHANGELOG.md) · [Checks](CONTRIBUTING.md#checks) ·
-[Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[Code of conduct](https://github.com/tonewright/.github/blob/main/CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 ## Licence
 
