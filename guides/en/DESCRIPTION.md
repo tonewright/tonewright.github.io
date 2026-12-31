@@ -32,16 +32,18 @@ Long = { show = ["Hair 1"] }
 
 - Open the mod's **Inside** tab in Timbre and click a row. The file opens at that line.
 - Press **Ctrl+S** to save. **History** can undo a save.
-- Timbre refuses to save a file that could not be drawn, or that changed since you opened it, and says why.
+- Timbre does not save a file that could not be drawn or has changed since, and says why.
 - Never edit the `.overtone` folder beside it.
 
 ## When something is wrong
 
 | Kind | What happens |
 | :--- | :--- |
-| Refused | The whole mod is not drawn. Timbre marks the line, and the game's log says why. |
-| Skipped | Only that key or table is ignored. Timbre marks the line. |
+| Refused | The whole mod is not drawn. |
+| Skipped | Only that key or table is ignored. |
 | No effect | The key is kept in the file but does nothing in game. |
+
+Timbre marks the line and says why.
 
 ## The top of the file
 
@@ -90,16 +92,20 @@ Long.show  = ["Hair 1"]
 | `wrap` | `false` stops it at the last choice. |
 | `when` | A [condition](#conditions). While false, the key does nothing and what the choice shows stays drawn. |
 | `name` | Its name on screen. |
-| `names` | Names for its choices: `{ 0 = "Short" }`. Works for `on` and `off` too. |
+| `names` | Names for its choices, [in several languages](TRANSLATE-NAMES.md) too: `{ 0 = "Short" }`. Works for `on` and `off` too. |
 
-Names can be given [in several languages](TRANSLATE-NAMES.md).
+These mistakes skip only their line:
 
-Breaking one of these refuses the file:
+- a `default` that is no choice or number
+- keys for a choice that is not in `choices`, or a choice named like a key above
+- a switch's name starting with `@`, which skips the switch
 
-- `default` must be one of the choices.
-- A choice you write keys for must be in `choices`.
-- A switch's name cannot start with `@`, and a choice cannot have the name of a key above.
-- On a mod imported from WWMI, do not rename a choice. Give it another name in `names` instead.
+These stop the switch at its `default`:
+
+- `choices` that mix names and numbers
+- a renamed choice on a mod imported from WWMI: use `names` instead
+
+Until you fix all of these, no save in Blender and no update is taken.
 
 To rename a switch, right-click its row in **Inside** and pick **Rename a switch**. The player's choice is then kept.
 `Hat` and `hat` are the same switch.
@@ -173,16 +179,16 @@ nothing  = 'never'                          # never true
 A condition under `[when]` can be used by its name in the rest of the file, but not in `[when]`: `when = 'hat_off'`.
 
 - A switch name with a space in it cannot be used in a condition.
-- Choice names need the same capitals as in `choices`. Words such as `is` and `and` are lowercase.
+- Choice names need the same capitals as in `choices`. `is` and `and` are lowercase.
 - Numbers compare the number of a choice. `on` is 1 and `off` is 0. A choice with a name counts from 0 in the order of
   `choices`, or has its WWMI number in an imported mod.
 - `Figure` is the character's [form](FORMS.md), such as a Resonance Liberation. It does not work in a finish's
   `when`, and in a mask's it refuses the file.
-- `Draw has glowmask` is true only at draws where the game uses that effect texture. It works only in a layer's or a
+- `Draw has glowmask` is true only at draws where the game uses that effect texture. It works only in a layer's or
   pass's `when`, joined with `and`. You can name a [role](#roles) or a [mask](#masks-mask).
 
-A mistake in a condition refuses the file in `[when]` and in the `when` of a switch, rule, mask, piece or mesh. Elsewhere
-the line or its table is skipped.
+A mistake in a condition, or over 4,096 combinations in it, refuses the file in `[when]` and in the `when` of a rule,
+mask, piece or mesh. Elsewhere the line or its table is skipped.
 
 ## Parts and textures: `[part.<n>]`
 
@@ -626,7 +632,6 @@ ends  = "turn"
 - An expression has `varies` or `steps`, not both.
 - `to` finds an expression of yours first, then one of the game's, never one with `varies`, nor in `steps` one with
   `steps`.
-- An expression with a mistake is skipped.
 
 ## Finishes: `[finish.<name>]`
 

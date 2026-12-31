@@ -20,11 +20,11 @@ Mods may break the game's terms of service. Using them can get your account rest
 
 ## 1. Install Timbre
 
-1. Open the [releases page](https://github.com/tonewright/overtone-releases/releases) and download
-   `Timbre_<version>_x64-setup.exe` from the newest Timbre release.
-2. Run it. If Windows says **Windows protected your PC**, press **More info**, then **Run anyway**. Windows says this
-   because the beta is not signed yet.
-3. Accept the beta's terms. Timbre installs and opens.
+1. Read the [beta's terms](https://overtone.tools/terms.html).
+2. Open the [releases page](https://github.com/tonewright/overtone-releases/releases) and download `TimbreSetup.exe` from
+   the newest Timbre release.
+3. Run it. If Windows says **Windows protected your PC**, press **More info**, then **Run anyway**. Windows says this
+   because the beta is not signed yet. Timbre installs without asking anything, and opens.
 
 ## 2. Find your game
 
