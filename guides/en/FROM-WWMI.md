@@ -55,7 +55,7 @@ You can use both, as long as each has its own mods folder.
 Overtone does nothing while the game runs on DirectX 11. If WWMI still does not draw your mods,
 [remove Overtone](PLAY.md#remove-overtone). The next **Play** installs it again.
 
-If you use ReShade, rename its file so that both load ([ReShade and other tools](PLAY.md#reshade-and-other-tools)).
+If you use ReShade, it works beside Overtone ([ReShade and other tools](PLAY.md#reshade-and-other-tools)).
 
 ## Where things are
 
