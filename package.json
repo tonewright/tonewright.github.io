@@ -13,7 +13,7 @@
     "test:browser": "node tools/check-browser.mjs"
   },
   "devDependencies": {
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "playwright-core": "1.58.2",
     "typescript": "5.9.3"
   }
