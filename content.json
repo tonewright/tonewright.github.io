@@ -6,12 +6,26 @@
     "domain": "overtone.tools",
     "discord": "https://discord.gg/QrD7CSGAbC",
     "kofi": "https://ko-fi.com/poisedmapple",
-    "timbre": "26.1231.0",
-    "runtime": "26.1231.0",
+    "timbre": "27.101.0",
+    "runtime": "27.101.0",
     "mcp": null,
-    "setup": "https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1231.0/TimbreSetup.exe"
+    "setup": "https://github.com/tonewright/overtone-releases/releases/download/timbre-v27.101.0/TimbreSetup.exe"
   },
   "news": [
+    {
+      "product": "timbre",
+      "title": "Timbre 27.101.0",
+      "version": "27.101.0",
+      "page": "https://github.com/tonewright/overtone-releases/releases/tag/timbre-v27.101.0",
+      "html": "<div class=\"markdown-heading\"><h3 class=\"heading-element\">Fixed</h3><a id=\"user-content-fixed\" class=\"anchor\" aria-label=\"Permalink: Fixed\" href=\"#fixed\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>Play works again for a game in Program Files: Timbre asks once to allow Overtone in the game's folder</li>\n<li>An outfit you switch away from and back to keeps the pieces you unticked, instead of coming back whole. (#735)</li>\n<li>Play no longer stops with \"setup required\" on a game folder Timbre found by itself</li>\n<li>A game start that crashes or is closed early no longer keeps your mods from showing the next time you play</li>\n<li>ReShade or OptiScaler set up with an earlier version loads again, and ReShade works where its own installer puts it.</li>\n</ul>"
+    },
+    {
+      "product": "runtime",
+      "title": "Overtone runtime 27.101.0",
+      "version": "27.101.0",
+      "page": "https://github.com/tonewright/overtone-releases/releases/tag/runtime-v27.101.0",
+      "html": "<div class=\"markdown-heading\"><h3 class=\"heading-element\">Fixed</h3><a id=\"user-content-fixed\" class=\"anchor\" aria-label=\"Permalink: Fixed\" href=\"#fixed\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>Updating a mod keeps its custom bone physics and warns if a switch it needs disappears.</li>\n<li>The game no longer crashes as it starts when many mods are on and ReShade is loaded.</li>\n</ul>"
+    },
     {
       "product": "timbre",
       "title": "Timbre 26.1231.0",
@@ -207,28 +221,14 @@
       "version": "26.1215.0",
       "page": "https://github.com/tonewright/overtone-releases/releases/tag/mcp-v26.1215.0",
       "html": "<p>Maintenance: nothing a player would notice changed.</p>"
-    },
-    {
-      "product": "runtime",
-      "title": "Overtone runtime 26.1215.0",
-      "version": "26.1215.0",
-      "page": "https://github.com/tonewright/overtone-releases/releases/tag/runtime-v26.1215.0",
-      "html": "<blockquote>\n<p><strong>Mod effects that pick their look from a data file, like Rover - Bewitching Heart's black fabric styles, now draw.</strong></p>\n</blockquote>\n<div class=\"markdown-heading\"><h3 class=\"heading-element\">New</h3><a id=\"user-content-new\" class=\"anchor\" aria-label=\"Permalink: New\" href=\"#new\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>A mod whose effect reads an index map stored as 32-bit integers now draws it, such as Rover - Bewitching Heart's body.</li>\n<li>A mod effect that blends in a way Overtone had no name for, like Rover - Bewitching Heart's fabric shading, now draws.</li>\n<li>A mod that puts its skin or clothes together with its own shaders now wears them, changing with its switches.</li>\n<li>Stockings, socks, gloves and sleeves can be rolled down live: press Make it pullable on a piece in Timbre, then move its slider.</li>\n<li>See-through clothes can fade from top to bottom: solid at the waist and sheer at the hem, with one line in a mod's description.</li>\n<li>The Picker's list holds still in a crowd, and its Dump and Record buttons name who they take.</li>\n<li>Mods made for one outfit, like a character's normal and ultimate forms, can now be grouped, worn and taken off as one.</li>\n<li>A mod's banner in the overlay shows its author's own picture, and is slimmer without one.</li>\n<li>See-through clothes are now smooth and clear: no dots, and no smears or ghosts on mods like Hsin's Rouged Lips.</li>\n<li>The in-game overlay is one glass panel beside your character, and you can play while it is open.</li>\n</ul>\n<div class=\"markdown-heading\"><h3 class=\"heading-element\">Better</h3><a id=\"user-content-better\" class=\"anchor\" aria-label=\"Permalink: Better\" href=\"#better\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>The overlay's list of mods opens at once when nothing in your library has changed since you last opened it.</li>\n</ul>\n<div class=\"markdown-heading\"><h3 class=\"heading-element\">Fixed</h3><a id=\"user-content-fixed\" class=\"anchor\" aria-label=\"Permalink: Fixed\" href=\"#fixed\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>A mod that paints its own body textures in game, such as Rover - Bewitching Heart, now draws them instead of the raw ones.</li>\n<li>A mod you edited takes its update again where the update turns one of its on/off switches into two choices.</li>\n<li>A mod whose pieces share one effect now draws it on each piece it is turned on for, not on the first alone.</li>\n<li>Fixed several ways the game could freeze, and Windows with it, with ray tracing on while a world loads</li>\n<li>With ray tracing on, clones wear the mod from the moment they appear, in reflections and shadows too, however many come at once.</li>\n<li>With ray tracing on, a modded character on screen many times at once, such as Qingxiao with clones, keeps its mod</li>\n<li>On Linux, the overlay shows its icons and text properly instead of question marks.</li>\n<li>A mod's effect that works from a part's texture now uses the one you painted in Timbre, not the one the mod came with.</li>\n<li>A mod you share or export keeps its finish: the pictures the finish is made with now go with it.</li>\n<li>People in a distant crowd no longer cast the shadow of a character's mod.</li>\n<li>A mod that replaces an effect's texture appears at once, with no flash of the game's own model first.</li>\n<li>Clones and doubles of a modded character no longer blink across the screen.</li>\n<li>A piece of the game a mod hides without drawing its own, such as Lily's syringes, no longer shows. (#318)</li>\n<li>Finishes you add to a mod keep showing after an update, and ones an update had stopped come back.</li>\n<li>Some mods refused over a character's bones, such as Qingxiao - Clouds and Mist, can be added again. (#328, #152)</li>\n</ul>"
-    },
-    {
-      "product": "timbre",
-      "title": "Timbre 26.1212.1",
-      "version": "26.1212.1",
-      "page": "https://github.com/tonewright/overtone-releases/releases/tag/timbre-v26.1212.1",
-      "html": "<blockquote>\n<p><strong>A shape key you add in Blender, or bring in with a dump's face, is kept when you save, and a slider or a switch can move it.</strong></p>\n</blockquote>\n<div class=\"markdown-heading\"><h3 class=\"heading-element\">New</h3><a id=\"user-content-new\" class=\"anchor\" aria-label=\"Permalink: New\" href=\"#new\"><span aria-hidden=\"true\" class=\"octicon octicon-link\"></span></a></div>\n<ul>\n<li>Timbre marks the line of a mod's own expression that names a shape key the character's face doesn't have.</li>\n<li>Rename a shape key in Blender and save, and the mod's sliders, switches and expressions take its new name.</li>\n</ul>"
     }
   ],
   "terms": "Overtone, the Overtone MCP server and Timbre: terms of the beta\n\nThese builds are a beta. Their copyright is held by their author, stringwright.\n\nYou may download, install and use them, free of charge, on your own computers. You may not redistribute, sell or\npublish them, or anything made from them, without written permission.\n\nThe scripts Timbre gives Blender to open and save a mod are the exception: they are under the GNU General Public\nLicense, version 3 or later, as each of them says, and you may use, change and share them under it.\n\nThey are provided as they are, without warranty of any kind, express or implied, including the warranties of\nmerchantability and fitness for a particular purpose. In no event shall the author be liable for any claim, damages\nor other liability arising from them or from their use, including any harm to your games, your mods or your files.\nKeep a copy of what you cannot replace. Nothing here limits a right you have by law and cannot give up.\n\nThe author may change these builds, or stop offering them, at any time. A donation is a gift: it buys no build,\nfeature, support or right, and nothing is owed in return.\n\nOvertone and Timbre are independent. They are not affiliated with, made, sponsored, endorsed or supported by any\ngame's developer or publisher. Game, character and weapon names, and the game art in screenshots, belong to their\nowners and are used only to say what a mod is for.\n\nOvertone and Timbre do not make, host, sell or distribute mods. Each mod is its author's, comes from wherever you got\nit and is under its author's terms. You are responsible for having the right to use the mods you install and for what\nthey show.\n\nOvertone works only on what the game draws. It does not modify the game's program, content, code, saves or network\ntraffic, and gives no gameplay advantage. This does not make mods allowed by a game's terms.\n\nMods may be against a game's terms of service, and using them can get a game account restricted or banned. You use\nthese builds and any mod at your own risk; whether to use them is between you and the game's publisher.\n\nOvertone, Timbre and the MCP server send no usage data, crash reports or identifiers to the author. Timbre contacts\nGameBanana for mods and their updates, Nanoka for character and weapon lists, and the beta's release site for new\nversions; each sees your IP address and the Timbre version, and its own terms apply. Your library, settings and logs\nstay on your computer. A log or diagnostics bundle you send for help may hold folder names and paths.\n\nThe author intends to publish the source of Overtone under an open-source licence in time, most likely the GNU General\nPublic License, version 3 or later. This is an intention, not a promise: no date, licence or scope is committed to. A\nbuild whose source the author publishes under a licence is under that licence instead of these terms; every other\nbuild stays under these terms.\n\nThe third-party components these builds include are under their own licences, listed in NOTICES.txt beside this file.\n",
   "licences": [
     {
       "product": "Timbre",
-      "version": "26.1231.0",
-      "url": "https://github.com/tonewright/overtone-releases/releases/download/timbre-v26.1231.0/NOTICES.txt",
+      "version": "27.101.0",
+      "url": "https://github.com/tonewright/overtone-releases/releases/download/timbre-v27.101.0/NOTICES.txt",
       "names": 487,
       "licences": [
         [
@@ -287,8 +287,8 @@
     },
     {
       "product": "Overtone runtime",
-      "version": "26.1231.0",
-      "url": "https://github.com/tonewright/overtone-releases/releases/download/runtime-v26.1231.0/NOTICES.txt",
+      "version": "27.101.0",
+      "url": "https://github.com/tonewright/overtone-releases/releases/download/runtime-v27.101.0/NOTICES.txt",
       "names": 152,
       "licences": [
         [
